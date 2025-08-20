@@ -1,0 +1,71 @@
+USE [TreeABeautyDB]
+GO
+/****** Object:  UserDefinedFunction [dbo].[GEN_HN]    Script Date: 12-Feb-20 6:28:45 PM ******/
+SET ANSI_NULLS ON
+GO
+SET QUOTED_IDENTIFIER ON
+GO
+ALTER FUNCTION [dbo].[GEN_HN] ()  
+RETURNS VARCHAR(50)  AS  
+ 
+BEGIN  
+    DECLARE @o_CusID VARCHAR(50)
+	DECLARE @u_prefix VARCHAR(50)
+  DECLARE @u_Year int
+
+  SET @u_Year  =Substring( CONVERT(varchar(4),(YEAR(GETDATE())+543)),3,4) ; -- ปี พศ. 
+  SET @u_prefix = 'HN'+ CONVERT(varchar(2),@u_Year)   +  CONVERT(varchar(2),'04')   ; --   ปี พศ. + รหัส สาขา '04'
+
+  --SET @u_HN = @u_Year
+  ----//////////////////////////////////////
+
+    Declare  @u_CusID  int=0;
+	  SET @o_CusID  ='00000001';
+	--SELECT top 1  @u_CusID = [aCafeIdx]  FROM  [ACafeRegional].[dbo].[tbl_aCafeAccount] order by [aCafeIdx]  desc --, @u_prefix = [prefix]
+	SELECT TOP 1 @u_CusID = [CusID] FROM  [dbo].[tbl_Customer] order by [CusID]  desc 
+
+	IF @u_CusID = 0
+		BEGIN
+			SET @o_CusID =@u_prefix+ '00000001'
+		END
+	ELSE IF @u_CusID<9
+		BEGIN
+			SET @o_CusID =@u_prefix+ RIGHT('0000000'+ CONVERT(VARCHAR,@u_CusID+1),50) 
+		END
+	ELSE IF @u_CusID<99
+		BEGIN
+			SET @o_CusID = @u_prefix + RIGHT('000000'+ CONVERT(VARCHAR,@u_CusID+1),50) 
+		END
+	ELSE IF @u_CusID<999
+		BEGIN
+			SET @o_CusID = @u_prefix+  RIGHT('00000'+ CONVERT(VARCHAR,@u_CusID+1),50) 
+		END
+	ELSE IF @u_CusID<9999
+		BEGIN
+			SET @o_CusID =@u_prefix+ RIGHT('0000'+ CONVERT(VARCHAR,@u_CusID+1),50) 
+		END
+	ELSE IF @u_CusID<99999
+		BEGIN
+			SET @o_CusID =@u_prefix+ RIGHT('000'+ CONVERT(VARCHAR,@u_CusID+1),50) 
+		END
+	ELSE IF @u_CusID<999999
+		BEGIN
+			SET @o_CusID =@u_prefix+ RIGHT('00'+ CONVERT(VARCHAR,@u_CusID+1),50) 
+		END	
+	ELSE IF @u_CusID<9999999
+		BEGIN
+			SET @o_CusID = @u_prefix+ RIGHT('0'+ CONVERT(VARCHAR,@u_CusID+1),50) 
+		END
+	ELSE IF @u_CusID<999999999
+		BEGIN
+			SET @o_CusID = @u_prefix+ RIGHT(CONVERT(VARCHAR,@u_CusID+1),50) 
+		END
+		  ----//////////////////////////////////////
+
+ 
+
+    RETURN @o_CusID
+END;
+ 
+
+ 

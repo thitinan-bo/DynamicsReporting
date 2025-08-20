@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="ItemCodeFixOwner">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userId" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="itemcode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ItemCodeFixOwnerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ItemCodeFixOwnerResult" type="tns:ItemCodeFixOwnerResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ItemCodeFixOwnerResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errcode" type="tns:ItemCodeFixOwnerResultMSG" />
+          <s:element minOccurs="1" maxOccurs="1" name="returnCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="errorDepscrption" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ItemCodeFixOwnerResultMSG">
+        <s:restriction base="s:string">
+          <s:enumeration value="itemCodeInvalid" />
+          <s:enumeration value="userInvaild" />
+          <s:enumeration value="itemcodeNotFound" />
+          <s:enumeration value="existUser" />
+          <s:enumeration value="updateFail" />
+          <s:enumeration value="success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CheckAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckAccountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckAccountResult" type="tns:CheckAccountResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CheckAccountResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="errorDesc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCharacterDetail">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="tns:GetCharacterRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetCharacterRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ServerID" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCharacterDetailResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCharacterDetailResult" type="tns:GetCharacterResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetCharacterResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ErrorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="result">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddItemToCharactor">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="tns:AddItemRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AddItemRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="idPlayer" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="serverIndex" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="itemName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="itemCount" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="abilityOption" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="endTime" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="bItemResist" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="nResistAbilityOption" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="bCharged" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="idSender" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="PiercedSize" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId0" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId1" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId2" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId3" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId4" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="dwKeepTime" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptItemId" type="s:long" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId5" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId6" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId7" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId8" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwItemId9" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UMPiercedSize" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwUMItemId0" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwUMItemId1" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwUMItemId2" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwUMItemId3" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="adwUMItemId4" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="IsTransformVisPet" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="idCouplePlayer" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LevelDown" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionOriginId" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtSize" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtFlag" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtDst1" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtAdj1" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtDst2" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtAdj2" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtDst3" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtAdj3" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtDst4" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RandomOptionExtAdj4" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="iReturn" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="purchaseKey" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AddItemToCharactorResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AddItemToCharactorResult" type="tns:AddItemResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AddItemResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ErrorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDescription" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetFriendEvents">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="character" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFriendEventsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFriendEventsResult" type="tns:GetFriendEventResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetFriendEventResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="errorDesc" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Level" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckOnlineAllServer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GameID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckOnlineAllServerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckOnlineAllServerResult" type="tns:CheckOnlineAllServerResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CheckOnlineAllServerResult">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="errorDesc" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="HoursOnline" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ShowCharacterName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="Use" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="Data" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ShowCharacterNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ShowCharacterNameResult" type="tns:ShowCharacterNameResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ShowCharacterNameResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="dsResult">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+          <s:element minOccurs="1" maxOccurs="1" name="ResultEnumShowCharacterName" type="tns:ResultShowCharacterName" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultShowCharacterName">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElseError" />
+          <s:enumeration value="UseInvalid" />
+          <s:enumeration value="Success" />
+          <s:enumeration value="UserIDInvalid" />
+          <s:enumeration value="UserNotFound" />
+          <s:enumeration value="CharacterNameInvalid" />
+          <s:enumeration value="CharacterNameNotFound" />
+          <s:enumeration value="SQL_ERROR" />
+          <s:enumeration value="SERVICE_ERROR" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UsedItemBreakByUserID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UsedItemBreakByUserIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UsedItemBreakByUserIDResult" type="tns:ResultUsedItemBreakByUserID" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultUsedItemBreakByUserID">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="errorDesc" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="ItemCodeFixOwnerSoapIn">
+    <wsdl:part name="parameters" element="tns:ItemCodeFixOwner" />
+  </wsdl:message>
+  <wsdl:message name="ItemCodeFixOwnerSoapOut">
+    <wsdl:part name="parameters" element="tns:ItemCodeFixOwnerResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckAccount" />
+  </wsdl:message>
+  <wsdl:message name="CheckAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCharacterDetailSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCharacterDetail" />
+  </wsdl:message>
+  <wsdl:message name="GetCharacterDetailSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCharacterDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddItemToCharactorSoapIn">
+    <wsdl:part name="parameters" element="tns:AddItemToCharactor" />
+  </wsdl:message>
+  <wsdl:message name="AddItemToCharactorSoapOut">
+    <wsdl:part name="parameters" element="tns:AddItemToCharactorResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFriendEventsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFriendEvents" />
+  </wsdl:message>
+  <wsdl:message name="GetFriendEventsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFriendEventsResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckOnlineAllServerSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckOnlineAllServer" />
+  </wsdl:message>
+  <wsdl:message name="CheckOnlineAllServerSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckOnlineAllServerResponse" />
+  </wsdl:message>
+  <wsdl:message name="ShowCharacterNameSoapIn">
+    <wsdl:part name="parameters" element="tns:ShowCharacterName" />
+  </wsdl:message>
+  <wsdl:message name="ShowCharacterNameSoapOut">
+    <wsdl:part name="parameters" element="tns:ShowCharacterNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="UsedItemBreakByUserIDSoapIn">
+    <wsdl:part name="parameters" element="tns:UsedItemBreakByUserID" />
+  </wsdl:message>
+  <wsdl:message name="UsedItemBreakByUserIDSoapOut">
+    <wsdl:part name="parameters" element="tns:UsedItemBreakByUserIDResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsFlyffCenterSoap">
+    <wsdl:operation name="ItemCodeFixOwner">
+      <wsdl:input message="tns:ItemCodeFixOwnerSoapIn" />
+      <wsdl:output message="tns:ItemCodeFixOwnerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccount">
+      <wsdl:input message="tns:CheckAccountSoapIn" />
+      <wsdl:output message="tns:CheckAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCharacterDetail">
+      <wsdl:input message="tns:GetCharacterDetailSoapIn" />
+      <wsdl:output message="tns:GetCharacterDetailSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddItemToCharactor">
+      <wsdl:input message="tns:AddItemToCharactorSoapIn" />
+      <wsdl:output message="tns:AddItemToCharactorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFriendEvents">
+      <wsdl:input message="tns:GetFriendEventsSoapIn" />
+      <wsdl:output message="tns:GetFriendEventsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckOnlineAllServer">
+      <wsdl:input message="tns:CheckOnlineAllServerSoapIn" />
+      <wsdl:output message="tns:CheckOnlineAllServerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ShowCharacterName">
+      <wsdl:input message="tns:ShowCharacterNameSoapIn" />
+      <wsdl:output message="tns:ShowCharacterNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UsedItemBreakByUserID">
+      <wsdl:input message="tns:UsedItemBreakByUserIDSoapIn" />
+      <wsdl:output message="tns:UsedItemBreakByUserIDSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsFlyffCenterSoap" type="tns:wsFlyffCenterSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ItemCodeFixOwner">
+      <soap:operation soapAction="http://tempuri.org/ItemCodeFixOwner" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccount">
+      <soap:operation soapAction="http://tempuri.org/CheckAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCharacterDetail">
+      <soap:operation soapAction="http://tempuri.org/GetCharacterDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddItemToCharactor">
+      <soap:operation soapAction="http://tempuri.org/AddItemToCharactor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFriendEvents">
+      <soap:operation soapAction="http://tempuri.org/GetFriendEvents" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOnlineAllServer">
+      <soap:operation soapAction="http://tempuri.org/CheckOnlineAllServer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowCharacterName">
+      <soap:operation soapAction="http://tempuri.org/ShowCharacterName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UsedItemBreakByUserID">
+      <soap:operation soapAction="http://tempuri.org/UsedItemBreakByUserID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsFlyffCenterSoap12" type="tns:wsFlyffCenterSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ItemCodeFixOwner">
+      <soap12:operation soapAction="http://tempuri.org/ItemCodeFixOwner" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAccount">
+      <soap12:operation soapAction="http://tempuri.org/CheckAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCharacterDetail">
+      <soap12:operation soapAction="http://tempuri.org/GetCharacterDetail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddItemToCharactor">
+      <soap12:operation soapAction="http://tempuri.org/AddItemToCharactor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFriendEvents">
+      <soap12:operation soapAction="http://tempuri.org/GetFriendEvents" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckOnlineAllServer">
+      <soap12:operation soapAction="http://tempuri.org/CheckOnlineAllServer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowCharacterName">
+      <soap12:operation soapAction="http://tempuri.org/ShowCharacterName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UsedItemBreakByUserID">
+      <soap12:operation soapAction="http://tempuri.org/UsedItemBreakByUserID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsFlyffCenter">
+    <wsdl:port name="wsFlyffCenterSoap" binding="tns:wsFlyffCenterSoap">
+      <soap:address location="http://192.168.22.130/wsFlyFFCheckItemCode/wsFlyffCenter.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsFlyffCenterSoap12" binding="tns:wsFlyffCenterSoap12">
+      <soap12:address location="http://192.168.22.130/wsFlyFFCheckItemCode/wsFlyffCenter.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

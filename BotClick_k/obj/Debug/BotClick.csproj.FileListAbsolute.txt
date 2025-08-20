@@ -1,0 +1,15 @@
+D:\Asiasoft\BotClick\BotClick\bin\Debug\BotClick.exe
+D:\Asiasoft\BotClick\BotClick\bin\Debug\BotClick.pdb
+D:\Asiasoft\BotClick\BotClick\obj\Debug\BotClick.Form1.resources
+D:\Asiasoft\BotClick\BotClick\obj\Debug\BotClick.Properties.Resources.resources
+D:\Asiasoft\BotClick\BotClick\obj\Debug\BotClick.csproj.GenerateResource.Cache
+D:\Asiasoft\BotClick\BotClick\obj\Debug\BotClick.exe
+D:\Asiasoft\BotClick\BotClick\obj\Debug\BotClick.pdb
+D:\Asiasoft\BotClick\BotClick\obj\Debug\BotClick.csprojResolveAssemblyReference.cache
+D:\Project\BotClick_k\bin\Debug\BotClick.exe
+D:\Project\BotClick_k\bin\Debug\BotClick.pdb
+D:\Project\BotClick_k\obj\Debug\BotClick.Form1.resources
+D:\Project\BotClick_k\obj\Debug\BotClick.Properties.Resources.resources
+D:\Project\BotClick_k\obj\Debug\BotClick.csproj.GenerateResource.cache
+D:\Project\BotClick_k\obj\Debug\BotClick.exe
+D:\Project\BotClick_k\obj\Debug\BotClick.pdb

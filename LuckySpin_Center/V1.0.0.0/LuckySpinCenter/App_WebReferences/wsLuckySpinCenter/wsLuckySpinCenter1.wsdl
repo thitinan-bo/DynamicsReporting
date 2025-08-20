@@ -1,0 +1,855 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="LogUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Page" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="LogMessage" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IP" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Browser" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LogUserResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="ChkPartnerCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkPartnerCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkPartnerCodeResult" type="tns:ArrayOfReturnDataCheckLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfReturnDataCheckLogin">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ReturnDataCheckLogin" nillable="true" type="tns:ReturnDataCheckLogin" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ReturnDataCheckLogin">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="LoginTypeID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="LoginType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Partner" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Domain" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Service_Code" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Signatrue" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Layout" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrifixUserNsmart" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="PrifixUserFixItem" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ChkEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkEventResult" type="tns:ReturnCheckEvent" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnCheckEvent">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="EventID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventDetail" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="GetPoint" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UsePoint" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="Currency" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="TypeTopUp" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventStatus" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ChkEvent" type="tns:ResultCheckEvent" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultCheckEvent">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElseError" />
+          <s:enumeration value="CloseEvent" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ChkUserInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="LoginTypeID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkUserInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkUserInfoResult" type="tns:ReturnCheckUserInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnCheckUserInfo">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LoginTypeID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="DateTime" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Point" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserInfo" type="tns:ResultCheckUserInfo" />
+          <s:element minOccurs="1" maxOccurs="1" name="GetBalancePoint" type="tns:ResultGetBalancePoint" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultCheckUserInfo">
+        <s:restriction base="s:string">
+          <s:enumeration value="ErrorOther" />
+          <s:enumeration value="Already" />
+          <s:enumeration value="NewUser" />
+        </s:restriction>
+      </s:simpleType>
+      <s:simpleType name="ResultGetBalancePoint">
+        <s:restriction base="s:string">
+          <s:enumeration value="ErrorOther" />
+          <s:enumeration value="SelPointError" />
+          <s:enumeration value="GetPointError" />
+          <s:enumeration value="UsePointError" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UpdBalancePoint">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Point" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckGetPoint" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="MissionID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdBalancePointResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdBalancePointResult" type="tns:ReturnCheckUserInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HistoryGetItem">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="HistoryGetItemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="HistoryGetItemResult" type="tns:ArrayOfReturnDataItem" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfReturnDataItem">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ReturnDataItem" nillable="true" type="tns:ReturnDataItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ReturnDataItem">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Idx" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemCodeIdx" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemDesc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemImage" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ItemImageDesc" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="ItemStatus" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Point" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserGetDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="UserGetItem" type="tns:ResultUserGetItem" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultUserGetItem">
+        <s:restriction base="s:string">
+          <s:enumeration value="ErrorOther" />
+          <s:enumeration value="ItemOutofStock" />
+          <s:enumeration value="UpdateError" />
+          <s:enumeration value="InsertError" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UserGetItem">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UserGetItemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserGetItemResult" type="tns:ReturnDataItem" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MissionList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserDate" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="MissionListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="MissionListResult" type="tns:ArrayOfReturnMission" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfReturnMission">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="ReturnMission" nillable="true" type="tns:ReturnMission" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ReturnMission">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Idx" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MissionID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="MissionName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MissionDesc" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Condition" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ConditionDesc" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MissionMap" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MissionType" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="MissionStatus" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="StatusGet" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Chanel" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Condition1" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Condition2" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="InsMission" type="tns:ResultInsMission" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultInsMission">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElseError" />
+          <s:enumeration value="InsertError" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ItemList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ItemListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ItemListResult" type="tns:ArrayOfReturnDataItem" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CountMission">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CountMissionResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CountMissionResult" type="tns:ReturnMission" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EventAULuckySpin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventNum" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EventAULuckySpinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="EventAULuckySpinResult" type="tns:ReturnEventAULuckySpin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnEventAULuckySpin">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Condition" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventAULuckySpin" type="tns:ResultEventAULuckySpin" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultEventAULuckySpin">
+        <s:restriction base="s:string">
+          <s:enumeration value="Fail" />
+          <s:enumeration value="UserNotFound" />
+          <s:enumeration value="EventNumInvalid" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ChkLoginOnlineTimeRAN">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkLoginOnlineTimeRANResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkLoginOnlineTimeRANResult" type="tns:ReturnChkLoginOnlineTimeRAN" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnChkLoginOnlineTimeRAN">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="OnlineTime" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="LoginOnlineTimeRAN" type="tns:ResultChkLoginOnlineTimeRAN" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultChkLoginOnlineTimeRAN">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElseError" />
+          <s:enumeration value="DateInvalit" />
+          <s:enumeration value="EndDateInvalit" />
+          <s:enumeration value="StartDateInvalit" />
+          <s:enumeration value="UserIDInvalit" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ChkDungeonRAN">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Dung" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChkDungeonRANResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ChkDungeonRANResult" type="tns:ReturnChkDungeonRAN" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnChkDungeonRAN">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="DungeonRAN" type="tns:ResultChkDungeonRAN" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultChkDungeonRAN">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElseError" />
+          <s:enumeration value="DungInvalid" />
+          <s:enumeration value="NotFinish" />
+          <s:enumeration value="UserIDNotFound" />
+          <s:enumeration value="DateInvalid" />
+          <s:enumeration value="userIDInvalid" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetBalancePointTSM">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Point" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CheckGetPoint" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetBalancePointTSMResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetBalancePointTSMResult" type="tns:ReturnCheckUserInfo" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UserGetItemTSM">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UserIdx" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventIdx" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UserGetItemTSMResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserGetItemTSMResult" type="tns:ReturnDataItem" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="LogUserSoapIn">
+    <wsdl:part name="parameters" element="tns:LogUser" />
+  </wsdl:message>
+  <wsdl:message name="LogUserSoapOut">
+    <wsdl:part name="parameters" element="tns:LogUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkPartnerCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:ChkPartnerCode" />
+  </wsdl:message>
+  <wsdl:message name="ChkPartnerCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkPartnerCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkEventSoapIn">
+    <wsdl:part name="parameters" element="tns:ChkEvent" />
+  </wsdl:message>
+  <wsdl:message name="ChkEventSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkUserInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:ChkUserInfo" />
+  </wsdl:message>
+  <wsdl:message name="ChkUserInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkUserInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdBalancePointSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdBalancePoint" />
+  </wsdl:message>
+  <wsdl:message name="UpdBalancePointSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdBalancePointResponse" />
+  </wsdl:message>
+  <wsdl:message name="HistoryGetItemSoapIn">
+    <wsdl:part name="parameters" element="tns:HistoryGetItem" />
+  </wsdl:message>
+  <wsdl:message name="HistoryGetItemSoapOut">
+    <wsdl:part name="parameters" element="tns:HistoryGetItemResponse" />
+  </wsdl:message>
+  <wsdl:message name="UserGetItemSoapIn">
+    <wsdl:part name="parameters" element="tns:UserGetItem" />
+  </wsdl:message>
+  <wsdl:message name="UserGetItemSoapOut">
+    <wsdl:part name="parameters" element="tns:UserGetItemResponse" />
+  </wsdl:message>
+  <wsdl:message name="MissionListSoapIn">
+    <wsdl:part name="parameters" element="tns:MissionList" />
+  </wsdl:message>
+  <wsdl:message name="MissionListSoapOut">
+    <wsdl:part name="parameters" element="tns:MissionListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ItemListSoapIn">
+    <wsdl:part name="parameters" element="tns:ItemList" />
+  </wsdl:message>
+  <wsdl:message name="ItemListSoapOut">
+    <wsdl:part name="parameters" element="tns:ItemListResponse" />
+  </wsdl:message>
+  <wsdl:message name="CountMissionSoapIn">
+    <wsdl:part name="parameters" element="tns:CountMission" />
+  </wsdl:message>
+  <wsdl:message name="CountMissionSoapOut">
+    <wsdl:part name="parameters" element="tns:CountMissionResponse" />
+  </wsdl:message>
+  <wsdl:message name="EventAULuckySpinSoapIn">
+    <wsdl:part name="parameters" element="tns:EventAULuckySpin" />
+  </wsdl:message>
+  <wsdl:message name="EventAULuckySpinSoapOut">
+    <wsdl:part name="parameters" element="tns:EventAULuckySpinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkLoginOnlineTimeRANSoapIn">
+    <wsdl:part name="parameters" element="tns:ChkLoginOnlineTimeRAN" />
+  </wsdl:message>
+  <wsdl:message name="ChkLoginOnlineTimeRANSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkLoginOnlineTimeRANResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChkDungeonRANSoapIn">
+    <wsdl:part name="parameters" element="tns:ChkDungeonRAN" />
+  </wsdl:message>
+  <wsdl:message name="ChkDungeonRANSoapOut">
+    <wsdl:part name="parameters" element="tns:ChkDungeonRANResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetBalancePointTSMSoapIn">
+    <wsdl:part name="parameters" element="tns:GetBalancePointTSM" />
+  </wsdl:message>
+  <wsdl:message name="GetBalancePointTSMSoapOut">
+    <wsdl:part name="parameters" element="tns:GetBalancePointTSMResponse" />
+  </wsdl:message>
+  <wsdl:message name="UserGetItemTSMSoapIn">
+    <wsdl:part name="parameters" element="tns:UserGetItemTSM" />
+  </wsdl:message>
+  <wsdl:message name="UserGetItemTSMSoapOut">
+    <wsdl:part name="parameters" element="tns:UserGetItemTSMResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ServiceSoap">
+    <wsdl:operation name="LogUser">
+      <wsdl:input message="tns:LogUserSoapIn" />
+      <wsdl:output message="tns:LogUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChkPartnerCode">
+      <wsdl:input message="tns:ChkPartnerCodeSoapIn" />
+      <wsdl:output message="tns:ChkPartnerCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChkEvent">
+      <wsdl:input message="tns:ChkEventSoapIn" />
+      <wsdl:output message="tns:ChkEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChkUserInfo">
+      <wsdl:input message="tns:ChkUserInfoSoapIn" />
+      <wsdl:output message="tns:ChkUserInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdBalancePoint">
+      <wsdl:input message="tns:UpdBalancePointSoapIn" />
+      <wsdl:output message="tns:UpdBalancePointSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="HistoryGetItem">
+      <wsdl:input message="tns:HistoryGetItemSoapIn" />
+      <wsdl:output message="tns:HistoryGetItemSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UserGetItem">
+      <wsdl:input message="tns:UserGetItemSoapIn" />
+      <wsdl:output message="tns:UserGetItemSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="MissionList">
+      <wsdl:input message="tns:MissionListSoapIn" />
+      <wsdl:output message="tns:MissionListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemList">
+      <wsdl:input message="tns:ItemListSoapIn" />
+      <wsdl:output message="tns:ItemListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CountMission">
+      <wsdl:input message="tns:CountMissionSoapIn" />
+      <wsdl:output message="tns:CountMissionSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EventAULuckySpin">
+      <wsdl:input message="tns:EventAULuckySpinSoapIn" />
+      <wsdl:output message="tns:EventAULuckySpinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChkLoginOnlineTimeRAN">
+      <wsdl:input message="tns:ChkLoginOnlineTimeRANSoapIn" />
+      <wsdl:output message="tns:ChkLoginOnlineTimeRANSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChkDungeonRAN">
+      <wsdl:input message="tns:ChkDungeonRANSoapIn" />
+      <wsdl:output message="tns:ChkDungeonRANSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBalancePointTSM">
+      <wsdl:input message="tns:GetBalancePointTSMSoapIn" />
+      <wsdl:output message="tns:GetBalancePointTSMSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UserGetItemTSM">
+      <wsdl:input message="tns:UserGetItemTSMSoapIn" />
+      <wsdl:output message="tns:UserGetItemTSMSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="ServiceSoap" type="tns:ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="LogUser">
+      <soap:operation soapAction="http://tempuri.org/LogUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkPartnerCode">
+      <soap:operation soapAction="http://tempuri.org/ChkPartnerCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkEvent">
+      <soap:operation soapAction="http://tempuri.org/ChkEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkUserInfo">
+      <soap:operation soapAction="http://tempuri.org/ChkUserInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdBalancePoint">
+      <soap:operation soapAction="http://tempuri.org/UpdBalancePoint" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HistoryGetItem">
+      <soap:operation soapAction="http://tempuri.org/HistoryGetItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UserGetItem">
+      <soap:operation soapAction="http://tempuri.org/UserGetItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MissionList">
+      <soap:operation soapAction="http://tempuri.org/MissionList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemList">
+      <soap:operation soapAction="http://tempuri.org/ItemList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CountMission">
+      <soap:operation soapAction="http://tempuri.org/CountMission" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventAULuckySpin">
+      <soap:operation soapAction="http://tempuri.org/EventAULuckySpin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkLoginOnlineTimeRAN">
+      <soap:operation soapAction="http://tempuri.org/ChkLoginOnlineTimeRAN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkDungeonRAN">
+      <soap:operation soapAction="http://tempuri.org/ChkDungeonRAN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBalancePointTSM">
+      <soap:operation soapAction="http://tempuri.org/GetBalancePointTSM" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UserGetItemTSM">
+      <soap:operation soapAction="http://tempuri.org/UserGetItemTSM" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="ServiceSoap12" type="tns:ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="LogUser">
+      <soap12:operation soapAction="http://tempuri.org/LogUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkPartnerCode">
+      <soap12:operation soapAction="http://tempuri.org/ChkPartnerCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkEvent">
+      <soap12:operation soapAction="http://tempuri.org/ChkEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkUserInfo">
+      <soap12:operation soapAction="http://tempuri.org/ChkUserInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdBalancePoint">
+      <soap12:operation soapAction="http://tempuri.org/UpdBalancePoint" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HistoryGetItem">
+      <soap12:operation soapAction="http://tempuri.org/HistoryGetItem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UserGetItem">
+      <soap12:operation soapAction="http://tempuri.org/UserGetItem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MissionList">
+      <soap12:operation soapAction="http://tempuri.org/MissionList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemList">
+      <soap12:operation soapAction="http://tempuri.org/ItemList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CountMission">
+      <soap12:operation soapAction="http://tempuri.org/CountMission" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventAULuckySpin">
+      <soap12:operation soapAction="http://tempuri.org/EventAULuckySpin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkLoginOnlineTimeRAN">
+      <soap12:operation soapAction="http://tempuri.org/ChkLoginOnlineTimeRAN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChkDungeonRAN">
+      <soap12:operation soapAction="http://tempuri.org/ChkDungeonRAN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBalancePointTSM">
+      <soap12:operation soapAction="http://tempuri.org/GetBalancePointTSM" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UserGetItemTSM">
+      <soap12:operation soapAction="http://tempuri.org/UserGetItemTSM" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="Service">
+    <wsdl:port name="ServiceSoap" binding="tns:ServiceSoap">
+      <soap:address location="http://192.168.22.133/wsLuckySpinCenter/wsLuckySpinCenter.asmx" />
+    </wsdl:port>
+    <wsdl:port name="ServiceSoap12" binding="tns:ServiceSoap12">
+      <soap12:address location="http://192.168.22.133/wsLuckySpinCenter/wsLuckySpinCenter.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,124 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 15
+VisualStudioVersion = 15.0.28307.1022
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "LuckySpinCenter", "LuckySpinCenter\", "{D5A70658-C884-4B72-96F2-498AFF560231}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_64906"
+		Debug.AspNetCompiler.PhysicalPath = "LuckySpinCenter\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64906\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_64906"
+		Release.AspNetCompiler.PhysicalPath = "LuckySpinCenter\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64906\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "64906"
+		SlnRelativePath = "LuckySpinCenter\"
+	EndProjectSection
+	ProjectSection(ProjectDependencies) = postProject
+		{67ABECEE-527B-4E80-9DAC-90CB428F249B} = {67ABECEE-527B-4E80-9DAC-90CB428F249B}
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "wsLuckySpinCenter", "wsLuckySpinCenter\", "{67ABECEE-527B-4E80-9DAC-90CB428F249B}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_64908"
+		Debug.AspNetCompiler.PhysicalPath = "wsLuckySpinCenter\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64908\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_64908"
+		Release.AspNetCompiler.PhysicalPath = "wsLuckySpinCenter\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_64908\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "64908"
+		SlnRelativePath = "wsLuckySpinCenter\"
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "LuckyAdmin", "LuckyAdmin\", "{87359AF6-BC98-4B4D-A4D4-FFBC94A861D8}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_1305"
+		Debug.AspNetCompiler.PhysicalPath = "LuckyAdmin\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_1305\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_1305"
+		Release.AspNetCompiler.PhysicalPath = "LuckyAdmin\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_1305\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "1305"
+		SlnRelativePath = "LuckyAdmin\"
+		DefaultWebSiteLanguage = "Visual C#"
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "LuckyAdminService", "LuckyAdminService\", "{14318374-3E67-4FA1-9473-34C53ADC7A0C}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_32460"
+		Debug.AspNetCompiler.PhysicalPath = "LuckyAdminService\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_32460\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_32460"
+		Release.AspNetCompiler.PhysicalPath = "LuckyAdminService\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_32460\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "32460"
+		SlnRelativePath = "LuckyAdminService\"
+		DefaultWebSiteLanguage = "Visual C#"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{D5A70658-C884-4B72-96F2-498AFF560231}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5A70658-C884-4B72-96F2-498AFF560231}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D5A70658-C884-4B72-96F2-498AFF560231}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{D5A70658-C884-4B72-96F2-498AFF560231}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{67ABECEE-527B-4E80-9DAC-90CB428F249B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{67ABECEE-527B-4E80-9DAC-90CB428F249B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{67ABECEE-527B-4E80-9DAC-90CB428F249B}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{67ABECEE-527B-4E80-9DAC-90CB428F249B}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{87359AF6-BC98-4B4D-A4D4-FFBC94A861D8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{87359AF6-BC98-4B4D-A4D4-FFBC94A861D8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{87359AF6-BC98-4B4D-A4D4-FFBC94A861D8}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{87359AF6-BC98-4B4D-A4D4-FFBC94A861D8}.Release|Any CPU.Build.0 = Debug|Any CPU
+		{14318374-3E67-4FA1-9473-34C53ADC7A0C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{14318374-3E67-4FA1-9473-34C53ADC7A0C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{14318374-3E67-4FA1-9473-34C53ADC7A0C}.Release|Any CPU.ActiveCfg = Debug|Any CPU
+		{14318374-3E67-4FA1-9473-34C53ADC7A0C}.Release|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {E0899EEA-196E-4CF6-9EA9-5BA0152ADC93}
+	EndGlobalSection
+EndGlobal

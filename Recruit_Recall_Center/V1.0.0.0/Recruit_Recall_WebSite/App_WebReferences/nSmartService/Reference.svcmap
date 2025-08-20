@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="9ad0ab86-60d7-44c1-bac3-ca74b9bf02ef" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="NSmartService.xsd" MetadataType="Schema" ID="da3b9211-1f07-46a2-a308-c600e92d6487" SourceId="1" SourceUrl="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc?xsd=xsd0" />
+    <MetadataFile FileName="NSmartService1.xsd" MetadataType="Schema" ID="38cc29d2-6d84-4acd-b75a-642fabb0edf0" SourceId="1" SourceUrl="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc?xsd=xsd1" />
+    <MetadataFile FileName="NSmartService2.xsd" MetadataType="Schema" ID="579cf1ce-20ff-441a-9898-d938ce16d3d5" SourceId="1" SourceUrl="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc?xsd=xsd2" />
+    <MetadataFile FileName="NSmartService3.xsd" MetadataType="Schema" ID="b51fb2a1-0f90-4e44-8b9a-0467bb7d9b74" SourceId="1" SourceUrl="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc?xsd=xsd3" />
+    <MetadataFile FileName="NSmartService.wsdl" MetadataType="Wsdl" ID="5e8f25b9-0bff-44e0-9c28-9fd0c44a3d85" SourceId="1" SourceUrl="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc?wsdl" />
+    <MetadataFile FileName="NSmartService.disco" MetadataType="Disco" ID="9f183d4b-026e-4010-9cda-839d985ad319" SourceId="1" SourceUrl="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

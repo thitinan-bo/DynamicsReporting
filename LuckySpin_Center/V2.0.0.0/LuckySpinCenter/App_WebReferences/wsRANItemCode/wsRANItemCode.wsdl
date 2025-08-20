@@ -1,0 +1,529 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="CheckItemCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="itemCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckItemCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckItemCodeResult" type="tns:ItemcodeCheck_Result" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ItemcodeCheck_Result">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errorcode" type="tns:ItemcodeCheck_ResultMSG" />
+          <s:element minOccurs="0" maxOccurs="1" name="errordes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="returnCode" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="return_Value" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="eventID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="eventName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="groupItemID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="groupItemName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="itemCode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="usedDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="expireDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="startDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="endDate" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ItemcodeCheck_ResultMSG">
+        <s:restriction base="s:string">
+          <s:enumeration value="notuse" />
+          <s:enumeration value="ItemcodeInvalid" />
+          <s:enumeration value="ItemcodeNotFound" />
+          <s:enumeration value="ItemcodeUseAlready" />
+          <s:enumeration value="SqlException" />
+          <s:enumeration value="Exception" />
+          <s:enumeration value="Default" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CheckSerealCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="itemCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckSerealCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckSerealCodeResult" type="tns:ItemcodeCheck_Result" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ItemCodeUse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="input" type="tns:RANItemcode_use" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RANItemcode_use">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Itemcode" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CharacterID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="serverID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="AcafeID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="IPAddress" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Email" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ItemCodeUseResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ItemCodeUseResult" type="tns:ItemcodeUse_Result" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ItemcodeUse_Result">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="UsedDate" type="s:dateTime" />
+          <s:element minOccurs="1" maxOccurs="1" name="GroupItemID" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="EventID" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="returnCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="errordes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="errorcode" type="tns:ItemcodeUse_ResultMSG" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ItemcodeUse_ResultMSG">
+        <s:restriction base="s:string">
+          <s:enumeration value="success" />
+          <s:enumeration value="ItemCodeNot15" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="ItemcodeNotinEvent" />
+          <s:enumeration value="ItemcodeUsed" />
+          <s:enumeration value="ItemcodeExpire" />
+          <s:enumeration value="NotOwner" />
+          <s:enumeration value="EventNotFound" />
+          <s:enumeration value="EventExpire" />
+          <s:enumeration value="OverUserLimit" />
+          <s:enumeration value="OverEventLimit" />
+          <s:enumeration value="GroupItemnotFound" />
+          <s:enumeration value="OverGroupLimit" />
+          <s:enumeration value="SqlException" />
+          <s:enumeration value="Exception" />
+          <s:enumeration value="Default" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="SearchToTNameByASID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchToTNameByASIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchToTNameByASIDResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchNicknameByUserID">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="o_err" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SearchNicknameByUserIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchNicknameByUserIDResult" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="o_err" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendItemToCharacter">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ItemID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="ItemCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendItemToCharacterResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SendItemToCharacterResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiveItemDescByNickname">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="itemdesc" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="nickname" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="pGiveCount" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GiveItemDescByNicknameResponse">
+        <s:complexType />
+      </s:element>
+      <s:element name="ItemCodeItemConfigList">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="groupItemID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ItemCodeItemConfigListResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ItemCodeItemConfigListResult" type="tns:ItemcodeToolCheck" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ItemcodeToolCheck">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errorcode" type="tns:ItemcodeToolCheck_ResultMSG" />
+          <s:element minOccurs="0" maxOccurs="1" name="errordes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="returnCode" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="return_Value" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="dataset_result">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ItemcodeToolCheck_ResultMSG">
+        <s:restriction base="s:string">
+          <s:enumeration value="success" />
+          <s:enumeration value="SqlException" />
+          <s:enumeration value="Exception" />
+          <s:enumeration value="Default" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ItemcodeFixOwner">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="itemCode" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ItemcodeFixOwnerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ItemcodeFixOwnerResult" type="tns:ItemcodeFixOwner_Result" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ItemcodeFixOwner_Result">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="errorcode" type="tns:ItemcodeFixOwner_ResultMSG" />
+          <s:element minOccurs="0" maxOccurs="1" name="errordes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="returnCode" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="return_Value" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="dataset_result">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ItemcodeFixOwner_ResultMSG">
+        <s:restriction base="s:string">
+          <s:enumeration value="success" />
+          <s:enumeration value="ItemcodeInvalid" />
+          <s:enumeration value="UserInvalid" />
+          <s:enumeration value="ItemcodeNotFound" />
+          <s:enumeration value="ExistUserCanNotFix" />
+          <s:enumeration value="UpdateFail" />
+          <s:enumeration value="SqlException" />
+          <s:enumeration value="Exception" />
+          <s:enumeration value="Default" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="CheckItemCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckItemCode" />
+  </wsdl:message>
+  <wsdl:message name="CheckItemCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckSerealCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckSerealCode" />
+  </wsdl:message>
+  <wsdl:message name="CheckSerealCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckSerealCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ItemCodeUseSoapIn">
+    <wsdl:part name="parameters" element="tns:ItemCodeUse" />
+  </wsdl:message>
+  <wsdl:message name="ItemCodeUseSoapOut">
+    <wsdl:part name="parameters" element="tns:ItemCodeUseResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchToTNameByASIDSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchToTNameByASID" />
+  </wsdl:message>
+  <wsdl:message name="SearchToTNameByASIDSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchToTNameByASIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="SearchNicknameByUserIDSoapIn">
+    <wsdl:part name="parameters" element="tns:SearchNicknameByUserID" />
+  </wsdl:message>
+  <wsdl:message name="SearchNicknameByUserIDSoapOut">
+    <wsdl:part name="parameters" element="tns:SearchNicknameByUserIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendItemToCharacterSoapIn">
+    <wsdl:part name="parameters" element="tns:SendItemToCharacter" />
+  </wsdl:message>
+  <wsdl:message name="SendItemToCharacterSoapOut">
+    <wsdl:part name="parameters" element="tns:SendItemToCharacterResponse" />
+  </wsdl:message>
+  <wsdl:message name="GiveItemDescByNicknameSoapIn">
+    <wsdl:part name="parameters" element="tns:GiveItemDescByNickname" />
+  </wsdl:message>
+  <wsdl:message name="GiveItemDescByNicknameSoapOut">
+    <wsdl:part name="parameters" element="tns:GiveItemDescByNicknameResponse" />
+  </wsdl:message>
+  <wsdl:message name="ItemCodeItemConfigListSoapIn">
+    <wsdl:part name="parameters" element="tns:ItemCodeItemConfigList" />
+  </wsdl:message>
+  <wsdl:message name="ItemCodeItemConfigListSoapOut">
+    <wsdl:part name="parameters" element="tns:ItemCodeItemConfigListResponse" />
+  </wsdl:message>
+  <wsdl:message name="ItemcodeFixOwnerSoapIn">
+    <wsdl:part name="parameters" element="tns:ItemcodeFixOwner" />
+  </wsdl:message>
+  <wsdl:message name="ItemcodeFixOwnerSoapOut">
+    <wsdl:part name="parameters" element="tns:ItemcodeFixOwnerResponse" />
+  </wsdl:message>
+  <wsdl:portType name="RANItemCodeServiceSoap">
+    <wsdl:operation name="CheckItemCode">
+      <wsdl:input message="tns:CheckItemCodeSoapIn" />
+      <wsdl:output message="tns:CheckItemCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSerealCode">
+      <wsdl:input message="tns:CheckSerealCodeSoapIn" />
+      <wsdl:output message="tns:CheckSerealCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeUse">
+      <wsdl:input message="tns:ItemCodeUseSoapIn" />
+      <wsdl:output message="tns:ItemCodeUseSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchToTNameByASID">
+      <wsdl:input message="tns:SearchToTNameByASIDSoapIn" />
+      <wsdl:output message="tns:SearchToTNameByASIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchNicknameByUserID">
+      <wsdl:input message="tns:SearchNicknameByUserIDSoapIn" />
+      <wsdl:output message="tns:SearchNicknameByUserIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendItemToCharacter">
+      <wsdl:input message="tns:SendItemToCharacterSoapIn" />
+      <wsdl:output message="tns:SendItemToCharacterSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GiveItemDescByNickname">
+      <wsdl:input message="tns:GiveItemDescByNicknameSoapIn" />
+      <wsdl:output message="tns:GiveItemDescByNicknameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeItemConfigList">
+      <wsdl:input message="tns:ItemCodeItemConfigListSoapIn" />
+      <wsdl:output message="tns:ItemCodeItemConfigListSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemcodeFixOwner">
+      <wsdl:input message="tns:ItemcodeFixOwnerSoapIn" />
+      <wsdl:output message="tns:ItemcodeFixOwnerSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="RANItemCodeServiceSoap" type="tns:RANItemCodeServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckItemCode">
+      <soap:operation soapAction="http://tempuri.org/CheckItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSerealCode">
+      <soap:operation soapAction="http://tempuri.org/CheckSerealCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeUse">
+      <soap:operation soapAction="http://tempuri.org/ItemCodeUse" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchToTNameByASID">
+      <soap:operation soapAction="http://tempuri.org/SearchToTNameByASID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchNicknameByUserID">
+      <soap:operation soapAction="http://tempuri.org/SearchNicknameByUserID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendItemToCharacter">
+      <soap:operation soapAction="http://tempuri.org/SendItemToCharacter" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiveItemDescByNickname">
+      <soap:operation soapAction="http://tempuri.org/GiveItemDescByNickname" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeItemConfigList">
+      <soap:operation soapAction="http://tempuri.org/ItemCodeItemConfigList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemcodeFixOwner">
+      <soap:operation soapAction="http://tempuri.org/ItemcodeFixOwner" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="RANItemCodeServiceSoap12" type="tns:RANItemCodeServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckItemCode">
+      <soap12:operation soapAction="http://tempuri.org/CheckItemCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSerealCode">
+      <soap12:operation soapAction="http://tempuri.org/CheckSerealCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeUse">
+      <soap12:operation soapAction="http://tempuri.org/ItemCodeUse" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchToTNameByASID">
+      <soap12:operation soapAction="http://tempuri.org/SearchToTNameByASID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchNicknameByUserID">
+      <soap12:operation soapAction="http://tempuri.org/SearchNicknameByUserID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendItemToCharacter">
+      <soap12:operation soapAction="http://tempuri.org/SendItemToCharacter" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GiveItemDescByNickname">
+      <soap12:operation soapAction="http://tempuri.org/GiveItemDescByNickname" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeItemConfigList">
+      <soap12:operation soapAction="http://tempuri.org/ItemCodeItemConfigList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemcodeFixOwner">
+      <soap12:operation soapAction="http://tempuri.org/ItemcodeFixOwner" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="RANItemCodeService">
+    <wsdl:port name="RANItemCodeServiceSoap" binding="tns:RANItemCodeServiceSoap">
+      <soap:address location="http://192.168.22.130/ItemCodeService/RANItemCode/wsRANItemCode.asmx" />
+    </wsdl:port>
+    <wsdl:port name="RANItemCodeServiceSoap12" binding="tns:RANItemCodeServiceSoap12">
+      <soap12:address location="http://192.168.22.130/ItemCodeService/RANItemCode/wsRANItemCode.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

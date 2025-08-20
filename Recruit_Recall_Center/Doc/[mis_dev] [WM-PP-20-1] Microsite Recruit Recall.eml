@@ -1,0 +1,2617 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=simple; d=asiasoft.co.th;
+	s=MDaemon; t=1578563469; x=1579168269; q=dns/txt; h=Precedence:
+	Sender:Message-ID:From:To:Cc:References:In-Reply-To:Subject:Date:
+	MIME-Version:Content-Type:Importance:List-ID:List-Post; bh=cRKoe
+	eoZQVoreNvYWfPbIQtSaaRiPD0d1l7UQlXXDL8=; b=cS1Vqxk4Dq6znECxZFdCO
+	Za0ihqAkcAAgt2gH+moKALuzfNtRk2XAGrxh71FR+i4nDC+dyJSxm80xqOaixP8D
+	Z02MnqsOOKG8uMmDRbLC00AmTbgnzkfY+8AJ/rG/kU4Lh/YBp89RwGUPGQUv2hjw
+	eCX/wZD6B/wVSOUDYqS+wY=
+Return-path: <Navakarn@asiasoft.co.th>
+Authentication-Results: asiasoft.co.th;
+	iprev=pass policy.iprev=202.183.148.44 reason="white listed" (MAIL Navakarn@asiasoft.co.th)
+Received: from TASPCREAOFFNAV [(202.183.148.44)] by asiasoft.co.th (119.46.249.245) 
+	with ESMTP id md50001818590.msg; Thu, 09 Jan 2020 16:51:07 +0700
+X-Spam-Processed: asiasoft.co.th, Thu, 09 Jan 2020 16:51:07 +0700
+	(not processed: message from trusted or authenticated source)
+X-MDRemoteIP: 202.183.148.44
+X-MDArrival-Date: Thu, 09 Jan 2020 16:51:07 +0700
+X-Rcpt-To: mis_dev@asiasoft.co.th
+X-MDRcpt-To: mis_dev@asiasoft.co.th
+X-Envelope-From: Navakarn@asiasoft.co.th
+X-MDaemon-Deliver-To: thitinan_p@asiasoft.co.th
+X-MDMailing-List: mis_dev@asiasoft.co.th
+Precedence: bulk
+Sender: mis_dev@asiasoft.co.th
+Message-ID: <MDAEMON-F202001091651.AA5107159md50056993627@asiasoft.co.th>
+From: "Navakarn Sompan" <Navakarn@asiasoft.co.th>
+To: "Thitinan Popumyai" <thitinan_p@asiasoft.co.th>
+Cc: <mis_dev@asiasoft.co.th>,
+	<mis_dba@asiasoft.co.th>,
+	<intra@asiasoft.co.th>,
+	"kritchawat@asiasoft.co.th" <Kritchawat@asiasoft.co.th>,
+	"Wiwat Tengphuttiphong" <wiwat@asiasoft.co.th>,
+	<nattawut@asiasoft.co.th>,
+	"Chawalit Tuanwetchayan" <chawalit@asiasoft.co.th>,
+	"Khemawat Dhanadith" <khemawat@asiasoft.co.th>,
+	"Varit Suwanjareun" <varit@asiasoft.co.th>,
+	"Athiwat Patthanajiranun" <athiwat@asiasoft.co.th>,
+	<akaraphol@asiasoft.co.th>,
+	"Teerawath Jangkrachang" <teerawath@asiasoft.co.th>,
+	<ponglikhit@asiasoft.co.th>,
+	"sirilak@asiasoft.co.th" <Sirilak@asiasoft.co.th>,
+	=?utf-8?B?J+C4nuC4teC5iOC5gOC4geC4tOC5ieC4mSc=?= <warat@asiasoft.co.th>,
+	"Panuwat Klindee" <panuwat@asiasoft.co.th>,
+	<karnrawee@asiasoft.co.th>,
+	=?utf-8?B?4Lie4Li14LmI4Lia4Lix4LiEIEdQ?= <suparat@asiasoft.co.th>,
+	=?utf-8?B?R00gLSDguYDguJrguLXguKLguKPguYw=?= <kasidit@asiasoft.co.th>,
+	<anuchsara@asiasoft.co.th>,
+	"sathaporn" <sathaporn@asiasoft.co.th>,
+	<prapat@asiasoft.co.th>,
+	"Kamonwan Chunnithurakarn" <kamonwan@asiasoft.co.th>,
+	"'Chanapat Vachiratamporn'" <chanapat@asiasoft.co.th>,
+	"Jumpon Sopapornamon" <Jumpon_s@asiasoft.co.th>,
+	"webteam" <webteam@asiasoft.co.th>,
+	<mis_dev@asiasoft.co.th>
+References: <9877c84b-6042-1c1e-5cf1-9899d64ed6bf@asiasoft.co.th> <c63a3f46-9090-6640-ee10-f65d43997f77@asiasoft.co.th> <b98724df-694f-3b80-604f-e885c76d7d05@asiasoft.co.th> <cdeb5488-cc45-e094-a33d-1d91357f8af2@asiasoft.co.th> <87424095-cc94-fa29-e775-c1a7b33f9512@asiasoft.co.th> <MDAEMON-F201912241734.AA3452422md50000162925@mail.asiasoft.co.th> <MDAEMON-F201912271731.AA3138125md50000236018@mail.asiasoft.co.th> <FA2818B69DE6423F85FB00EE01987EF5@asiasoft.local> <91153b6a-ad57-7641-289f-3dc56d0c89fe@asiasoft.co.th> <MDAEMON-F202001061144.AA4408429md50000349658@mail.asiasoft.co.th> <91AB8FBD4CFE47D4B9B6D40BB886B116@asiasoft.local> <f8ceba7f-627b-2354-d49f-5ca902902ec1@asiasoft.co.th> <MDAEMON-F202001081047.AA4733663md50000413705@mail.asiasoft.co.th> <MDAEMON-F202001081051.AA5130210md50000413921@mail.asiasoft.co.th> <MDAEMON-F202001081418.AA1819163md50000423999@mail.asiasoft.co.th> <BD34E073114D41AB9BE23B7C65DCAA4A@asiasoft.local>
+In-Reply-To: <BD34E073114D41AB9BE23B7C65DCAA4A@asiasoft.local>
+Subject: [mis_dev] [WM-PP-20-1] Microsite Recruit Recall
+Date: Thu, 9 Jan 2020 16:51:03 +0700
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+	boundary="----=_NextPart_000_0047_01D5C70C.FA860600"
+X-Priority: 3
+X-MSMail-Priority: Normal
+Importance: Normal
+X-Mailer: Microsoft Windows Live Mail 16.4.3508.205
+X-MimeOLE: Produced By Microsoft MimeOLE V16.4.3508.205
+List-ID: <mis_dev.asiasoft.co.th>
+List-Post: <mailto:mis_dev@asiasoft.co.th>
+
+This is a multi-part message in MIME format.
+
+------=_NextPart_000_0047_01D5C70C.FA860600
+Content-Type: text/plain;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B5=E0=B8=A1 =
+RAN
+
+Update Theme =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=
+=B8=A1=E0=B9=80=E0=B8=AA=E0=B8=A3=E0=B9=87=E0=B8=88=E0=B9=80=E0=B8=A3=E0=B8=
+=B5=E0=B8=A2=E0=B8=9A=E0=B8=A3=E0=B9=89=E0=B8=AD=E0=B8=A2=E0=B8=84=E0=B8=A3=
+=E0=B8=B1=E0=B8=9A =
+=E0=B8=95=E0=B8=A3=E0=B8=A7=E0=B8=88=E0=B8=AA=E0=B8=AD=E0=B8=9A=E0=B9=84=E0=
+=B8=94=E0=B9=89=E0=B8=95=E0=B8=B2=E0=B8=A1 Link =
+=E0=B8=94=E0=B9=89=E0=B8=B2=E0=B8=99=E0=B8=A5=E0=B9=88=E0=B8=B2=E0=B8=87=E0=
+=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A
+https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/index.html
+https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/index2.html
+
+=E0=B8=AB=E0=B8=B2=E0=B8=81=E0=B9=84=E0=B8=A1=E0=B9=88=E0=B8=A1=E0=B8=B5=E0=
+=B9=81=E0=B8=81=E0=B9=89=E0=B9=84=E0=B8=82 Theme =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=
+=B8=A1 =
+=E0=B8=84=E0=B8=AD=E0=B8=99=E0=B9=80=E0=B8=9F=E0=B8=B4=E0=B8=A1=E0=B9=80=E0=
+=B8=A1=E0=B8=A5=E0=B8=A5=E0=B9=8C=E0=B8=81=E0=B8=A5=E0=B8=B1=E0=B8=9A=E0=B9=
+=80=E0=B8=9E=E0=B8=B7=E0=B9=88=E0=B8=AD=E0=B8=94=E0=B8=B3=E0=B9=80=E0=B8=99=
+=E0=B8=B4=E0=B8=99=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B8=95=E0=B9=88=E0=B8=AD=E0=
+=B8=94=E0=B9=89=E0=B8=A7=E0=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A
+
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+Navakarn Sompan (New)=20
+Web Designer
+
+Asiasoft Corporation Public Company Limited.
+9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, Suanluang, =
+Bangkok 10250
+www.asiasoft.co.th
+
+Tel: 66(0) 2769-8600=20
+Mobile: 084-881-1713=20
+
+From: Anucha Srisawat=20
+Sent: Thursday, January 9, 2020 11:30 AM
+To: mis_div=20
+Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+intra@asiasoft.co.th ; kritchawat@asiasoft.co.th ; Wiwat Tengphuttiphong =
+; nattawut@asiasoft.co.th ; Chawalit Tuanwetchayan ; Khemawat Dhanadith =
+; Varit Suwanjareun ; Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th =
+; Teerawath Jangkrachang ; ponglikhit@asiasoft.co.th ; =
+sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th ; nitipee =
+sombatpinpong ; Kamonwan Chunnithurakarn ; 'Chanapat Vachiratamporn' ; =
+Jumpon Sopapornamon ; =E0=B8=99=E0=B8=B4=E0=B8=A7 Designer ; webteam=20
+Subject: Re: [WM-PP-20-1] Microsite Recruit Recall
+
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99 mis
+
+    =E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C Theme =
+=E0=B8=81=E0=B8=B4=E0=B8=88=E0=B8=81=E0=B8=A3=E0=B8=A3=E0=B8=A1 Recruit =
+=E0=B9=81=E0=B8=A5=E0=B8=B0 Recall =
+=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B8=81=E0=B8=A1 RAN =
+=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C=E0=B8=97=E0=
+=B8=B5=E0=B9=88=E0=B9=81=E0=B8=99=E0=B8=9A=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=
+=9A
+
+
+
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A / Thank you
+Best Regards,
+
+=E0=B8=AD=E0=B8=99=E0=B8=B8=E0=B8=8A=E0=B8=B2 =
+=E0=B8=A8=E0=B8=A3=E0=B8=B5=E0=B8=AA=E0=B8=A7=E0=B8=B1=E0=B8=AA=E0=B8=94=E0=
+=B8=B4=E0=B9=8C
+Anucha Srisawat (TAR)=20
+
+Senior Webmaster
+
+Asiasoft Corporation Public Company Limited.
+9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, Suanluang, =
+Bangkok 10250
+www.asiasoft.co.th=20
+Tel: 66(0) 2769-88888 ext. 8773=20
+
+DISCLAIMER=20
+
+This e-mail and any attachments hereto (?the E-mail?) may contain =
+information that is legally protected and/or confidential and/or =
+proprietary and transmitted for the sole use of the recipient(s) named =
+above only. If you are not the intended recipient of the E-mail, you are =
+hereby notified that any copy, retransmission, forward, disclose or use =
+of the E-mail in any manner whether in whole or in part for any purpose =
+is strictly prohibited and please notify the sender by return e-mail, =
+delete the original of the E-mail and destroy all copies immediately.
+Any unauthorised use or disclosure may be unlawful. Please note that =
+Asiasoft Corporation Public Company Limited accepts no responsibility =
+for any sending error or virus contamination of, or interference with, =
+the E-mail or for any loss or damage that may be incurred as a result of =
+the use of any information contained in the E-mail.
+
+
+From: Navakarn Sompan=20
+Sent: Wednesday, January 8, 2020 2:18 PM
+To: webteam@asiasoft.co.th=20
+Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+intra@asiasoft.co.th ; kritchawat@asiasoft.co.th ; Wiwat Tengphuttiphong =
+; nattawut@asiasoft.co.th ; Chawalit Tuanwetchayan ; Khemawat Dhanadith =
+; Varit Suwanjareun ; Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th =
+; Teerawath Jangkrachang ; ponglikhit@asiasoft.co.th ; =
+sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th ; nitipee =
+sombatpinpong ; Kamonwan Chunnithurakarn ; 'Chanapat Vachiratamporn' ; =
+Jumpon Sopapornamon=20
+Subject: Re: [WM-PP-20-1] Microsite Recruit Recall
+
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=
+=B8=95=E0=B9=89=E0=B8=B2 =E0=B8=97=E0=B8=AD=E0=B8=9B
+
+=E0=B8=AA=E0=B9=88=E0=B8=87 HTML =E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A =
+W:\=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=95=E0=B9=89=
+=E0=B8=B2\[WM-PP-20-1] Microsite Recruit Recall
+https://drive.google.com/drive/folders/1BB5-pkJKCFtN1FcV4f2eaQk0wIAMVxbD?=
+usp=3Dsharing
+
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+Navakarn Sompan (New)=20
+Web Designer
+
+Asiasoft Corporation Public Company Limited.
+9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, Suanluang, =
+Bangkok 10250
+www.asiasoft.co.th
+
+Tel: 66(0) 2769-8600=20
+Mobile: 084-881-1713=20
+
+From: Navakarn Sompan=20
+Sent: Wednesday, January 8, 2020 10:51 AM
+To: nitipee sombatpinpong ; Kamonwan Chunnithurakarn ; 'Chanapat =
+Vachiratamporn' ; Jumpon Sopapornamon=20
+Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+webteam@asiasoft.co.th ; intra@asiasoft.co.th ; =
+kritchawat@asiasoft.co.th ; Wiwat Tengphuttiphong ; =
+nattawut@asiasoft.co.th ; Chawalit Tuanwetchayan ; Khemawat Dhanadith ; =
+Varit Suwanjareun ; Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th ; =
+Teerawath Jangkrachang ; ponglikhit@asiasoft.co.th ; =
+sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th=20
+Subject: Re: [WM-PP-20-1] Microsite Recruit Recall
+
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B5=E0=B8=A1 =
+RAN AU TR
+
+=E0=B8=AB=E0=B8=B2=E0=B8=81=E0=B9=84=E0=B8=94=E0=B9=89=E0=B8=A3=E0=B8=B2=E0=
+=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=B8=A2=E0=B8=94 =
+Theme =E0=B9=81=E0=B8=A5=E0=B8=B0 Source File =
+=E0=B9=81=E0=B8=A5=E0=B9=89=E0=B8=A7=E0=B8=AA=E0=B8=B2=E0=B8=A1=E0=B8=B2=E0=
+=B8=A3=E0=B8=96=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87/=E0=B8=AA=E0=B9=88=E0=
+=B8=87=E0=B8=82=E0=B9=89=E0=B8=AD=E0=B8=A1=E0=B8=B9=E0=B8=A5 =
+=E0=B8=9C=E0=B9=88=E0=B8=B2=E0=B8=99 Loop Mail =
+=E0=B8=99=E0=B8=B5=E0=B9=89=E0=B8=95=E0=B9=88=E0=B8=AD=E0=B9=84=E0=B8=94=E0=
+=B9=89=E0=B9=80=E0=B8=A5=E0=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A
+
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+Navakarn Sompan (New)=20
+Web Designer
+
+Asiasoft Corporation Public Company Limited.
+9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, Suanluang, =
+Bangkok 10250
+www.asiasoft.co.th
+
+Tel: 66(0) 2769-8600=20
+Mobile: 084-881-1713=20
+
+From: Navakarn Sompan=20
+Sent: Wednesday, January 8, 2020 10:47 AM
+To: nitipee sombatpinpong ; Kamonwan Chunnithurakarn ; 'Chanapat =
+Vachiratamporn' ; Jumpon Sopapornamon=20
+Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+webteam@asiasoft.co.th ; intra@asiasoft.co.th ; =
+kritchawat@asiasoft.co.th ; Wiwat Tengphuttiphong ; =
+nattawut@asiasoft.co.th ; Chawalit Tuanwetchayan ; Khemawat Dhanadith ; =
+Varit Suwanjareun ; Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th ; =
+Teerawath Jangkrachang ; ponglikhit@asiasoft.co.th ; =
+sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th=20
+Subject: Re: [WM-PP-20-1] Microsite Recruit Recall
+
+=E0=B8=9B=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B9=83=E0=B8=8A=E0=B9=89=E0=B8=81=E0=
+=B8=B2=E0=B8=A3=E0=B9=80=E0=B9=80=E0=B8=AA=E0=B8=94=E0=B8=87=E0=B9=81=E0=B8=
+=9A=E0=B8=9A 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9 =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=9A=E0=B8=A3=E0=B9=89=E0=B8=AD=E0=
+=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A
+
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+Navakarn Sompan (New)=20
+Web Designer
+
+Asiasoft Corporation Public Company Limited.
+9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, Suanluang, =
+Bangkok 10250
+www.asiasoft.co.th
+
+Tel: 66(0) 2769-8600=20
+Mobile: 084-881-1713=20
+
+From: Jumpon Sopapornamon=20
+Sent: Wednesday, January 8, 2020 10:32 AM
+To: Navakarn Sompan ; nitipee sombatpinpong ; Kamonwan Chunnithurakarn ; =
+'Chanapat Vachiratamporn'=20
+Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+webteam@asiasoft.co.th ; intra@asiasoft.co.th ; =
+kritchawat@asiasoft.co.th ; Wiwat Tengphuttiphong ; =
+nattawut@asiasoft.co.th ; Chawalit Tuanwetchayan ; Khemawat Dhanadith ; =
+Varit Suwanjareun ; Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th ; =
+Teerawath Jangkrachang ; ponglikhit@asiasoft.co.th ; =
+sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th=20
+Subject: Re: [WM-PP-20-1] Microsite Recruit Recall
+
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=E0=
+=B8=99=E0=B8=B4=E0=B8=A7 =E0=B9=81=E0=B8=A5=E0=B8=B0 =
+=E0=B8=97=E0=B8=B8=E0=B8=81=E0=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=
+=B9=88=E0=B8=B0
+
+=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B9=80=E0=B9=80=E0=B8=AA=E0=B8=94=E0=B8=87=E0=
+=B8=9C=E0=B8=A5
+
+
+=E0=B9=80=E0=B8=A5=E0=B8=B7=E0=B8=AD=E0=B8=81=E0=B9=83=E0=B8=8A=E0=B9=89=E0=
+=B9=81=E0=B8=9A=E0=B8=9A 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9 =E0=B8=84=E0=B9=88=E0=B8=B0
+
+=E0=B8=AA=E0=B9=88=E0=B8=A7=E0=B8=99=E0=B8=95=E0=B8=A3=E0=B8=B5=E0=B8=A1=E0=
+=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B8=81=E0=B8=A1=E0=B9=81=E0=B8=A3=E0=B8=
+=99 =
+=E0=B8=88=E0=B8=B0=E0=B8=AA=E0=B9=88=E0=B8=87=E0=B8=82=E0=B9=89=E0=B8=AD=E0=
+=B8=A1=E0=B8=B9=E0=B8=A5=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=A0=E0=B8=B2=E0=B8=
+=A2=E0=B9=83=E0=B8=99=E0=B8=A7=E0=B8=B1=E0=B8=99=E0=B8=A8=E0=B8=B8=E0=B8=81=
+=E0=B8=A3=E0=B9=8C=E0=B8=97=E0=B8=B5=E0=B9=88 10 =
+=E0=B8=A1=E0=B8=81=E0=B8=A3=E0=B8=B2=E0=B8=84=E0=B8=A1 =
+=E0=B8=AD=E0=B8=B5=E0=B8=81=E0=B8=97=E0=B8=B5=E0=B8=84=E0=B9=88=E0=B8=B0
+
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+
+On 1/7/2020 11:39 AM, Navakarn Sompan wrote:
+
+  =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=E0=
+=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B =
+=E0=B9=81=E0=B8=A5=E0=B8=B0 =
+=E0=B8=97=E0=B8=B5=E0=B8=A1=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=
+=B8=B5=E0=B9=88=E0=B8=A2=E0=B8=A7=E0=B8=82=E0=B9=89=E0=B8=AD=E0=B8=87
+
+  =
+=E0=B8=97=E0=B8=B2=E0=B8=87=E0=B8=97=E0=B8=B5=E0=B8=A1=E0=B9=80=E0=B8=A7=E0=
+=B9=87=E0=B8=9A=E0=B9=84=E0=B8=94=E0=B9=89=E0=B8=9B=E0=B8=A3=E0=B8=B1=E0=B8=
+=9A Layout =
+=E0=B8=AB=E0=B8=99=E0=B9=89=E0=B8=B2=E0=B9=80=E0=B8=A7=E0=B9=87=E0=B8=9A =
+=E0=B8=88=E0=B8=B2=E0=B8=81=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B8=84=E0=B8=B8=E0=
+=B8=A2=E0=B9=83=E0=B8=99=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B8=9B=E0=B8=A3=E0=B8=
+=B0=E0=B8=8A=E0=B8=B8=E0=B8=A1 =
+=E0=B8=A1=E0=B8=B2=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=95=E0=B8=A3=E0=B8=A7=E0=
+=B8=88=E0=B8=AA=E0=B8=AD=E0=B8=9A=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=
+=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=B8=A1=E0=B8=95=E0=B8=B2=E0=B8=A1 Link =
+=E0=B8=94=E0=B9=89=E0=B8=B2=E0=B8=99=E0=B8=A5=E0=B9=88=E0=B8=B2=E0=B8=87=E0=
+=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A
+  https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/
+
+  =
+=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=
+=B8=A2=E0=B8=94=E0=B8=81=E0=B8=B2=E0=B8=A3 Update =
+=E0=B8=A1=E0=B8=B5=E0=B8=94=E0=B8=B1=E0=B8=87=E0=B8=99=E0=B8=B5=E0=B9=89
+
+      Header
+      - =
+=E0=B8=9B=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=A5=E0=B8=94=E0=B8=84=E0=B8=A7=E0=
+=B8=B2=E0=B8=A1=E0=B8=AA=E0=B8=B9=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=87 =
+Header =E0=B9=81=E0=B8=A5=E0=B8=B0 Title =
+=E0=B8=A5=E0=B8=87=E0=B9=80=E0=B8=A5=E0=B9=87=E0=B8=81=E0=B8=99=E0=B9=89=E0=
+=B8=AD=E0=B8=A2
+
+      Section =
+=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=A3=E0=B8=B2=E0=B8=87=E0=B8=A7=E0=B8=B1=E0=
+=B8=A5
+      - =E0=B8=95=E0=B8=B1=E0=B8=94 Title =E0=B8=AD=E0=B8=AD=E0=B8=81
+      - =
+=E0=B8=99=E0=B8=B3=E0=B8=81=E0=B8=A3=E0=B8=AD=E0=B8=9A=E0=B8=AD=E0=B8=AD=E0=
+=B8=81 1 =E0=B8=A3=E0=B8=B0=E0=B8=94=E0=B8=B1=E0=B8=9A
+      - =
+=E0=B8=9B=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=84=E0=B8=A7=E0=B8=B2=E0=B8=A1=E0=
+=B8=81=E0=B8=A7=E0=B9=89=E0=B8=B2=E0=B8=87=E0=B9=81=E0=B8=A5=E0=B8=B0=E0=B8=
+=AA=E0=B8=B5=E0=B9=83=E0=B8=99=E0=B8=88=E0=B8=B8=E0=B8=94=E0=B8=95=E0=B9=88=
+=E0=B8=B2=E0=B8=87=E0=B9=86=E0=B9=80=E0=B8=A5=E0=B9=87=E0=B8=81=E0=B8=99=E0=
+=B9=89=E0=B8=AD=E0=B8=A2
+
+      =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B8=95=E0=B8=B1=E0=B8=A7=E0=
+=B8=AD=E0=B8=A2=E0=B9=88=E0=B8=B2=E0=B8=87=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B9=
+=80=E0=B9=80=E0=B8=AA=E0=B8=94=E0=B8=87=E0=B8=9C=E0=B8=A5 =
+(=E0=B9=80=E0=B8=A5=E0=B8=B7=E0=B8=AD=E0=B8=81 1 =
+=E0=B9=81=E0=B8=9A=E0=B8=9A)
+      - 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9
+      - 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 4:3
+      - 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 1:1
+      - 3 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9
+      - 3 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 4:3
+      - 3 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 1:1
+
+  =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+  =E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+  Navakarn Sompan (New)=20
+  Web Designer
+
+  Asiasoft Corporation Public Company Limited.
+  9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, Suanluang, =
+Bangkok 10250
+  www.asiasoft.co.th
+
+  Tel: 66(0) 2769-8600=20
+  Mobile: 084-881-1713=20
+
+  From: Navakarn Sompan=20
+  Sent: Monday, January 6, 2020 11:44 AM
+  To: Jumpon Sopapornamon=20
+  Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+webteam@asiasoft.co.th ; intra@asiasoft.co.th ; =
+kritchawat@asiasoft.co.th ; nitipee sombatpinpong ; Wiwat =
+Tengphuttiphong ; nattawut@asiasoft.co.th ; Kamonwan Chunnithurakarn ; =
+Chawalit Tuanwetchayan ; Khemawat Dhanadith ; Varit Suwanjareun ; =
+Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th ; Teerawath =
+Jangkrachang ; ponglikhit@asiasoft.co.th ; sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; 'Chanapat Vachiratamporn' ; =
+karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th=20
+  Subject: Re: [WM-PP-20-1] Microsite Recruit Recall
+
+  =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=E0=
+=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B
+
+  =
+=E0=B8=AA=E0=B9=88=E0=B8=87=E0=B8=95=E0=B8=B1=E0=B8=A7=E0=B8=AD=E0=B8=A2=E0=
+=B9=88=E0=B8=B2=E0=B8=87=E0=B8=AB=E0=B8=99=E0=B9=89=E0=B8=B2=E0=B9=80=E0=B8=
+=A7=E0=B9=87=E0=B8=9A=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=95=E0=B8=A3=E0=B8=A7=
+=E0=B8=88=E0=B8=AA=E0=B8=AD=E0=B8=9A Theme =E0=B8=95=E0=B8=B2=E0=B8=A1 =
+Link =
+=E0=B8=94=E0=B9=89=E0=B8=B2=E0=B8=99=E0=B8=A5=E0=B9=88=E0=B8=B2=E0=B8=87=E0=
+=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A
+  https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/
+
+  =
+=E0=B8=A3=E0=B8=9A=E0=B8=81=E0=B8=A7=E0=B8=99=E0=B9=80=E0=B8=95=E0=B8=A3=E0=
+=B8=B5=E0=B8=A2=E0=B8=A1 =
+=E0=B9=80=E0=B8=99=E0=B8=B7=E0=B9=89=E0=B8=AD=E0=B8=AB=E0=B8=B2=E0=B9=83=E0=
+=B8=99=E0=B8=AA=E0=B9=88=E0=B8=A7=E0=B8=99=E0=B8=82=E0=B8=AD=E0=B8=87 =
+Header, Title =
+=E0=B8=AA=E0=B9=88=E0=B8=A7=E0=B8=99=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=A3=E0=
+=B8=B2=E0=B8=87=E0=B8=A7=E0=B8=B1=E0=B8=A5, =
+=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=
+=B8=A2=E0=B8=94=E0=B8=81=E0=B8=B4=E0=B8=88=E0=B8=81=E0=B8=A3=E0=B8=A3=E0=B8=
+=A1 =
+=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=94=E0=B9=89=E0=B8=A7=E0=B8=A2=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A
+
+  =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+  =E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+  Navakarn Sompan (New)=20
+  Web Designer
+
+  Asiasoft Corporation Public Company Limited.
+  9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, Suanluang, =
+Bangkok 10250
+  www.asiasoft.co.th
+
+  Tel: 66(0) 2769-8600=20
+  Mobile: 084-881-1713=20
+
+  From: Jumpon Sopapornamon=20
+  Sent: Monday, January 6, 2020 10:02 AM
+  To: Navakarn Sompan=20
+  Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+webteam@asiasoft.co.th ; intra@asiasoft.co.th ; =
+kritchawat@asiasoft.co.th ; nitipee sombatpinpong ; Wiwat =
+Tengphuttiphong ; nattawut@asiasoft.co.th ; Kamonwan Chunnithurakarn ; =
+Chawalit Tuanwetchayan ; Khemawat Dhanadith ; Varit Suwanjareun ; =
+Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th ; Teerawath =
+Jangkrachang ; ponglikhit@asiasoft.co.th ; sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; 'Chanapat Vachiratamporn' ; =
+karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th=20
+  Subject: Re: [WM-PP-20-1] Microsite Recruit Recall
+
+  =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=E0=
+=B8=99=E0=B8=B4=E0=B8=A7=E0=B8=84=E0=B9=88=E0=B8=B0
+
+  - Theme =
+=E0=B9=81=E0=B8=A2=E0=B8=81=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B9=80=E0=
+=B8=95=E0=B9=88=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=81=E0=B8=A1 =
+=E0=B9=84=E0=B8=A1=E0=B9=88=E0=B8=95=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B9=80=E0=
+=B9=80=E0=B8=A2=E0=B8=81 Theme =E0=B8=95=E0=B8=B2=E0=B8=A1 Recruit =
+=E0=B9=81=E0=B8=A5=E0=B8=B0 Recall =
+=E0=B9=83=E0=B8=8A=E0=B9=89=E0=B8=A3=E0=B9=88=E0=B8=A7=E0=B8=A1=E0=B8=81=E0=
+=B8=B1=E0=B8=99=E0=B9=84=E0=B8=94=E0=B9=89=E0=B9=80=E0=B8=A5=E0=B8=A2=E0=B8=
+=84=E0=B9=88=E0=B8=B0
+
+  =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+
+  On 1/6/2020 9:49 AM, Navakarn Sompan wrote:
+
+    =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=E0=
+=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B=20
+
+    =E0=B8=82=E0=B8=AD Feedback =
+=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=82=E0=B8=84=E0=B8=A3=E0=B8=87=E0=B8=81=E0=
+=B8=B2=E0=B8=A3=E0=B8=99=E0=B8=B5=E0=B9=89=E0=B8=94=E0=B9=89=E0=B8=A7=E0=B8=
+=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A
+
+    =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+    =E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+    Navakarn Sompan (New)=20
+    Web Designer
+
+    Asiasoft Corporation Public Company Limited.
+    9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, =
+Suanluang, Bangkok 10250
+    www.asiasoft.co.th
+
+    Tel: 66(0) 2769-8600=20
+    Mobile: 084-881-1713=20
+
+    From: Navakarn Sompan=20
+    Sent: Friday, December 27, 2019 5:27 PM
+    To: Jumpon Sopapornamon=20
+    Cc: mis_dev@asiasoft.co.th ; mis_dba@asiasoft.co.th ; =
+webteam@asiasoft.co.th ; intra@asiasoft.co.th ; =
+kritchawat@asiasoft.co.th ; nitipee sombatpinpong ; Wiwat =
+Tengphuttiphong ; nattawut@asiasoft.co.th ; Kamonwan Chunnithurakarn ; =
+Chawalit Tuanwetchayan ; Khemawat Dhanadith ; Varit Suwanjareun ; =
+Athiwat Patthanajiranun ; akaraphol@asiasoft.co.th ; Teerawath =
+Jangkrachang ; ponglikhit@asiasoft.co.th ; sirilak@asiasoft.co.th ; =
+'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=99=
+' ; Panuwat Klindee ; 'Chanapat Vachiratamporn' ; =
+karnrawee@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C ; =
+anuchsara@asiasoft.co.th ; sathaporn ; prapat@asiasoft.co.th=20
+    Subject: [WM-PP-20-1] Microsite Recruit Recall
+
+    =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=E0=
+=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B =
+=E0=B9=81=E0=B8=A5=E0=B8=B0=E0=B8=97=E0=B8=B5=E0=B8=A1=E0=B8=97=E0=B8=B5=E0=
+=B9=88=E0=B9=80=E0=B8=81=E0=B8=B5=E0=B9=88=E0=B8=A2=E0=B8=A7=E0=B8=82=E0=B9=
+=89=E0=B8=AD=E0=B8=87
+
+    =E0=B8=AA=E0=B9=88=E0=B8=87 Wireframe =
+=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=95=E0=B8=A3=E0=B8=A7=E0=B8=88=E0=B8=AA=E0=
+=B8=AD=E0=B8=9A Layout =
+=E0=B9=80=E0=B8=9A=E0=B8=B7=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=95=E0=B9=89=E0=
+=B8=99=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C=E0=B9=
+=80=E0=B9=80=E0=B8=99=E0=B8=9A=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A =
+(=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C=E0=B9=80=E0=B9=80=E0=B8=99=E0=B8=9A=
+ 1 =E0=B8=A3=E0=B8=B9=E0=B8=9B)
+    =
+=E0=B8=AB=E0=B8=B2=E0=B8=81=E0=B9=84=E0=B8=A1=E0=B9=88=E0=B8=A1=E0=B8=B5=E0=
+=B9=81=E0=B8=81=E0=B9=89=E0=B9=84=E0=B8=82=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=
+=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=B8=A1 =
+=E0=B8=A3=E0=B8=9A=E0=B8=81=E0=B8=A7=E0=B8=99=E0=B8=84=E0=B8=AD=E0=B8=99=E0=
+=B9=80=E0=B8=9F=E0=B8=B4=E0=B8=A1=E0=B8=81=E0=B8=A5=E0=B8=B1=E0=B8=9A=E0=B8=
+=A1=E0=B8=B2=E0=B9=80=E0=B8=9E=E0=B8=B7=E0=B9=88=E0=B8=AD=E0=B8=94=E0=B8=B3=
+=E0=B9=80=E0=B8=99=E0=B8=B4=E0=B8=99=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B8=95=E0=
+=B9=88=E0=B8=AD=E0=B8=94=E0=B9=89=E0=B8=A7=E0=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=
+=B1=E0=B8=9A
+
+    =
+=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=
+=B8=A2=E0=B8=94=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=
+=95=E0=B8=B4=E0=B8=A1
+    - =
+=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A=E0=B8=88=E0=B8=B0=E0=B8=94=E0=B8=B6=E0=
+=B8=87 List Banner =
+=E0=B8=A1=E0=B8=B2=E0=B9=81=E0=B8=AA=E0=B8=94=E0=B8=87=E0=B8=95=E0=B8=B2=E0=
+=B8=A1=E0=B9=80=E0=B8=87=E0=B8=B7=E0=B9=88=E0=B8=AD=E0=B8=99=E0=B9=84=E0=B8=
+=82=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B8=81=E0=B8=B3=E0=B8=AB=E0=B8=99=E0=B8=94=
+=E0=B9=84=E0=B8=A7=E0=B9=89
+    - Theme =E0=B8=88=E0=B8=B0=E0=B9=83=E0=B8=8A=E0=B9=89 Theme =
+=E0=B9=80=E0=B9=80=E0=B8=9A=E0=B8=9A=E0=B9=80=E0=B9=80=E0=B8=A2=E0=B8=81=E0=
+=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=80=E0=B8=81=E0=B8=A1
+
+    =
+=E0=B8=AA=E0=B8=AD=E0=B8=9A=E0=B8=96=E0=B8=B2=E0=B8=A1=E0=B9=80=E0=B8=9E=E0=
+=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=B8=A1=E0=B8=84=E0=B8=
+=A3=E0=B8=B1=E0=B8=9A
+    - Theme =
+=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B9=80=E0=B8=95=E0=B9=88=E0=B8=A5=E0=
+=B8=B0=E0=B9=80=E0=B8=81=E0=B8=A1 =
+=E0=B8=95=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B9=80=E0=B8=A2=E0=B8=81 =
+Theme =E0=B8=95=E0=B8=B2=E0=B8=A1 Recruit =E0=B9=81=E0=B8=A5=E0=B8=B0 =
+Recall =
+=E0=B8=AD=E0=B8=B5=E0=B8=81=E0=B8=AB=E0=B8=A3=E0=B8=B7=E0=B8=AD=E0=B9=84=E0=
+=B8=A1=E0=B9=88 =
+=E0=B8=AB=E0=B8=A3=E0=B8=B7=E0=B8=AD=E0=B9=83=E0=B8=8A=E0=B9=89=E0=B8=A3=E0=
+=B9=88=E0=B8=A7=E0=B8=A1=E0=B8=81=E0=B8=B1=E0=B8=99=E0=B8=84=E0=B8=A3=E0=B8=
+=B1=E0=B8=9A
+
+    =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=A3=E0=
+=B8=B1=E0=B8=9A
+
+    =E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=A3 =
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)
+    Navakarn Sompan (New)=20
+    Web Designer
+
+    Asiasoft Corporation Public Company Limited.
+    9 U.M. Tower, Room 9/283-5, 28th Floor, Ramkhamhaeng Road, =
+Suanluang, Bangkok 10250
+    www.asiasoft.co.th
+
+    Tel: 66(0) 2769-8600=20
+    Mobile: 084-881-1713=20
+
+    From: Jumpon Sopapornamon=20
+    Sent: Tuesday, December 24, 2019 5:34 PM
+    To: dev ; dba ; webteam@asiasoft.co.th ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=81=E0=B8=9B=E0=B9=89=E0=B8=87 MKT ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=A7=E0=B8=B1=E0=B8=95 MKT ; =
+=E0=B8=9E=E0=B8=B5 MKT ; me ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=A7=E0=B8=B1=E0=B8=95 ; =
+=E0=B8=99=E0=B8=B1=E0=B8=97 GP ; kamonwan@asiasoft.co.th ; =
+chawalit@asiasoft.co.th ; khemawat@asiasoft.co.th ; varit@asiasoft.co.th =
+; =E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=97=E0=B8=B2=E0=B8=A1=E0=B8=B0 APM ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=AD=E0=B9=8B=E0=B8=AD=E0=B8=87 APM ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=95=E0=B9=89 APM ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B5=E0=B8=A1 PM ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=82=E0=B8=AD=E0=B9=8A=E0=B8=84 PM ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=B8=B4=E0=B9=89=E0=B8=A5 =
+GP ; =E0=B9=80=E0=B8=9E=E0=B8=8A=E0=B8=A3 GP ; =
+=E0=B8=8B=E0=B8=B5=E0=B9=80=E0=B8=81=E0=B8=A1 GP ; =E0=B8=9B=E0=B8=B9 GP =
+; =E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=B8=84 GP ; =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C GP ; =
+=E0=B8=AD=E0=B8=AD GP ; =
+=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=AD=E0=B8=B1=E0=B8=99 ; =
+=E0=B8=9A=E0=B8=B8=E0=B8=84 GP=20
+    Subject: Re: [RAN] =
+=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=99=E0=B8=B1=E0=
+=B8=94=E0=B8=9A=E0=B8=A3=E0=B8=B5=E0=B8=9F=E0=B8=97=E0=B8=B3=E0=B8=A3=E0=B8=
+=B0=E0=B8=9A=E0=B8=9A Recruit+Recall
+
+    =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B8=A5=E0=B8=B9=E0=B8=9B=E0=
+=B9=80=E0=B8=A1=E0=B8=A5=E0=B8=82=E0=B8=AD=E0=B8=87 GP =
+=E0=B8=84=E0=B9=88=E0=B8=B0
+
+
+    On 12/24/2019 5:17 PM, Jumpon Sopapornamon wrote:
+
+      =
+=E0=B8=A5=E0=B8=B7=E0=B8=A1=E0=B9=81=E0=B8=99=E0=B8=9A=E0=B9=84=E0=B8=9F=E0=
+=B8=A5=E0=B9=8C
+
+      =
+=E0=B8=82=E0=B8=AD=E0=B8=AD=E0=B8=A0=E0=B8=B1=E0=B8=A2=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+
+      On 12/24/2019 5:16 PM, Jumpon Sopapornamon wrote:
+
+        =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B8=E0=B8=81=E0=
+=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=B9=88=E0=B8=B0
+
+        =
+=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=
+=B8=A2=E0=B8=94=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A=E0=B8=97=E0=B8=B1=E0=B9=
+=89=E0=B8=87=E0=B8=AB=E0=B8=A1=E0=B8=94=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=
+=E0=B8=9F=E0=B8=A5=E0=B9=8C=E0=B9=81=E0=B8=99=E0=B8=9A=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+        =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+
+        On 12/24/2019 10:28 AM, Jumpon Sopapornamon wrote:
+
+          =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B8=E0=B8=81=E0=
+=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=B9=88=E0=B8=B0
+
+          =
+=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=9B=E0=
+=B8=A3=E0=B8=B0=E0=B8=8A=E0=B8=B8=E0=B8=A1 =
+=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=AD=E0=B8=AD=E0=B8=99=E0=B9=84=E0=
+=B8=A5=E0=B8=99=E0=B9=8C 15.00 - 16.00 =E0=B8=99. =
+=E0=B8=99=E0=B8=B0=E0=B8=84=E0=B8=B0
+
+          =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+
+          On 12/23/2019 4:37 PM, Jumpon Sopapornamon wrote:
+
+            =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B8=E0=B8=81=E0=
+=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=B9=88=E0=B8=B0
+
+            =E0=B9=80=E0=B8=81=E0=B8=A1 RAN =
+=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=99=E0=B8=B1=E0=
+=B8=94=E0=B8=9A=E0=B8=A3=E0=B8=B5=E0=B8=9F=E0=B9=80=E0=B8=9E=E0=B8=B7=E0=B9=
+=88=E0=B8=AD=E0=B8=97=E0=B8=B3=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A =
+Recruit+Recall =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=
+=B8=A1
+            =
+=E0=B8=A7=E0=B8=B1=E0=B8=99=E0=B8=AD=E0=B8=B1=E0=B8=87=E0=B8=84=E0=B8=B2=E0=
+=B8=A3=E0=B8=97=E0=B8=B5=E0=B9=88 24 =
+=E0=B8=98=E0=B8=B1=E0=B8=99=E0=B8=A7=E0=B8=B2=E0=B8=84=E0=B8=A1 15.00 - =
+16.00 =E0=B8=99. =
+=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=9B=E0=B8=A3=E0=B8=B0=E0=B8=8A=E0=
+=B8=B8=E0=B8=A1=E0=B9=80=E0=B8=94=E0=B8=B5=E0=B8=A2=E0=B8=A7=E0=B9=81=E0=B8=
+=88=E0=B9=89=E0=B8=87=E0=B8=AD=E0=B8=B5=E0=B8=81=E0=B8=97=E0=B8=B5=E0=B8=84=
+=E0=B9=88=E0=B8=B0
+
+            =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+
+            On 12/18/2019 10:16 AM, Jumpon Sopapornamon wrote:
+
+              =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B5=E0=B8=A1 =
+MIS =E0=B9=81=E0=B8=A5=E0=B8=B0=E0=B8=97=E0=B8=B5=E0=B8=A1 =
+=E0=B9=80=E0=B8=A7=E0=B9=87=E0=B8=9A=E0=B8=84=E0=B9=88=E0=B8=B0
+
+              =E0=B9=80=E0=B8=81=E0=B8=A1 RAN =
+=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=99=E0=B8=B1=E0=
+=B8=94=E0=B8=9A=E0=B8=A3=E0=B8=B5=E0=B8=9F=E0=B9=80=E0=B8=9E=E0=B8=B7=E0=B9=
+=88=E0=B8=AD=E0=B8=97=E0=B8=B3=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A =
+Recruit+Recall
+              =
+=E0=B8=A7=E0=B8=B1=E0=B8=99=E0=B8=9E=E0=B8=A4=E0=B8=AB=E0=B8=B1=E0=B8=AA=E0=
+=B8=9A=E0=B8=94=E0=B8=B5=E0=B8=97=E0=B8=B5=E0=B9=88 19 =
+=E0=B8=98=E0=B8=B1=E0=B8=99=E0=B8=A7=E0=B8=B2=E0=B8=84=E0=B8=A1 14.00 - =
+16.00 =E0=B8=99. =
+=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=84=E0=B8=B2=E0=B8=A3=E0=B8=B2=E0=
+=B9=82=E0=B8=AD=E0=B9=80=E0=B8=81=E0=B8=B0=E0=B8=84=E0=B9=88=E0=B8=B0
+              =
+=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=
+=B8=A2=E0=B8=94=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=
+=8C=E0=B9=81=E0=B8=99=E0=B8=9A
+
+              =
+=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=
+=B8=B0
+
+
+              --=20
+              Best Regards,
+              =E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+              Mr.Jumpon Sopapornamon ( Souytee )=20
+              Game Leader Officer=20
+              Asiasoft Corporation Public Company Limited=20
+              9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+              Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+              http://www.asiasoft.co.th=20
+              Tel : 66(0) 2769-8832=20
+              Fax : 66(0) 2717-4290=20
+              Mobile : 081-850-4745=20
+
+
+              ******DISCLAIMER********=20
+              This e-mail and any attachments hereto (=E2=80=9Cthe =
+E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential and/or proprietary and transmitted for the sole use =
+of the recipient(s) named above only. If you are not the intended =
+recipient of the E-mail, you are hereby notified that any copy, =
+retransmission, forward, disclose or use of the E-mail in any manner =
+whether in whole or in part for any purpose is strictly prohibited and =
+please notify the sender by return e-mail, delete the original of the =
+E-mail and destroy all copies immediately. Any unauthorised use or =
+disclosure may be unlawful. Please note that Asiasoft Corporation Public =
+Company Limited accepts no responsibility for any sending error or virus =
+contamination of, or interference with, the E-mail or for any loss or =
+damage that may be incurred as a result of the use of any information =
+contained in the E-mail.=20
+            --=20
+            Best Regards,
+            =E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+            Mr.Jumpon Sopapornamon ( Souytee )=20
+            Game Leader Officer=20
+            Asiasoft Corporation Public Company Limited=20
+            9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+            Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+            http://www.asiasoft.co.th=20
+            Tel : 66(0) 2769-8832=20
+            Fax : 66(0) 2717-4290=20
+            Mobile : 081-850-4745=20
+
+
+            ******DISCLAIMER********=20
+            This e-mail and any attachments hereto (=E2=80=9Cthe =
+E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential and/or proprietary and transmitted for the sole use =
+of the recipient(s) named above only. If you are not the intended =
+recipient of the E-mail, you are hereby notified that any copy, =
+retransmission, forward, disclose or use of the E-mail in any manner =
+whether in whole or in part for any purpose is strictly prohibited and =
+please notify the sender by return e-mail, delete the original of the =
+E-mail and destroy all copies immediately. Any unauthorised use or =
+disclosure may be unlawful. Please note that Asiasoft Corporation Public =
+Company Limited accepts no responsibility for any sending error or virus =
+contamination of, or interference with, the E-mail or for any loss or =
+damage that may be incurred as a result of the use of any information =
+contained in the E-mail.=20
+          --=20
+          Best Regards,
+          =E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+          Mr.Jumpon Sopapornamon ( Souytee )=20
+          Game Leader Officer=20
+          Asiasoft Corporation Public Company Limited=20
+          9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+          Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+          http://www.asiasoft.co.th=20
+          Tel : 66(0) 2769-8832=20
+          Fax : 66(0) 2717-4290=20
+          Mobile : 081-850-4745=20
+
+
+          ******DISCLAIMER********=20
+          This e-mail and any attachments hereto (=E2=80=9Cthe =
+E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential and/or proprietary and transmitted for the sole use =
+of the recipient(s) named above only. If you are not the intended =
+recipient of the E-mail, you are hereby notified that any copy, =
+retransmission, forward, disclose or use of the E-mail in any manner =
+whether in whole or in part for any purpose is strictly prohibited and =
+please notify the sender by return e-mail, delete the original of the =
+E-mail and destroy all copies immediately. Any unauthorised use or =
+disclosure may be unlawful. Please note that Asiasoft Corporation Public =
+Company Limited accepts no responsibility for any sending error or virus =
+contamination of, or interference with, the E-mail or for any loss or =
+damage that may be incurred as a result of the use of any information =
+contained in the E-mail.=20
+        --=20
+        Best Regards,
+        =E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+        Mr.Jumpon Sopapornamon ( Souytee )=20
+        Game Leader Officer=20
+        Asiasoft Corporation Public Company Limited=20
+        9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+        Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+        http://www.asiasoft.co.th=20
+        Tel : 66(0) 2769-8832=20
+        Fax : 66(0) 2717-4290=20
+        Mobile : 081-850-4745=20
+
+
+        ******DISCLAIMER********=20
+        This e-mail and any attachments hereto (=E2=80=9Cthe =
+E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential and/or proprietary and transmitted for the sole use =
+of the recipient(s) named above only. If you are not the intended =
+recipient of the E-mail, you are hereby notified that any copy, =
+retransmission, forward, disclose or use of the E-mail in any manner =
+whether in whole or in part for any purpose is strictly prohibited and =
+please notify the sender by return e-mail, delete the original of the =
+E-mail and destroy all copies immediately. Any unauthorised use or =
+disclosure may be unlawful. Please note that Asiasoft Corporation Public =
+Company Limited accepts no responsibility for any sending error or virus =
+contamination of, or interference with, the E-mail or for any loss or =
+damage that may be incurred as a result of the use of any information =
+contained in the E-mail.=20
+      --=20
+      Best Regards,
+      =E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+      Mr.Jumpon Sopapornamon ( Souytee )=20
+      Game Leader Officer=20
+      Asiasoft Corporation Public Company Limited=20
+      9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+      Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+      http://www.asiasoft.co.th=20
+      Tel : 66(0) 2769-8832=20
+      Fax : 66(0) 2717-4290=20
+      Mobile : 081-850-4745=20
+
+
+      ******DISCLAIMER********=20
+      This e-mail and any attachments hereto (=E2=80=9Cthe =
+E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential and/or proprietary and transmitted for the sole use =
+of the recipient(s) named above only. If you are not the intended =
+recipient of the E-mail, you are hereby notified that any copy, =
+retransmission, forward, disclose or use of the E-mail in any manner =
+whether in whole or in part for any purpose is strictly prohibited and =
+please notify the sender by return e-mail, delete the original of the =
+E-mail and destroy all copies immediately. Any unauthorised use or =
+disclosure may be unlawful. Please note that Asiasoft Corporation Public =
+Company Limited accepts no responsibility for any sending error or virus =
+contamination of, or interference with, the E-mail or for any loss or =
+damage that may be incurred as a result of the use of any information =
+contained in the E-mail.=20
+    --=20
+    Best Regards,
+    =E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+    Mr.Jumpon Sopapornamon ( Souytee )=20
+    Game Leader Officer=20
+    Asiasoft Corporation Public Company Limited=20
+    9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+    Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+    http://www.asiasoft.co.th=20
+    Tel : 66(0) 2769-8832=20
+    Fax : 66(0) 2717-4290=20
+    Mobile : 081-850-4745=20
+
+
+    ******DISCLAIMER********=20
+    This e-mail and any attachments hereto (=E2=80=9Cthe =
+E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential and/or proprietary and transmitted for the sole use =
+of the recipient(s) named above only. If you are not the intended =
+recipient of the E-mail, you are hereby notified that any copy, =
+retransmission, forward, disclose or use of the E-mail in any manner =
+whether in whole or in part for any purpose is strictly prohibited and =
+please notify the sender by return e-mail, delete the original of the =
+E-mail and destroy all copies immediately. Any unauthorised use or =
+disclosure may be unlawful. Please note that Asiasoft Corporation Public =
+Company Limited accepts no responsibility for any sending error or virus =
+contamination of, or interference with, the E-mail or for any loss or =
+damage that may be incurred as a result of the use of any information =
+contained in the E-mail.=20
+  --=20
+  Best Regards,
+  =E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+  Mr.Jumpon Sopapornamon ( Souytee )=20
+  Game Leader Officer=20
+  Asiasoft Corporation Public Company Limited=20
+  9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+  Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+  http://www.asiasoft.co.th=20
+  Tel : 66(0) 2769-8832=20
+  Fax : 66(0) 2717-4290=20
+  Mobile : 081-850-4745=20
+
+
+  ******DISCLAIMER********=20
+  This e-mail and any attachments hereto (=E2=80=9Cthe E-mail=E2=80=9D) =
+may contain information that is legally protected and/or confidential =
+and/or proprietary and transmitted for the sole use of the recipient(s) =
+named above only. If you are not the intended recipient of the E-mail, =
+you are hereby notified that any copy, retransmission, forward, disclose =
+or use of the E-mail in any manner whether in whole or in part for any =
+purpose is strictly prohibited and please notify the sender by return =
+e-mail, delete the original of the E-mail and destroy all copies =
+immediately. Any unauthorised use or disclosure may be unlawful. Please =
+note that Asiasoft Corporation Public Company Limited accepts no =
+responsibility for any sending error or virus contamination of, or =
+interference with, the E-mail or for any loss or damage that may be =
+incurred as a result of the use of any information contained in the =
+E-mail.=20
+--=20
+Best Regards,
+=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+Mr.Jumpon Sopapornamon ( Souytee )=20
+Game Leader Officer=20
+Asiasoft Corporation Public Company Limited=20
+9 U.M. Tower, Room 9/283-5, 28th Floor,=20
+Ramkhamhaeng Road,Suanluang, Bangkok 10250=20
+http://www.asiasoft.co.th=20
+Tel : 66(0) 2769-8832=20
+Fax : 66(0) 2717-4290=20
+Mobile : 081-850-4745=20
+
+
+******DISCLAIMER********=20
+This e-mail and any attachments hereto (=E2=80=9Cthe E-mail=E2=80=9D) =
+may contain information that is legally protected and/or confidential =
+and/or proprietary and transmitted for the sole use of the recipient(s) =
+named above only. If you are not the intended recipient of the E-mail, =
+you are hereby notified that any copy, retransmission, forward, disclose =
+or use of the E-mail in any manner whether in whole or in part for any =
+purpose is strictly prohibited and please notify the sender by return =
+e-mail, delete the original of the E-mail and destroy all copies =
+immediately. Any unauthorised use or disclosure may be unlawful. Please =
+note that Asiasoft Corporation Public Company Limited accepts no =
+responsibility for any sending error or virus contamination of, or =
+interference with, the E-mail or for any loss or damage that may be =
+incurred as a result of the use of any information contained in the =
+E-mail. 
+------=_NextPart_000_0047_01D5C70C.FA860600
+Content-Type: text/html;
+	charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<HTML><HEAD>
+<META content=3D"text/html; charset=3DUTF-8" =
+http-equiv=3DContent-Type></HEAD>
+<BODY dir=3Dltr text=3D#000000 bgColor=3D#ffffff>
+<DIV dir=3Dltr>
+<DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: #000000">
+<DIV><STRONG><FONT =
+size=3D4>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B5=E0=
+=B8=A1 RAN</FONT></STRONG></DIV>
+<DIV>&nbsp;</DIV>
+<DIV>Update Theme =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=
+=B8=A1=E0=B9=80=E0=B8=AA=E0=B8=A3=E0=B9=87=E0=B8=88=E0=B9=80=E0=B8=A3=E0=B8=
+=B5=E0=B8=A2=E0=B8=9A=E0=B8=A3=E0=B9=89=E0=B8=AD=E0=B8=A2=E0=B8=84=E0=B8=A3=
+=E0=B8=B1=E0=B8=9A =
+=E0=B8=95=E0=B8=A3=E0=B8=A7=E0=B8=88=E0=B8=AA=E0=B8=AD=E0=B8=9A=E0=B9=84=E0=
+=B8=94=E0=B9=89=E0=B8=95=E0=B8=B2=E0=B8=A1 Link=20
+=E0=B8=94=E0=B9=89=E0=B8=B2=E0=B8=99=E0=B8=A5=E0=B9=88=E0=B8=B2=E0=B8=87=E0=
+=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</DIV>
+<DIV><A=20
+style=3D'href: =
+"https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/index.html"=
+'=20
+href=3D"https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/inde=
+x.html"><FONT=20
+face=3D"Times New =
+Roman">https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/index=
+.html</FONT></A></DIV>
+<DIV><A=20
+style=3D'href: =
+"https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/index2.html=
+"'=20
+href=3D"https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/inde=
+x2.html"><FONT=20
+face=3D"Times New =
+Roman">https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/index=
+2.html</FONT></A></DIV>
+<DIV>&nbsp;</DIV>
+<DIV>=E0=B8=AB=E0=B8=B2=E0=B8=81=E0=B9=84=E0=B8=A1=E0=B9=88=E0=B8=A1=E0=B8=
+=B5=E0=B9=81=E0=B8=81=E0=B9=89=E0=B9=84=E0=B8=82 Theme =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=
+=B8=A1=20
+=E0=B8=84=E0=B8=AD=E0=B8=99=E0=B9=80=E0=B8=9F=E0=B8=B4=E0=B8=A1=E0=B9=80=E0=
+=B8=A1=E0=B8=A5=E0=B8=A5=E0=B9=8C=E0=B8=81=E0=B8=A5=E0=B8=B1=E0=B8=9A=E0=B9=
+=80=E0=B8=9E=E0=B8=B7=E0=B9=88=E0=B8=AD=E0=B8=94=E0=B8=B3=E0=B9=80=E0=B8=99=
+=E0=B8=B4=E0=B8=99=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B8=95=E0=B9=88=E0=B8=AD=E0=
+=B8=94=E0=B9=89=E0=B8=A7=E0=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</DI=
+V>
+<DIV>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, 28th =
+Floor,=20
+Ramkhamhaeng Road, Suanluang, Bangkok =
+10250<BR>www.asiasoft.co.th<BR><BR>Tel:=20
+66(0) 2769-8600 <BR>Mobile: 084-881-1713 </DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV style=3D"FONT: 10pt tahoma">
+<DIV>&nbsp;</DIV>
+<DIV style=3D"BACKGROUND: #f5f5f5">
+<DIV style=3D"font-color: black"><B>From:</B> <A=20
+title=3Danucha@asiasoft.co.th>Anucha Srisawat</A> </DIV>
+<DIV><B>Sent:</B> Thursday, January 9, 2020 11:30 AM</DIV>
+<DIV><B>To:</B> <A title=3Dmis_dev@asiasoft.co.th>mis_div</A> </DIV>
+<DIV><B>Cc:</B> <A =
+title=3Dmis_dev@asiasoft.co.th>mis_dev@asiasoft.co.th</A> ; <A=20
+title=3Dmis_dba@asiasoft.co.th>mis_dba@asiasoft.co.th</A> ; <A=20
+title=3Dintra@asiasoft.co.th>intra@asiasoft.co.th</A> ; <A=20
+title=3DKritchawat@asiasoft.co.th>kritchawat@asiasoft.co.th</A> ; <A=20
+title=3Dwiwat@asiasoft.co.th>Wiwat Tengphuttiphong</A> ; <A=20
+title=3Dnattawut@asiasoft.co.th>nattawut@asiasoft.co.th</A> ; <A=20
+title=3Dchawalit@asiasoft.co.th>Chawalit Tuanwetchayan</A> ; <A=20
+title=3Dkhemawat@asiasoft.co.th>Khemawat Dhanadith</A> ; <A=20
+title=3Dvarit@asiasoft.co.th>Varit Suwanjareun</A> ; <A=20
+title=3Dathiwat@asiasoft.co.th>Athiwat Patthanajiranun</A> ; <A=20
+title=3Dakaraphol@asiasoft.co.th>akaraphol@asiasoft.co.th</A> ; <A=20
+title=3Dteerawath@asiasoft.co.th>Teerawath Jangkrachang</A> ; <A=20
+title=3Dponglikhit@asiasoft.co.th>ponglikhit@asiasoft.co.th</A> ; <A=20
+title=3DSirilak@asiasoft.co.th>sirilak@asiasoft.co.th</A> ; <A=20
+title=3Dwarat@asiasoft.co.th>'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=
+=E0=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+title=3Dpanuwat@asiasoft.co.th>Panuwat Klindee</A> ; <A=20
+title=3Dkarnrawee@asiasoft.co.th>karnrawee@asiasoft.co.th</A> ; <A=20
+title=3Dsuparat@asiasoft.co.th>=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=
+=B1=E0=B8=84 GP</A> ; <A title=3Dkasidit@asiasoft.co.th>GM=20
+- =E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A =
+title=3Danuchsara@asiasoft.co.th>anuchsara@asiasoft.co.th</A> ;=20
+<A title=3Dsathaporn@asiasoft.co.th>sathaporn</A> ; <A=20
+title=3Dprapat@asiasoft.co.th>prapat@asiasoft.co.th</A> ; <A=20
+title=3Dnitipee@asiasoft.co.th>nitipee sombatpinpong</A> ; <A=20
+title=3Dkamonwan@asiasoft.co.th>Kamonwan Chunnithurakarn</A> ; <A=20
+title=3Dchanapat@asiasoft.co.th>'Chanapat Vachiratamporn'</A> ; <A=20
+title=3DJumpon_s@asiasoft.co.th>Jumpon Sopapornamon</A> ; <A=20
+title=3DNavakarn@asiasoft.co.th>=E0=B8=99=E0=B8=B4=E0=B8=A7 Designer</A> =
+; <A=20
+title=3Dwebteam@asiasoft.co.th>webteam</A> </DIV>
+<DIV><B>Subject:</B> Re: [WM-PP-20-1] Microsite Recruit =
+Recall</DIV></DIV></DIV>
+<DIV>&nbsp;</DIV></DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV dir=3Dltr>
+<DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: #000000">
+<DIV>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99 mis</DIV>
+<DIV>&nbsp;</DIV>
+<DIV>&nbsp;&nbsp;&nbsp; =E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C Theme =
+=E0=B8=81=E0=B8=B4=E0=B8=88=E0=B8=81=E0=B8=A3=E0=B8=A3=E0=B8=A1 Recruit =
+=E0=B9=81=E0=B8=A5=E0=B8=B0 Recall =
+=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B8=81=E0=B8=A1 RAN=20
+=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C=E0=B8=97=E0=
+=B8=B5=E0=B9=88=E0=B9=81=E0=B8=99=E0=B8=9A=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=
+=9A</DIV>
+<DIV>&nbsp;</DIV>
+<DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000"><LINK=20
+rel=3Dstylesheet =
+href=3D"https://fonts.googleapis.com/css?family=3DKanit:300">
+<STYLE type=3Dtext/css>
+body {
+	margin: 0px;
+	font-family: 'Kanit', sans-serif;
+	font-size:13px;
+	color:#333;
+}
+.name{
+	text-shadow:#888 1px 1px 1px;
+	font-size:14px;
+}
+</STYLE>
+<BR>
+<DIV style=3D"COLOR: #333; PADDING-LEFT: =
+5px">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B8=
+=A3=E0=B8=B1=E0=B8=9A / Thank you<BR>Best=20
+Regards,<BR><BR><STRONG =
+class=3Dname>=E0=B8=AD=E0=B8=99=E0=B8=B8=E0=B8=8A=E0=B8=B2 =
+=E0=B8=A8=E0=B8=A3=E0=B8=B5=E0=B8=AA=E0=B8=A7=E0=B8=B1=E0=B8=AA=E0=B8=94=E0=
+=B8=B4=E0=B9=8C<BR>Anucha Srisawat=20
+(TAR)</STRONG> <BR><BR><STRONG>Senior Webmaster</STRONG><BR><BR>Asiasoft =
+
+Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, 28th =
+Floor,=20
+Ramkhamhaeng Road, Suanluang, Bangkok 10250<BR><A=20
+title=3D"Asiasoft Coropration Public Company Limited"=20
+href=3D"http://www.asiasoft.co.th/" target=3D_blank>www.asiasoft.co.th =
+</A><BR>Tel:=20
+66(0) 2769-88888 ext. 8773 <BR>
+<P align=3Dcenter><U>DISCLAIMER</U><U> </U></P>
+<P style=3D"FONT-SIZE: 11px" align=3Dcenter>This e-mail and any =
+attachments hereto=20
+(?the E-mail?) may contain information that is legally protected and/or=20
+confidential and/or proprietary and transmitted for the sole use of the=20
+recipient(s) named above only. If you are not the intended recipient of =
+the=20
+E-mail, you are hereby notified that any copy, retransmission, forward, =
+disclose=20
+or use of the E-mail in any manner whether in whole or in part for any =
+purpose=20
+is strictly prohibited and please notify the sender by return e-mail, =
+delete the=20
+original of the E-mail and destroy all copies immediately.<BR>Any =
+unauthorised=20
+use or disclosure may be unlawful. Please note that Asiasoft Corporation =
+Public=20
+Company Limited accepts no responsibility for any sending error or virus =
+
+contamination of, or interference with, the E-mail or for any loss or =
+damage=20
+that may be incurred as a result of the use of any information contained =
+in the=20
+E-mail.</P></DIV></DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV style=3D"FONT: 10pt tahoma">
+<DIV>&nbsp;</DIV>
+<DIV style=3D"BACKGROUND: #f5f5f5">
+<DIV style=3D"font-color: black"><B>From:</B> <A=20
+title=3DNavakarn@asiasoft.co.th>Navakarn Sompan</A> </DIV>
+<DIV><B>Sent:</B> Wednesday, January 8, 2020 2:18 PM</DIV>
+<DIV><B>To:</B> <A =
+title=3Dwebteam@asiasoft.co.th>webteam@asiasoft.co.th</A>=20
+</DIV>
+<DIV><B>Cc:</B> <A =
+title=3Dmis_dev@asiasoft.co.th>mis_dev@asiasoft.co.th</A> ; <A=20
+title=3Dmis_dba@asiasoft.co.th>mis_dba@asiasoft.co.th</A> ; <A=20
+title=3Dintra@asiasoft.co.th>intra@asiasoft.co.th</A> ; <A=20
+title=3DKritchawat@asiasoft.co.th>kritchawat@asiasoft.co.th</A> ; <A=20
+title=3Dwiwat@asiasoft.co.th>Wiwat Tengphuttiphong</A> ; <A=20
+title=3Dnattawut@asiasoft.co.th>nattawut@asiasoft.co.th</A> ; <A=20
+title=3Dchawalit@asiasoft.co.th>Chawalit Tuanwetchayan</A> ; <A=20
+title=3Dkhemawat@asiasoft.co.th>Khemawat Dhanadith</A> ; <A=20
+title=3Dvarit@asiasoft.co.th>Varit Suwanjareun</A> ; <A=20
+title=3Dathiwat@asiasoft.co.th>Athiwat Patthanajiranun</A> ; <A=20
+title=3Dakaraphol@asiasoft.co.th>akaraphol@asiasoft.co.th</A> ; <A=20
+title=3Dteerawath@asiasoft.co.th>Teerawath Jangkrachang</A> ; <A=20
+title=3Dponglikhit@asiasoft.co.th>ponglikhit@asiasoft.co.th</A> ; <A=20
+title=3DSirilak@asiasoft.co.th>sirilak@asiasoft.co.th</A> ; <A=20
+title=3Dwarat@asiasoft.co.th>'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=
+=E0=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+title=3Dpanuwat@asiasoft.co.th>Panuwat Klindee</A> ; <A=20
+title=3Dkarnrawee@asiasoft.co.th>karnrawee@asiasoft.co.th</A> ; <A=20
+title=3Dsuparat@asiasoft.co.th>=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=
+=B1=E0=B8=84 GP</A> ; <A title=3Dkasidit@asiasoft.co.th>GM=20
+- =E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A =
+title=3Danuchsara@asiasoft.co.th>anuchsara@asiasoft.co.th</A> ;=20
+<A title=3Dsathaporn@asiasoft.co.th>sathaporn</A> ; <A=20
+title=3Dprapat@asiasoft.co.th>prapat@asiasoft.co.th</A> ; <A=20
+title=3Dnitipee@asiasoft.co.th>nitipee sombatpinpong</A> ; <A=20
+title=3Dkamonwan@asiasoft.co.th>Kamonwan Chunnithurakarn</A> ; <A=20
+title=3Dchanapat@asiasoft.co.th>'Chanapat Vachiratamporn'</A> ; <A=20
+title=3DJumpon_s@asiasoft.co.th>Jumpon Sopapornamon</A> </DIV>
+<DIV><B>Subject:</B> Re: [WM-PP-20-1] Microsite Recruit =
+Recall</DIV></DIV></DIV>
+<DIV>&nbsp;</DIV></DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV dir=3Dltr>
+<DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: #000000">
+<DIV><STRONG>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=9E=E0=B8=
+=B5=E0=B9=88=E0=B8=95=E0=B9=89=E0=B8=B2 =
+=E0=B8=97=E0=B8=AD=E0=B8=9B</STRONG></DIV>
+<DIV>&nbsp;</DIV>
+<DIV>=E0=B8=AA=E0=B9=88=E0=B8=87 HTML =
+=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A =
+<STRONG>W:\=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=95=
+=E0=B9=89=E0=B8=B2\[WM-PP-20-1] Microsite Recruit=20
+Recall</STRONG></DIV>
+<DIV><A=20
+title=3Dhttps://drive.google.com/drive/folders/1BB5-pkJKCFtN1FcV4f2eaQk0w=
+IAMVxbD?usp=3Dsharing=20
+href=3D"https://drive.google.com/drive/folders/1BB5-pkJKCFtN1FcV4f2eaQk0w=
+IAMVxbD?usp=3Dsharing">https://drive.google.com/drive/folders/1BB5-pkJKCF=
+tN1FcV4f2eaQk0wIAMVxbD?usp=3Dsharing</A></DIV>
+<DIV>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, 28th =
+Floor,=20
+Ramkhamhaeng Road, Suanluang, Bangkok =
+10250<BR>www.asiasoft.co.th<BR><BR>Tel:=20
+66(0) 2769-8600 <BR>Mobile: 084-881-1713 </DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV style=3D"FONT: 10pt tahoma">
+<DIV>&nbsp;</DIV>
+<DIV style=3D"BACKGROUND: #f5f5f5">
+<DIV style=3D"font-color: black"><B>From:</B> <A=20
+title=3DNavakarn@asiasoft.co.th>Navakarn Sompan</A> </DIV>
+<DIV><B>Sent:</B> Wednesday, January 8, 2020 10:51 AM</DIV>
+<DIV><B>To:</B> <A title=3Dnitipee@asiasoft.co.th>nitipee =
+sombatpinpong</A> ; <A=20
+title=3Dkamonwan@asiasoft.co.th>Kamonwan Chunnithurakarn</A> ; <A=20
+title=3Dchanapat@asiasoft.co.th>'Chanapat Vachiratamporn'</A> ; <A=20
+title=3DJumpon_s@asiasoft.co.th>Jumpon Sopapornamon</A> </DIV>
+<DIV><B>Cc:</B> <A =
+title=3Dmis_dev@asiasoft.co.th>mis_dev@asiasoft.co.th</A> ; <A=20
+title=3Dmis_dba@asiasoft.co.th>mis_dba@asiasoft.co.th</A> ; <A=20
+title=3Dwebteam@asiasoft.co.th>webteam@asiasoft.co.th</A> ; <A=20
+title=3Dintra@asiasoft.co.th>intra@asiasoft.co.th</A> ; <A=20
+title=3DKritchawat@asiasoft.co.th>kritchawat@asiasoft.co.th</A> ; <A=20
+title=3Dwiwat@asiasoft.co.th>Wiwat Tengphuttiphong</A> ; <A=20
+title=3Dnattawut@asiasoft.co.th>nattawut@asiasoft.co.th</A> ; <A=20
+title=3Dchawalit@asiasoft.co.th>Chawalit Tuanwetchayan</A> ; <A=20
+title=3Dkhemawat@asiasoft.co.th>Khemawat Dhanadith</A> ; <A=20
+title=3Dvarit@asiasoft.co.th>Varit Suwanjareun</A> ; <A=20
+title=3Dathiwat@asiasoft.co.th>Athiwat Patthanajiranun</A> ; <A=20
+title=3Dakaraphol@asiasoft.co.th>akaraphol@asiasoft.co.th</A> ; <A=20
+title=3Dteerawath@asiasoft.co.th>Teerawath Jangkrachang</A> ; <A=20
+title=3Dponglikhit@asiasoft.co.th>ponglikhit@asiasoft.co.th</A> ; <A=20
+title=3DSirilak@asiasoft.co.th>sirilak@asiasoft.co.th</A> ; <A=20
+title=3Dwarat@asiasoft.co.th>'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=
+=E0=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+title=3Dpanuwat@asiasoft.co.th>Panuwat Klindee</A> ; <A=20
+title=3Dkarnrawee@asiasoft.co.th>karnrawee@asiasoft.co.th</A> ; <A=20
+title=3Dsuparat@asiasoft.co.th>=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=
+=B1=E0=B8=84 GP</A> ; <A title=3Dkasidit@asiasoft.co.th>GM=20
+- =E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A =
+title=3Danuchsara@asiasoft.co.th>anuchsara@asiasoft.co.th</A> ;=20
+<A title=3Dsathaporn@asiasoft.co.th>sathaporn</A> ; <A=20
+title=3Dprapat@asiasoft.co.th>prapat@asiasoft.co.th</A> </DIV>
+<DIV><B>Subject:</B> Re: [WM-PP-20-1] Microsite Recruit =
+Recall</DIV></DIV></DIV>
+<DIV>&nbsp;</DIV></DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV dir=3Dltr>
+<DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: #000000">
+<DIV><STRONG><FONT =
+size=3D4>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B5=E0=
+=B8=A1 RAN AU TR</FONT></STRONG></DIV>
+<DIV><STRONG></STRONG>&nbsp;</DIV>
+<DIV>=E0=B8=AB=E0=B8=B2=E0=B8=81=E0=B9=84=E0=B8=94=E0=B9=89=E0=B8=A3=E0=B8=
+=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=B8=A2=E0=B8=94=
+ Theme =E0=B9=81=E0=B8=A5=E0=B8=B0 Source File =
+=E0=B9=81=E0=B8=A5=E0=B9=89=E0=B8=A7=E0=B8=AA=E0=B8=B2=E0=B8=A1=E0=B8=B2=E0=
+=B8=A3=E0=B8=96=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87/=E0=B8=AA=E0=B9=88=E0=
+=B8=87=E0=B8=82=E0=B9=89=E0=B8=AD=E0=B8=A1=E0=B8=B9=E0=B8=A5 =
+=E0=B8=9C=E0=B9=88=E0=B8=B2=E0=B8=99 Loop=20
+Mail =
+=E0=B8=99=E0=B8=B5=E0=B9=89=E0=B8=95=E0=B9=88=E0=B8=AD=E0=B9=84=E0=B8=94=E0=
+=B9=89=E0=B9=80=E0=B8=A5=E0=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</DI=
+V>
+<DIV>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, 28th =
+Floor,=20
+Ramkhamhaeng Road, Suanluang, Bangkok =
+10250<BR>www.asiasoft.co.th<BR><BR>Tel:=20
+66(0) 2769-8600 <BR>Mobile: 084-881-1713 </DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV style=3D"FONT: 10pt tahoma">
+<DIV>&nbsp;</DIV>
+<DIV style=3D"BACKGROUND: #f5f5f5">
+<DIV style=3D"font-color: black"><B>From:</B> <A=20
+title=3DNavakarn@asiasoft.co.th>Navakarn Sompan</A> </DIV>
+<DIV><B>Sent:</B> Wednesday, January 8, 2020 10:47 AM</DIV>
+<DIV><B>To:</B> <A title=3Dnitipee@asiasoft.co.th>nitipee =
+sombatpinpong</A> ; <A=20
+title=3Dkamonwan@asiasoft.co.th>Kamonwan Chunnithurakarn</A> ; <A=20
+title=3Dchanapat@asiasoft.co.th>'Chanapat Vachiratamporn'</A> ; <A=20
+title=3DJumpon_s@asiasoft.co.th>Jumpon Sopapornamon</A> </DIV>
+<DIV><B>Cc:</B> <A =
+title=3Dmis_dev@asiasoft.co.th>mis_dev@asiasoft.co.th</A> ; <A=20
+title=3Dmis_dba@asiasoft.co.th>mis_dba@asiasoft.co.th</A> ; <A=20
+title=3Dwebteam@asiasoft.co.th>webteam@asiasoft.co.th</A> ; <A=20
+title=3Dintra@asiasoft.co.th>intra@asiasoft.co.th</A> ; <A=20
+title=3DKritchawat@asiasoft.co.th>kritchawat@asiasoft.co.th</A> ; <A=20
+title=3Dwiwat@asiasoft.co.th>Wiwat Tengphuttiphong</A> ; <A=20
+title=3Dnattawut@asiasoft.co.th>nattawut@asiasoft.co.th</A> ; <A=20
+title=3Dchawalit@asiasoft.co.th>Chawalit Tuanwetchayan</A> ; <A=20
+title=3Dkhemawat@asiasoft.co.th>Khemawat Dhanadith</A> ; <A=20
+title=3Dvarit@asiasoft.co.th>Varit Suwanjareun</A> ; <A=20
+title=3Dathiwat@asiasoft.co.th>Athiwat Patthanajiranun</A> ; <A=20
+title=3Dakaraphol@asiasoft.co.th>akaraphol@asiasoft.co.th</A> ; <A=20
+title=3Dteerawath@asiasoft.co.th>Teerawath Jangkrachang</A> ; <A=20
+title=3Dponglikhit@asiasoft.co.th>ponglikhit@asiasoft.co.th</A> ; <A=20
+title=3DSirilak@asiasoft.co.th>sirilak@asiasoft.co.th</A> ; <A=20
+title=3Dwarat@asiasoft.co.th>'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=
+=E0=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+title=3Dpanuwat@asiasoft.co.th>Panuwat Klindee</A> ; <A=20
+title=3Dkarnrawee@asiasoft.co.th>karnrawee@asiasoft.co.th</A> ; <A=20
+title=3Dsuparat@asiasoft.co.th>=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=
+=B1=E0=B8=84 GP</A> ; <A title=3Dkasidit@asiasoft.co.th>GM=20
+- =E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A =
+title=3Danuchsara@asiasoft.co.th>anuchsara@asiasoft.co.th</A> ;=20
+<A title=3Dsathaporn@asiasoft.co.th>sathaporn</A> ; <A=20
+title=3Dprapat@asiasoft.co.th>prapat@asiasoft.co.th</A> </DIV>
+<DIV><B>Subject:</B> Re: [WM-PP-20-1] Microsite Recruit =
+Recall</DIV></DIV></DIV>
+<DIV>&nbsp;</DIV></DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV dir=3Dltr>
+<DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: #000000">
+<DIV>=E0=B8=9B=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B9=83=E0=B8=8A=E0=B9=89=E0=B8=
+=81=E0=B8=B2=E0=B8=A3=E0=B9=80=E0=B9=80=E0=B8=AA=E0=B8=94=E0=B8=87=E0=B9=81=
+=E0=B8=9A=E0=B8=9A 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9 =
+=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=9A=E0=B8=A3=E0=B9=89=E0=B8=AD=E0=
+=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</DIV>
+<DIV>&nbsp;</DIV>
+<DIV=20
+style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+=E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, 28th =
+Floor,=20
+Ramkhamhaeng Road, Suanluang, Bangkok =
+10250<BR>www.asiasoft.co.th<BR><BR>Tel:=20
+66(0) 2769-8600 <BR>Mobile: 084-881-1713 </DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<DIV style=3D"FONT: 10pt tahoma">
+<DIV>&nbsp;</DIV>
+<DIV style=3D"BACKGROUND: #f5f5f5">
+<DIV style=3D"font-color: black"><B>From:</B> <A=20
+title=3DJumpon_s@asiasoft.co.th>Jumpon Sopapornamon</A> </DIV>
+<DIV><B>Sent:</B> Wednesday, January 8, 2020 10:32 AM</DIV>
+<DIV><B>To:</B> <A title=3DNavakarn@asiasoft.co.th>Navakarn Sompan</A> ; =
+<A=20
+title=3Dnitipee@asiasoft.co.th>nitipee sombatpinpong</A> ; <A=20
+title=3Dkamonwan@asiasoft.co.th>Kamonwan Chunnithurakarn</A> ; <A=20
+title=3Dchanapat@asiasoft.co.th>'Chanapat Vachiratamporn'</A> </DIV>
+<DIV><B>Cc:</B> <A =
+title=3Dmis_dev@asiasoft.co.th>mis_dev@asiasoft.co.th</A> ; <A=20
+title=3Dmis_dba@asiasoft.co.th>mis_dba@asiasoft.co.th</A> ; <A=20
+title=3Dwebteam@asiasoft.co.th>webteam@asiasoft.co.th</A> ; <A=20
+title=3Dintra@asiasoft.co.th>intra@asiasoft.co.th</A> ; <A=20
+title=3DKritchawat@asiasoft.co.th>kritchawat@asiasoft.co.th</A> ; <A=20
+title=3Dwiwat@asiasoft.co.th>Wiwat Tengphuttiphong</A> ; <A=20
+title=3Dnattawut@asiasoft.co.th>nattawut@asiasoft.co.th</A> ; <A=20
+title=3Dchawalit@asiasoft.co.th>Chawalit Tuanwetchayan</A> ; <A=20
+title=3Dkhemawat@asiasoft.co.th>Khemawat Dhanadith</A> ; <A=20
+title=3Dvarit@asiasoft.co.th>Varit Suwanjareun</A> ; <A=20
+title=3Dathiwat@asiasoft.co.th>Athiwat Patthanajiranun</A> ; <A=20
+title=3Dakaraphol@asiasoft.co.th>akaraphol@asiasoft.co.th</A> ; <A=20
+title=3Dteerawath@asiasoft.co.th>Teerawath Jangkrachang</A> ; <A=20
+title=3Dponglikhit@asiasoft.co.th>ponglikhit@asiasoft.co.th</A> ; <A=20
+title=3DSirilak@asiasoft.co.th>sirilak@asiasoft.co.th</A> ; <A=20
+title=3Dwarat@asiasoft.co.th>'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=
+=E0=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+title=3Dpanuwat@asiasoft.co.th>Panuwat Klindee</A> ; <A=20
+title=3Dkarnrawee@asiasoft.co.th>karnrawee@asiasoft.co.th</A> ; <A=20
+title=3Dsuparat@asiasoft.co.th>=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=
+=B1=E0=B8=84 GP</A> ; <A title=3Dkasidit@asiasoft.co.th>GM=20
+- =E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A =
+title=3Danuchsara@asiasoft.co.th>anuchsara@asiasoft.co.th</A> ;=20
+<A title=3Dsathaporn@asiasoft.co.th>sathaporn</A> ; <A=20
+title=3Dprapat@asiasoft.co.th>prapat@asiasoft.co.th</A> </DIV>
+<DIV><B>Subject:</B> Re: [WM-PP-20-1] Microsite Recruit =
+Recall</DIV></DIV></DIV>
+<DIV>&nbsp;</DIV></DIV>
+<DIV=20
+style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+<P>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=
+=E0=B8=99=E0=B8=B4=E0=B8=A7 =E0=B9=81=E0=B8=A5=E0=B8=B0 =
+=E0=B8=97=E0=B8=B8=E0=B8=81=E0=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=
+=B9=88=E0=B8=B0<BR><BR><STRONG>=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B9=80=E0=B9=
+=80=E0=B8=AA=E0=B8=94=E0=B8=87=E0=B8=9C=E0=B8=A5<BR></STRONG></P>
+<P>=E0=B9=80=E0=B8=A5=E0=B8=B7=E0=B8=AD=E0=B8=81=E0=B9=83=E0=B8=8A=E0=B9=89=
+=E0=B9=81=E0=B8=9A=E0=B8=9A 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9 =
+=E0=B8=84=E0=B9=88=E0=B8=B0<BR><BR>=E0=B8=AA=E0=B9=88=E0=B8=A7=E0=B8=99=E0=
+=B8=95=E0=B8=A3=E0=B8=B5=E0=B8=A1=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B8=
+=81=E0=B8=A1=E0=B9=81=E0=B8=A3=E0=B8=99=20
+=E0=B8=88=E0=B8=B0=E0=B8=AA=E0=B9=88=E0=B8=87=E0=B8=82=E0=B9=89=E0=B8=AD=E0=
+=B8=A1=E0=B8=B9=E0=B8=A5=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=A0=E0=B8=B2=E0=B8=
+=A2=E0=B9=83=E0=B8=99=E0=B8=A7=E0=B8=B1=E0=B8=99=E0=B8=A8=E0=B8=B8=E0=B8=81=
+=E0=B8=A3=E0=B9=8C=E0=B8=97=E0=B8=B5=E0=B9=88 10 =
+=E0=B8=A1=E0=B8=81=E0=B8=A3=E0=B8=B2=E0=B8=84=E0=B8=A1=20
+=E0=B8=AD=E0=B8=B5=E0=B8=81=E0=B8=97=E0=B8=B5=E0=B8=84=E0=B9=88=E0=B8=B0<=
+BR><BR>=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B9=88=E0=B8=B0<BR><STRONG></STRONG></P>
+<DIV class=3Dmoz-cite-prefix>On 1/7/2020 11:39 AM, Navakarn Sompan=20
+wrote:<BR></DIV>
+<BLOCKQUOTE cite=3Dmid:91AB8FBD4CFE47D4B9B6D40BB886B116@asiasoft.local=20
+type=3D"cite">
+  <DIV dir=3Dltr>
+  <DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">
+  <DIV><STRONG><FONT =
+size=3D4>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=
+=B8=93=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B =
+=E0=B9=81=E0=B8=A5=E0=B8=B0=20
+  =
+=E0=B8=97=E0=B8=B5=E0=B8=A1=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=
+=B8=B5=E0=B9=88=E0=B8=A2=E0=B8=A7=E0=B8=82=E0=B9=89=E0=B8=AD=E0=B8=87</FO=
+NT></STRONG></DIV>
+  <DIV><STRONG></STRONG>&nbsp;</DIV>
+  =
+<DIV>=E0=B8=97=E0=B8=B2=E0=B8=87=E0=B8=97=E0=B8=B5=E0=B8=A1=E0=B9=80=E0=B8=
+=A7=E0=B9=87=E0=B8=9A=E0=B9=84=E0=B8=94=E0=B9=89=E0=B8=9B=E0=B8=A3=E0=B8=B1=
+=E0=B8=9A Layout =
+=E0=B8=AB=E0=B8=99=E0=B9=89=E0=B8=B2=E0=B9=80=E0=B8=A7=E0=B9=87=E0=B8=9A =
+=E0=B8=88=E0=B8=B2=E0=B8=81=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B8=84=E0=B8=B8=E0=
+=B8=A2=E0=B9=83=E0=B8=99=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B8=9B=E0=B8=A3=E0=B8=
+=B0=E0=B8=8A=E0=B8=B8=E0=B8=A1=20
+  =
+=E0=B8=A1=E0=B8=B2=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=95=E0=B8=A3=E0=B8=A7=E0=
+=B8=88=E0=B8=AA=E0=B8=AD=E0=B8=9A=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=
+=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=B8=A1=E0=B8=95=E0=B8=B2=E0=B8=A1 Link =
+=E0=B8=94=E0=B9=89=E0=B8=B2=E0=B8=99=E0=B8=A5=E0=B9=88=E0=B8=B2=E0=B8=87=E0=
+=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</DIV>
+  <DIV><A style=3D"href: "=20
+  href=3D"https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/" =
+
+  pp-20-1-microsite-recruit-recalls https: navakarn.github.io ??=20
+  moz-do-not-send=3D"true"><FONT=20
+  face=3D"Times New =
+Roman">https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/</FON=
+T></A></DIV>
+  <DIV>&nbsp;</DIV>
+  <DIV><STRONG><FONT =
+size=3D4>=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=
+=B8=B5=E0=B8=A2=E0=B8=94=E0=B8=81=E0=B8=B2=E0=B8=A3 Update =
+=E0=B8=A1=E0=B8=B5=E0=B8=94=E0=B8=B1=E0=B8=87=E0=B8=99=E0=B8=B5=E0=B9=89<=
+/FONT></STRONG></DIV>
+  <DIV><STRONG></STRONG>&nbsp;</DIV>
+  <DIV><STRONG>&nbsp;&nbsp;&nbsp; Header</STRONG></DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - =
+=E0=B8=9B=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=A5=E0=B8=94=E0=B8=84=E0=B8=A7=E0=
+=B8=B2=E0=B8=A1=E0=B8=AA=E0=B8=B9=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=87 =
+Header =E0=B9=81=E0=B8=A5=E0=B8=B0 Title =
+=E0=B8=A5=E0=B8=87=E0=B9=80=E0=B8=A5=E0=B9=87=E0=B8=81=E0=B8=99=E0=B9=89=E0=
+=B8=AD=E0=B8=A2</DIV>
+  <DIV>&nbsp;</DIV>
+  <DIV><STRONG>&nbsp;&nbsp;&nbsp; Section =
+=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=A3=E0=B8=B2=E0=B8=87=E0=B8=A7=E0=B8=B1=E0=
+=B8=A5</STRONG></DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - =E0=B8=95=E0=B8=B1=E0=B8=94 Title =
+=E0=B8=AD=E0=B8=AD=E0=B8=81</DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - =
+=E0=B8=99=E0=B8=B3=E0=B8=81=E0=B8=A3=E0=B8=AD=E0=B8=9A=E0=B8=AD=E0=B8=AD=E0=
+=B8=81 1 =E0=B8=A3=E0=B8=B0=E0=B8=94=E0=B8=B1=E0=B8=9A</DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - =
+=E0=B8=9B=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=84=E0=B8=A7=E0=B8=B2=E0=B8=A1=E0=
+=B8=81=E0=B8=A7=E0=B9=89=E0=B8=B2=E0=B8=87=E0=B9=81=E0=B8=A5=E0=B8=B0=E0=B8=
+=AA=E0=B8=B5=E0=B9=83=E0=B8=99=E0=B8=88=E0=B8=B8=E0=B8=94=E0=B8=95=E0=B9=88=
+=E0=B8=B2=E0=B8=87=E0=B9=86=E0=B9=80=E0=B8=A5=E0=B9=87=E0=B8=81=E0=B8=99=E0=
+=B9=89=E0=B8=AD=E0=B8=A2</DIV>
+  <DIV>&nbsp;</DIV>
+  <DIV><STRONG>&nbsp;&nbsp;&nbsp; =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B8=95=E0=B8=B1=E0=B8=A7=E0=
+=B8=AD=E0=B8=A2=E0=B9=88=E0=B8=B2=E0=B8=87=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B9=
+=80=E0=B9=80=E0=B8=AA=E0=B8=94=E0=B8=87=E0=B8=9C=E0=B8=A5 =
+(=E0=B9=80=E0=B8=A5=E0=B8=B7=E0=B8=AD=E0=B8=81 1=20
+  =E0=B9=81=E0=B8=9A=E0=B8=9A)</STRONG></DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9</DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 4:3</DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - 2 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 1:1</DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - 3 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 16:9</DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - 3 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 4:3</DIV>
+  <DIV>&nbsp;&nbsp;&nbsp; - 3 =
+=E0=B8=84=E0=B8=AD=E0=B8=A5=E0=B8=B1=E0=B8=A1=E0=B8=99=E0=B9=8C Banner =
+=E0=B8=82=E0=B8=99=E0=B8=B2=E0=B8=94 1:1</DIV>
+  <DIV>&nbsp;</DIV>
+  <DIV=20
+  style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+  =E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+  Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, =
+28th Floor,=20
+  Ramkhamhaeng Road, Suanluang, Bangkok 10250<BR><A=20
+  class=3Dmoz-txt-link-abbreviated=20
+  href=3D"http://www.asiasoft.co.th">www.asiasoft.co.th</A><BR><BR>Tel: =
+66(0)=20
+  2769-8600 <BR>Mobile: 084-881-1713 </DIV>
+  <DIV=20
+  style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+  <DIV style=3D"FONT: 10pt tahoma">
+  <DIV>&nbsp;</DIV>
+  <DIV style=3D"BACKGROUND: #f5f5f5">
+  <DIV style=3D"font-color: black"><B>From:</B> <A =
+title=3DNavakarn@asiasoft.co.th=20
+  moz-do-not-send=3D"true">Navakarn Sompan</A> </DIV>
+  <DIV><B>Sent:</B> Monday, January 6, 2020 11:44 AM</DIV>
+  <DIV><B>To:</B> <A title=3DJumpon_s@asiasoft.co.th =
+moz-do-not-send=3D"true">Jumpon=20
+  Sopapornamon</A> </DIV>
+  <DIV><B>Cc:</B> <A title=3Dmis_dev@asiasoft.co.th=20
+  moz-do-not-send=3D"true">mis_dev@asiasoft.co.th</A> ; <A=20
+  title=3Dmis_dba@asiasoft.co.th =
+moz-do-not-send=3D"true">mis_dba@asiasoft.co.th</A>=20
+  ; <A title=3Dwebteam@asiasoft.co.th=20
+  moz-do-not-send=3D"true">webteam@asiasoft.co.th</A> ; <A=20
+  title=3Dintra@asiasoft.co.th =
+moz-do-not-send=3D"true">intra@asiasoft.co.th</A> ;=20
+  <A title=3DKritchawat@asiasoft.co.th=20
+  moz-do-not-send=3D"true">kritchawat@asiasoft.co.th</A> ; <A=20
+  title=3Dnitipee@asiasoft.co.th moz-do-not-send=3D"true">nitipee =
+sombatpinpong</A>=20
+  ; <A title=3Dwiwat@asiasoft.co.th moz-do-not-send=3D"true">Wiwat=20
+  Tengphuttiphong</A> ; <A title=3Dnattawut@asiasoft.co.th=20
+  moz-do-not-send=3D"true">nattawut@asiasoft.co.th</A> ; <A=20
+  title=3Dkamonwan@asiasoft.co.th moz-do-not-send=3D"true">Kamonwan=20
+  Chunnithurakarn</A> ; <A title=3Dchawalit@asiasoft.co.th=20
+  moz-do-not-send=3D"true">Chawalit Tuanwetchayan</A> ; <A=20
+  title=3Dkhemawat@asiasoft.co.th moz-do-not-send=3D"true">Khemawat =
+Dhanadith</A> ;=20
+  <A title=3Dvarit@asiasoft.co.th moz-do-not-send=3D"true">Varit =
+Suwanjareun</A> ;=20
+  <A title=3Dathiwat@asiasoft.co.th moz-do-not-send=3D"true">Athiwat=20
+  Patthanajiranun</A> ; <A title=3Dakaraphol@asiasoft.co.th=20
+  moz-do-not-send=3D"true">akaraphol@asiasoft.co.th</A> ; <A=20
+  title=3Dteerawath@asiasoft.co.th moz-do-not-send=3D"true">Teerawath=20
+  Jangkrachang</A> ; <A title=3Dponglikhit@asiasoft.co.th=20
+  moz-do-not-send=3D"true">ponglikhit@asiasoft.co.th</A> ; <A=20
+  title=3DSirilak@asiasoft.co.th =
+moz-do-not-send=3D"true">sirilak@asiasoft.co.th</A>=20
+  ; <A title=3Dwarat@asiasoft.co.th =
+moz-do-not-send=3D"true">'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=
+=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+  title=3Dpanuwat@asiasoft.co.th moz-do-not-send=3D"true">Panuwat =
+Klindee</A> ; <A=20
+  title=3Dchanapat@asiasoft.co.th moz-do-not-send=3D"true">'Chanapat=20
+  Vachiratamporn'</A> ; <A title=3Dkarnrawee@asiasoft.co.th=20
+  moz-do-not-send=3D"true">karnrawee@asiasoft.co.th</A> ; <A=20
+  title=3Dsuparat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=
+=B8=84 GP</A> ; <A=20
+  title=3Dkasidit@asiasoft.co.th moz-do-not-send=3D"true">GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A=20
+  title=3Danuchsara@asiasoft.co.th=20
+  moz-do-not-send=3D"true">anuchsara@asiasoft.co.th</A> ; <A=20
+  title=3Dsathaporn@asiasoft.co.th =
+moz-do-not-send=3D"true">sathaporn</A> ; <A=20
+  title=3Dprapat@asiasoft.co.th =
+moz-do-not-send=3D"true">prapat@asiasoft.co.th</A>=20
+  </DIV>
+  <DIV><B>Subject:</B> Re: [WM-PP-20-1] Microsite Recruit=20
+  Recall</DIV></DIV></DIV>
+  <DIV>&nbsp;</DIV></DIV>
+  <DIV=20
+  style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+  <DIV dir=3Dltr>
+  <DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">
+  =
+<DIV><STRONG>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=
+=B8=E0=B8=93=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B=
+</STRONG></DIV>
+  <DIV><STRONG></STRONG>&nbsp;</DIV>
+  =
+<DIV>=E0=B8=AA=E0=B9=88=E0=B8=87=E0=B8=95=E0=B8=B1=E0=B8=A7=E0=B8=AD=E0=B8=
+=A2=E0=B9=88=E0=B8=B2=E0=B8=87=E0=B8=AB=E0=B8=99=E0=B9=89=E0=B8=B2=E0=B9=80=
+=E0=B8=A7=E0=B9=87=E0=B8=9A=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=95=E0=B8=A3=E0=
+=B8=A7=E0=B8=88=E0=B8=AA=E0=B8=AD=E0=B8=9A Theme =
+=E0=B8=95=E0=B8=B2=E0=B8=A1 Link =
+=E0=B8=94=E0=B9=89=E0=B8=B2=E0=B8=99=E0=B8=A5=E0=B9=88=E0=B8=B2=E0=B8=87=E0=
+=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</DIV>
+  <DIV><A style=3D"href: "=20
+  href=3D"https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/" =
+
+  pp-20-1-microsite-recruit-recalls=3D"" https:=3D"" =
+navakarn.github.io=3D"" ??=3D""=20
+  moz-do-not-send=3D"true"><FONT=20
+  face=3D"Times New =
+Roman">https://navakarn.github.io/PP-20-1-Microsite-Recruit-Recalls/</FON=
+T></A></DIV>
+  <DIV>&nbsp;</DIV>
+  =
+<DIV>=E0=B8=A3=E0=B8=9A=E0=B8=81=E0=B8=A7=E0=B8=99=E0=B9=80=E0=B8=95=E0=B8=
+=A3=E0=B8=B5=E0=B8=A2=E0=B8=A1 =
+=E0=B9=80=E0=B8=99=E0=B8=B7=E0=B9=89=E0=B8=AD=E0=B8=AB=E0=B8=B2=E0=B9=83=E0=
+=B8=99=E0=B8=AA=E0=B9=88=E0=B8=A7=E0=B8=99=E0=B8=82=E0=B8=AD=E0=B8=87 =
+Header, Title =
+=E0=B8=AA=E0=B9=88=E0=B8=A7=E0=B8=99=E0=B8=A3=E0=B8=B1=E0=B8=9A=E0=B8=A3=E0=
+=B8=B2=E0=B8=87=E0=B8=A7=E0=B8=B1=E0=B8=A5,=20
+  =
+=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=
+=B8=A2=E0=B8=94=E0=B8=81=E0=B8=B4=E0=B8=88=E0=B8=81=E0=B8=A3=E0=B8=A3=E0=B8=
+=A1 =
+=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=94=E0=B9=89=E0=B8=A7=E0=B8=A2=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A</DIV>
+  <DIV>&nbsp;</DIV>
+  <DIV=20
+  style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+  =E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+  Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, =
+28th Floor,=20
+  Ramkhamhaeng Road, Suanluang, Bangkok 10250<BR><A=20
+  class=3Dmoz-txt-link-abbreviated=20
+  href=3D"http://www.asiasoft.co.th">www.asiasoft.co.th</A><BR><BR>Tel: =
+66(0)=20
+  2769-8600 <BR>Mobile: 084-881-1713 </DIV>
+  <DIV=20
+  style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+  <DIV style=3D"FONT: 10pt tahoma">
+  <DIV>&nbsp;</DIV>
+  <DIV style=3D"BACKGROUND: #f5f5f5">
+  <DIV style=3D"font-color: black"><B>From:</B> <A =
+title=3DJumpon_s@asiasoft.co.th=20
+  moz-do-not-send=3D"true">Jumpon Sopapornamon</A> </DIV>
+  <DIV><B>Sent:</B> Monday, January 6, 2020 10:02 AM</DIV>
+  <DIV><B>To:</B> <A title=3DNavakarn@asiasoft.co.th=20
+  moz-do-not-send=3D"true">Navakarn Sompan</A> </DIV>
+  <DIV><B>Cc:</B> <A title=3Dmis_dev@asiasoft.co.th=20
+  moz-do-not-send=3D"true">mis_dev@asiasoft.co.th</A> ; <A=20
+  title=3Dmis_dba@asiasoft.co.th =
+moz-do-not-send=3D"true">mis_dba@asiasoft.co.th</A>=20
+  ; <A title=3Dwebteam@asiasoft.co.th=20
+  moz-do-not-send=3D"true">webteam@asiasoft.co.th</A> ; <A=20
+  title=3Dintra@asiasoft.co.th =
+moz-do-not-send=3D"true">intra@asiasoft.co.th</A> ;=20
+  <A title=3DKritchawat@asiasoft.co.th=20
+  moz-do-not-send=3D"true">kritchawat@asiasoft.co.th</A> ; <A=20
+  title=3Dnitipee@asiasoft.co.th moz-do-not-send=3D"true">nitipee =
+sombatpinpong</A>=20
+  ; <A title=3Dwiwat@asiasoft.co.th moz-do-not-send=3D"true">Wiwat=20
+  Tengphuttiphong</A> ; <A title=3Dnattawut@asiasoft.co.th=20
+  moz-do-not-send=3D"true">nattawut@asiasoft.co.th</A> ; <A=20
+  title=3Dkamonwan@asiasoft.co.th moz-do-not-send=3D"true">Kamonwan=20
+  Chunnithurakarn</A> ; <A title=3Dchawalit@asiasoft.co.th=20
+  moz-do-not-send=3D"true">Chawalit Tuanwetchayan</A> ; <A=20
+  title=3Dkhemawat@asiasoft.co.th moz-do-not-send=3D"true">Khemawat =
+Dhanadith</A> ;=20
+  <A title=3Dvarit@asiasoft.co.th moz-do-not-send=3D"true">Varit =
+Suwanjareun</A> ;=20
+  <A title=3Dathiwat@asiasoft.co.th moz-do-not-send=3D"true">Athiwat=20
+  Patthanajiranun</A> ; <A title=3Dakaraphol@asiasoft.co.th=20
+  moz-do-not-send=3D"true">akaraphol@asiasoft.co.th</A> ; <A=20
+  title=3Dteerawath@asiasoft.co.th moz-do-not-send=3D"true">Teerawath=20
+  Jangkrachang</A> ; <A title=3Dponglikhit@asiasoft.co.th=20
+  moz-do-not-send=3D"true">ponglikhit@asiasoft.co.th</A> ; <A=20
+  title=3DSirilak@asiasoft.co.th =
+moz-do-not-send=3D"true">sirilak@asiasoft.co.th</A>=20
+  ; <A title=3Dwarat@asiasoft.co.th =
+moz-do-not-send=3D"true">'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=
+=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+  title=3Dpanuwat@asiasoft.co.th moz-do-not-send=3D"true">Panuwat =
+Klindee</A> ; <A=20
+  title=3Dchanapat@asiasoft.co.th moz-do-not-send=3D"true">'Chanapat=20
+  Vachiratamporn'</A> ; <A title=3Dkarnrawee@asiasoft.co.th=20
+  moz-do-not-send=3D"true">karnrawee@asiasoft.co.th</A> ; <A=20
+  title=3Dsuparat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=
+=B8=84 GP</A> ; <A=20
+  title=3Dkasidit@asiasoft.co.th moz-do-not-send=3D"true">GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A=20
+  title=3Danuchsara@asiasoft.co.th=20
+  moz-do-not-send=3D"true">anuchsara@asiasoft.co.th</A> ; <A=20
+  title=3Dsathaporn@asiasoft.co.th =
+moz-do-not-send=3D"true">sathaporn</A> ; <A=20
+  title=3Dprapat@asiasoft.co.th =
+moz-do-not-send=3D"true">prapat@asiasoft.co.th</A>=20
+  </DIV>
+  <DIV><B>Subject:</B> Re: [WM-PP-20-1] Microsite Recruit=20
+  Recall</DIV></DIV></DIV>
+  <DIV>&nbsp;</DIV></DIV>
+  <DIV=20
+  style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+  =
+<P>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=B8=E0=B8=93=
+=E0=B8=99=E0=B8=B4=E0=B8=A7=E0=B8=84=E0=B9=88=E0=B8=B0<BR><BR>- Theme =
+=E0=B9=81=E0=B8=A2=E0=B8=81=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B9=80=E0=
+=B8=95=E0=B9=88=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=81=E0=B8=A1 =
+=E0=B9=84=E0=B8=A1=E0=B9=88=E0=B8=95=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B9=80=E0=
+=B9=80=E0=B8=A2=E0=B8=81 Theme =E0=B8=95=E0=B8=B2=E0=B8=A1 Recruit=20
+  =E0=B9=81=E0=B8=A5=E0=B8=B0 Recall =
+=E0=B9=83=E0=B8=8A=E0=B9=89=E0=B8=A3=E0=B9=88=E0=B8=A7=E0=B8=A1=E0=B8=81=E0=
+=B8=B1=E0=B8=99=E0=B9=84=E0=B8=94=E0=B9=89=E0=B9=80=E0=B8=A5=E0=B8=A2=E0=B8=
+=84=E0=B9=88=E0=B8=B0<BR><BR>=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=
+=E0=B8=93=E0=B8=84=E0=B9=88=E0=B8=B0<BR></P>
+  <DIV class=3Dmoz-cite-prefix>On 1/6/2020 9:49 AM, Navakarn Sompan=20
+  wrote:<BR></DIV>
+  <BLOCKQUOTE cite=3Dmid:FA2818B69DE6423F85FB00EE01987EF5@asiasoft.local =
+
+  type=3D"cite">
+    <DIV dir=3Dltr>
+    <DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">
+    =
+<DIV><STRONG>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=
+=B8=E0=B8=93=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B=
+ </STRONG></DIV>
+    <DIV><STRONG></STRONG>&nbsp;</DIV>
+    <DIV>=E0=B8=82=E0=B8=AD Feedback =
+=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=82=E0=B8=84=E0=B8=A3=E0=B8=87=E0=B8=81=E0=
+=B8=B2=E0=B8=A3=E0=B8=99=E0=B8=B5=E0=B9=89=E0=B8=94=E0=B9=89=E0=B8=A7=E0=B8=
+=A2=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</DIV>
+    <DIV><STRONG></STRONG>&nbsp;</DIV>
+    <DIV=20
+    style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+    =E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+    Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, =
+28th=20
+    Floor, Ramkhamhaeng Road, Suanluang, Bangkok 10250<BR><A=20
+    class=3Dmoz-txt-link-abbreviated href=3D"http://www.asiasoft.co.th"=20
+    moz-do-not-send=3D"true">www.asiasoft.co.th</A><BR><BR>Tel: 66(0) =
+2769-8600=20
+    <BR>Mobile: 084-881-1713 </DIV>
+    <DIV=20
+    style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+    <DIV style=3D"FONT: 10pt tahoma">
+    <DIV>&nbsp;</DIV>
+    <DIV style=3D"BACKGROUND: #f5f5f5">
+    <DIV style=3D"font-color: black"><B>From:</B> <A =
+title=3DNavakarn@asiasoft.co.th=20
+    moz-do-not-send=3D"true">Navakarn Sompan</A> </DIV>
+    <DIV><B>Sent:</B> Friday, December 27, 2019 5:27 PM</DIV>
+    <DIV><B>To:</B> <A title=3Djumpon_s@asiasoft.co.th=20
+    moz-do-not-send=3D"true">Jumpon Sopapornamon</A> </DIV>
+    <DIV><B>Cc:</B> <A title=3Dmis_dev@asiasoft.co.th=20
+    moz-do-not-send=3D"true">mis_dev@asiasoft.co.th</A> ; <A=20
+    title=3Dmis_dba@asiasoft.co.th=20
+    moz-do-not-send=3D"true">mis_dba@asiasoft.co.th</A> ; <A=20
+    title=3Dwebteam@asiasoft.co.th=20
+    moz-do-not-send=3D"true">webteam@asiasoft.co.th</A> ; <A=20
+    title=3Dintra@asiasoft.co.th =
+moz-do-not-send=3D"true">intra@asiasoft.co.th</A> ;=20
+    <A title=3DKritchawat@asiasoft.co.th=20
+    moz-do-not-send=3D"true">kritchawat@asiasoft.co.th</A> ; <A=20
+    title=3Dnitipee@asiasoft.co.th moz-do-not-send=3D"true">nitipee=20
+    sombatpinpong</A> ; <A title=3Dwiwat@asiasoft.co.th=20
+    moz-do-not-send=3D"true">Wiwat Tengphuttiphong</A> ; <A=20
+    title=3Dnattawut@asiasoft.co.th=20
+    moz-do-not-send=3D"true">nattawut@asiasoft.co.th</A> ; <A=20
+    title=3Dkamonwan@asiasoft.co.th moz-do-not-send=3D"true">Kamonwan=20
+    Chunnithurakarn</A> ; <A title=3Dchawalit@asiasoft.co.th=20
+    moz-do-not-send=3D"true">Chawalit Tuanwetchayan</A> ; <A=20
+    title=3Dkhemawat@asiasoft.co.th moz-do-not-send=3D"true">Khemawat =
+Dhanadith</A>=20
+    ; <A title=3Dvarit@asiasoft.co.th moz-do-not-send=3D"true">Varit =
+Suwanjareun</A>=20
+    ; <A title=3Dathiwat@asiasoft.co.th moz-do-not-send=3D"true">Athiwat =
+
+    Patthanajiranun</A> ; <A title=3Dakaraphol@asiasoft.co.th=20
+    moz-do-not-send=3D"true">akaraphol@asiasoft.co.th</A> ; <A=20
+    title=3Dteerawath@asiasoft.co.th moz-do-not-send=3D"true">Teerawath=20
+    Jangkrachang</A> ; <A title=3Dponglikhit@asiasoft.co.th=20
+    moz-do-not-send=3D"true">ponglikhit@asiasoft.co.th</A> ; <A=20
+    title=3DSirilak@asiasoft.co.th=20
+    moz-do-not-send=3D"true">sirilak@asiasoft.co.th</A> ; <A=20
+    title=3Dwarat@asiasoft.co.th =
+moz-do-not-send=3D"true">'=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=
+=B8=B4=E0=B9=89=E0=B8=99'</A> ; <A=20
+    title=3Dpanuwat@asiasoft.co.th moz-do-not-send=3D"true">Panuwat =
+Klindee</A> ; <A=20
+    title=3Dchanapat@asiasoft.co.th moz-do-not-send=3D"true">'Chanapat=20
+    Vachiratamporn'</A> ; <A title=3Dkarnrawee@asiasoft.co.th=20
+    moz-do-not-send=3D"true">karnrawee@asiasoft.co.th</A> ; <A=20
+    title=3Dsuparat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=
+=B8=84 GP</A> ; <A=20
+    title=3Dkasidit@asiasoft.co.th moz-do-not-send=3D"true">GM - =
+=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=B9=8C</A> ; <A=20
+    title=3Danuchsara@asiasoft.co.th=20
+    moz-do-not-send=3D"true">anuchsara@asiasoft.co.th</A> ; <A=20
+    title=3Dsathaporn@asiasoft.co.th =
+moz-do-not-send=3D"true">sathaporn</A> ; <A=20
+    title=3Dprapat@asiasoft.co.th =
+moz-do-not-send=3D"true">prapat@asiasoft.co.th</A>=20
+    </DIV>
+    <DIV><B>Subject:</B> [WM-PP-20-1] Microsite Recruit =
+Recall</DIV></DIV></DIV>
+    <DIV>&nbsp;</DIV></DIV>
+    <DIV=20
+    style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+    <DIV dir=3Dltr>
+    <DIV style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">
+    =
+<DIV><STRONG>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=84=E0=B8=
+=B8=E0=B8=93=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B=
+ =
+=E0=B9=81=E0=B8=A5=E0=B8=B0=E0=B8=97=E0=B8=B5=E0=B8=A1=E0=B8=97=E0=B8=B5=E0=
+=B9=88=E0=B9=80=E0=B8=81=E0=B8=B5=E0=B9=88=E0=B8=A2=E0=B8=A7=E0=B8=82=E0=B9=
+=89=E0=B8=AD=E0=B8=87</STRONG></DIV>
+    <DIV>&nbsp;</DIV>
+    <DIV>=E0=B8=AA=E0=B9=88=E0=B8=87 Wireframe =
+=E0=B9=83=E0=B8=AB=E0=B9=89=E0=B8=95=E0=B8=A3=E0=B8=A7=E0=B8=88=E0=B8=AA=E0=
+=B8=AD=E0=B8=9A Layout =
+=E0=B9=80=E0=B8=9A=E0=B8=B7=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=95=E0=B9=89=E0=
+=B8=99=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C=E0=B9=
+=80=E0=B9=80=E0=B8=99=E0=B8=9A=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A =
+(=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=8C=E0=B9=80=E0=B9=80=E0=B8=99=E0=B8=9A=
+ 1=20
+    =E0=B8=A3=E0=B8=B9=E0=B8=9B)</DIV>
+    =
+<DIV>=E0=B8=AB=E0=B8=B2=E0=B8=81=E0=B9=84=E0=B8=A1=E0=B9=88=E0=B8=A1=E0=B8=
+=B5=E0=B9=81=E0=B8=81=E0=B9=89=E0=B9=84=E0=B8=82=E0=B9=80=E0=B8=9E=E0=B8=B4=
+=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=B8=A1=20
+=E0=B8=A3=E0=B8=9A=E0=B8=81=E0=B8=A7=E0=B8=99=E0=B8=84=E0=B8=AD=E0=B8=99=E0=
+=B9=80=E0=B8=9F=E0=B8=B4=E0=B8=A1=E0=B8=81=E0=B8=A5=E0=B8=B1=E0=B8=9A=E0=B8=
+=A1=E0=B8=B2=E0=B9=80=E0=B8=9E=E0=B8=B7=E0=B9=88=E0=B8=AD=E0=B8=94=E0=B8=B3=
+=E0=B9=80=E0=B8=99=E0=B8=B4=E0=B8=99=E0=B8=81=E0=B8=B2=E0=B8=A3=E0=B8=95=E0=
+=B9=88=E0=B8=AD=E0=B8=94=E0=B9=89=E0=B8=A7=E0=B8=A2=E0=B8=84=E0=B8=A3=E0=B8=
+=B1=E0=B8=9A</DIV>
+    <DIV>&nbsp;</DIV>
+    =
+<DIV><STRONG>=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=
+=AD=E0=B8=B5=E0=B8=A2=E0=B8=94=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=
+=E0=B9=80=E0=B8=95=E0=B8=B4=E0=B8=A1</STRONG></DIV>
+    <DIV>- =
+=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A=E0=B8=88=E0=B8=B0=E0=B8=94=E0=B8=B6=E0=
+=B8=87 List Banner =
+=E0=B8=A1=E0=B8=B2=E0=B9=81=E0=B8=AA=E0=B8=94=E0=B8=87=E0=B8=95=E0=B8=B2=E0=
+=B8=A1=E0=B9=80=E0=B8=87=E0=B8=B7=E0=B9=88=E0=B8=AD=E0=B8=99=E0=B9=84=E0=B8=
+=82=E0=B8=97=E0=B8=B5=E0=B9=88=E0=B8=81=E0=B8=B3=E0=B8=AB=E0=B8=99=E0=B8=94=
+=E0=B9=84=E0=B8=A7=E0=B9=89</DIV>
+    <DIV>- Theme =E0=B8=88=E0=B8=B0=E0=B9=83=E0=B8=8A=E0=B9=89 Theme =
+=E0=B9=80=E0=B9=80=E0=B8=9A=E0=B8=9A=E0=B9=80=E0=B9=80=E0=B8=A2=E0=B8=81=E0=
+=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=80=E0=B8=81=E0=B8=A1</DIV>
+    <DIV>&nbsp;</DIV>
+    <DIV><STRONG><FONT =
+color=3D#ff0000>=E0=B8=AA=E0=B8=AD=E0=B8=9A=E0=B8=96=E0=B8=B2=E0=B8=A1=E0=
+=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=B8=
+=A1=E0=B8=84=E0=B8=A3=E0=B8=B1=E0=B8=9A</FONT></STRONG></DIV>
+    <DIV><STRONG><FONT color=3D#ff0000>- Theme =
+=E0=B8=82=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B9=80=E0=B8=95=E0=B9=88=E0=B8=A5=E0=
+=B8=B0=E0=B9=80=E0=B8=81=E0=B8=A1 =
+=E0=B8=95=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B9=80=E0=B9=80=E0=B8=A2=E0=B8=81 =
+Theme =E0=B8=95=E0=B8=B2=E0=B8=A1=20
+    Recruit =E0=B9=81=E0=B8=A5=E0=B8=B0 Recall =
+=E0=B8=AD=E0=B8=B5=E0=B8=81=E0=B8=AB=E0=B8=A3=E0=B8=B7=E0=B8=AD=E0=B9=84=E0=
+=B8=A1=E0=B9=88 =
+=E0=B8=AB=E0=B8=A3=E0=B8=B7=E0=B8=AD=E0=B9=83=E0=B8=8A=E0=B9=89=E0=B8=A3=E0=
+=B9=88=E0=B8=A7=E0=B8=A1=E0=B8=81=E0=B8=B1=E0=B8=99=E0=B8=84=E0=B8=A3=E0=B8=
+=B1=E0=B8=9A</FONT></STRONG></DIV>
+    <DIV>&nbsp;</DIV>
+    <DIV=20
+    style=3D"FONT-SIZE: 12pt; FONT-FAMILY: 'Calibri'; COLOR: =
+#000000">=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=
+=B8=A3=E0=B8=B1=E0=B8=9A<BR><BR>=E0=B8=99=E0=B8=A7=E0=B8=81=E0=B8=B2=E0=B8=
+=A3=20
+    =E0=B9=82=E0=B8=AA=E0=B8=A1=E0=B8=9B=E0=B8=B2=E0=B8=99 =
+(=E0=B8=99=E0=B8=B4=E0=B8=A7)<BR>Navakarn Sompan (New) <BR>Web =
+Designer<BR><BR>Asiasoft=20
+    Corporation Public Company Limited.<BR>9 U.M. Tower, Room 9/283-5, =
+28th=20
+    Floor, Ramkhamhaeng Road, Suanluang, Bangkok 10250<BR><A=20
+    class=3Dmoz-txt-link-abbreviated href=3D"http://www.asiasoft.co.th"=20
+    moz-do-not-send=3D"true">www.asiasoft.co.th</A><BR><BR>Tel: 66(0) =
+2769-8600=20
+    <BR>Mobile: 084-881-1713 </DIV>
+    <DIV=20
+    style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+    <DIV style=3D"FONT: 10pt tahoma">
+    <DIV>&nbsp;</DIV>
+    <DIV style=3D"BACKGROUND: #f5f5f5">
+    <DIV style=3D"font-color: black"><B>From:</B> <A =
+title=3DJumpon_s@asiasoft.co.th=20
+    moz-do-not-send=3D"true">Jumpon Sopapornamon</A> </DIV>
+    <DIV><B>Sent:</B> Tuesday, December 24, 2019 5:34 PM</DIV>
+    <DIV><B>To:</B> <A title=3Dmis_dev@asiasoft.co.th=20
+    moz-do-not-send=3D"true">dev</A> ; <A title=3Dmis_dba@asiasoft.co.th =
+
+    moz-do-not-send=3D"true">dba</A> ; <A title=3Dwebteam@asiasoft.co.th =
+
+    moz-do-not-send=3D"true">webteam@asiasoft.co.th</A> ; <A=20
+    title=3Dintra@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=81=E0=B8=9B=E0=
+=B9=89=E0=B8=87 MKT</A> ; <A=20
+    title=3DKritchawat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=A7=E0=B8=B1=E0=
+=B8=95 MKT</A> ; <A=20
+    title=3Dnitipee@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5 MKT</A> ; <A=20
+    title=3Djumpon_s@asiasoft.co.th moz-do-not-send=3D"true">me</A> ; <A =
+
+    title=3Dwiwat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=A7=E0=B8=B1=E0=
+=B8=95</A> ; <A=20
+    title=3Dnattawut@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=99=E0=B8=B1=E0=B8=97 GP</A> ; <A=20
+    title=3Dkamonwan@asiasoft.co.th=20
+    moz-do-not-send=3D"true">kamonwan@asiasoft.co.th</A> ; <A=20
+    title=3Dchawalit@asiasoft.co.th=20
+    moz-do-not-send=3D"true">chawalit@asiasoft.co.th</A> ; <A=20
+    title=3Dkhemawat@asiasoft.co.th=20
+    moz-do-not-send=3D"true">khemawat@asiasoft.co.th</A> ; <A=20
+    title=3Dvarit@asiasoft.co.th =
+moz-do-not-send=3D"true">varit@asiasoft.co.th</A> ;=20
+    <A title=3Dathiwat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=97=E0=B8=B2=E0=
+=B8=A1=E0=B8=B0 APM</A> ; <A=20
+    title=3Dakaraphol@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=AD=E0=B9=8B=E0=
+=B8=AD=E0=B8=87 APM</A> ; <A=20
+    title=3Dteerawath@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=95=E0=
+=B9=89 APM</A> ; <A=20
+    title=3Dponglikhit@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B5=E0=
+=B8=A1 PM</A> ; <A=20
+    title=3DSirilak@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=82=E0=B8=AD=E0=
+=B9=8A=E0=B8=84 PM</A> ; <A=20
+    title=3Dwarat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B9=80=E0=B8=81=E0=
+=B8=B4=E0=B9=89=E0=B8=A5 GP</A> ; <A=20
+    title=3Dpanuwat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B9=80=E0=B8=9E=E0=B8=8A=E0=B8=A3 GP</A> ; =
+<A=20
+    title=3Dchanapat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=8B=E0=B8=B5=E0=B9=80=E0=B8=81=E0=B8=A1 =
+GP</A> ; <A=20
+    title=3Dkarnrawee@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9B=E0=B8=B9 GP</A> ; <A=20
+    title=3Dsuparat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=9A=E0=B8=B1=E0=
+=B8=84 GP</A> ; <A=20
+    title=3Dkasidit@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B9=80=E0=B8=9A=E0=B8=B5=E0=B8=A2=E0=B8=A3=E0=
+=B9=8C GP</A> ; <A=20
+    title=3Danuchsara@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=AD=E0=B8=AD GP</A> ; <A=20
+    title=3Dsathaporn@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9E=E0=B8=B5=E0=B9=88=E0=B8=AD=E0=B8=B1=E0=
+=B8=99</A> ; <A=20
+    title=3Dprapat@asiasoft.co.th =
+moz-do-not-send=3D"true">=E0=B8=9A=E0=B8=B8=E0=B8=84 GP</A> </DIV>
+    <DIV><B>Subject:</B> Re: [RAN] =
+=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=99=E0=B8=B1=E0=
+=B8=94=E0=B8=9A=E0=B8=A3=E0=B8=B5=E0=B8=9F=E0=B8=97=E0=B8=B3=E0=B8=A3=E0=B8=
+=B0=E0=B8=9A=E0=B8=9A=20
+    Recruit+Recall</DIV></DIV></DIV>
+    <DIV>&nbsp;</DIV></DIV>
+    <DIV=20
+    style=3D'FONT-SIZE: small; TEXT-DECORATION: none; FONT-FAMILY: =
+"Calibri"; FONT-WEIGHT: normal; COLOR: #000000; FONT-STYLE: normal; =
+DISPLAY: inline'>
+    =
+<P>=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B8=A5=E0=B8=B9=E0=B8=9B=
+=E0=B9=80=E0=B8=A1=E0=B8=A5=E0=B8=82=E0=B8=AD=E0=B8=87 GP =
+=E0=B8=84=E0=B9=88=E0=B8=B0<BR></P>
+    <DIV class=3Dmoz-cite-prefix>On 12/24/2019 5:17 PM, Jumpon =
+Sopapornamon=20
+    wrote:<BR></DIV>
+    <BLOCKQUOTE =
+cite=3Dmid:87424095-cc94-fa29-e775-c1a7b33f9512@asiasoft.co.th=20
+    type=3D"cite">
+      =
+<P>=E0=B8=A5=E0=B8=B7=E0=B8=A1=E0=B9=81=E0=B8=99=E0=B8=9A=E0=B9=84=E0=B8=9F=
+=E0=B8=A5=E0=B9=8C<BR><BR>=E0=B8=82=E0=B8=AD=E0=B8=AD=E0=B8=A0=E0=B8=B1=E0=
+=B8=A2=E0=B8=84=E0=B9=88=E0=B8=B0<BR></P>
+      <DIV class=3Dmoz-cite-prefix>On 12/24/2019 5:16 PM, Jumpon =
+Sopapornamon=20
+      wrote:<BR></DIV>
+      <BLOCKQUOTE =
+cite=3Dmid:cdeb5488-cc45-e094-a33d-1d91357f8af2@asiasoft.co.th=20
+      type=3D"cite">
+        =
+<P>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B8=E0=B8=81=
+=E0=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=B9=88=E0=B8=B0<BR><BR>=E0=
+=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=B8=
+=A2=E0=B8=94=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A=E0=B8=97=E0=B8=B1=E0=B9=89=
+=E0=B8=87=E0=B8=AB=E0=B8=A1=E0=B8=94=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=E0=
+=B8=9F=E0=B8=A5=E0=B9=8C=E0=B9=81=E0=B8=99=E0=B8=9A=E0=B8=84=E0=B9=88=E0=B8=
+=B0<BR><BR>=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=
+=E0=B9=88=E0=B8=B0<BR></P>
+        <DIV class=3Dmoz-cite-prefix>On 12/24/2019 10:28 AM, Jumpon =
+Sopapornamon=20
+        wrote:<BR></DIV>
+        <BLOCKQUOTE =
+cite=3Dmid:b98724df-694f-3b80-604f-e885c76d7d05@asiasoft.co.th=20
+        type=3D"cite">
+          =
+<P>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B8=E0=B8=81=
+=E0=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=B9=88=E0=B8=B0<BR><BR>=E0=
+=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=9B=E0=B8=
+=A3=E0=B8=B0=E0=B8=8A=E0=B8=B8=E0=B8=A1 =
+=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=AD=E0=B8=AD=E0=B8=99=E0=B9=84=E0=
+=B8=A5=E0=B8=99=E0=B9=8C 15.00 - 16.00 =E0=B8=99.=20
+          =
+=E0=B8=99=E0=B8=B0=E0=B8=84=E0=B8=B0<BR><BR>=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=
+=B8=84=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=B8=B0<BR></P>
+          <DIV class=3Dmoz-cite-prefix>On 12/23/2019 4:37 PM, Jumpon =
+Sopapornamon=20
+          wrote:<BR></DIV>
+          <BLOCKQUOTE=20
+          cite=3Dmid:c63a3f46-9090-6640-ee10-f65d43997f77@asiasoft.co.th =
+
+          type=3D"cite">
+            =
+<P>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B8=E0=B8=81=
+=E0=B8=97=E0=B9=88=E0=B8=B2=E0=B8=99=E0=B8=84=E0=B9=88=E0=B8=B0<BR><BR>=E0=
+=B9=80=E0=B8=81=E0=B8=A1 RAN =
+=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=99=E0=B8=B1=E0=
+=B8=94=E0=B8=9A=E0=B8=A3=E0=B8=B5=E0=B8=9F=E0=B9=80=E0=B8=9E=E0=B8=B7=E0=B9=
+=88=E0=B8=AD=E0=B8=97=E0=B8=B3=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A=20
+            Recruit+Recall =
+=E0=B9=80=E0=B8=9E=E0=B8=B4=E0=B9=88=E0=B8=A1=E0=B9=80=E0=B8=95=E0=B8=B4=E0=
+=B8=A1<BR>=E0=B8=A7=E0=B8=B1=E0=B8=99=E0=B8=AD=E0=B8=B1=E0=B8=87=E0=B8=84=
+=E0=B8=B2=E0=B8=A3=E0=B8=97=E0=B8=B5=E0=B9=88 24 =
+=E0=B8=98=E0=B8=B1=E0=B8=99=E0=B8=A7=E0=B8=B2=E0=B8=84=E0=B8=A1 15.00 - =
+16.00 =E0=B8=99.=20
+            =
+=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=9B=E0=B8=A3=E0=B8=B0=E0=B8=8A=E0=
+=B8=B8=E0=B8=A1=E0=B9=80=E0=B8=94=E0=B8=B5=E0=B8=A2=E0=B8=A7=E0=B9=81=E0=B8=
+=88=E0=B9=89=E0=B8=87=E0=B8=AD=E0=B8=B5=E0=B8=81=E0=B8=97=E0=B8=B5=E0=B8=84=
+=E0=B9=88=E0=B8=B0<BR><BR>=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=E0=B8=B8=E0=
+=B8=93=E0=B8=84=E0=B9=88=E0=B8=B0<BR></P>
+            <DIV class=3Dmoz-cite-prefix>On 12/18/2019 10:16 AM, Jumpon=20
+            Sopapornamon wrote:<BR></DIV>
+            <BLOCKQUOTE=20
+            =
+cite=3Dmid:9877c84b-6042-1c1e-5cf1-9899d64ed6bf@asiasoft.co.th=20
+            type=3D"cite">
+              =
+<P>=E0=B9=80=E0=B8=A3=E0=B8=B5=E0=B8=A2=E0=B8=99=E0=B8=97=E0=B8=B5=E0=B8=A1=
+ MIS =E0=B9=81=E0=B8=A5=E0=B8=B0=E0=B8=97=E0=B8=B5=E0=B8=A1 =
+=E0=B9=80=E0=B8=A7=E0=B9=87=E0=B8=9A=E0=B8=84=E0=B9=88=E0=B8=B0<BR><BR>=E0=
+=B9=80=E0=B8=81=E0=B8=A1 RAN=20
+              =
+=E0=B9=81=E0=B8=88=E0=B9=89=E0=B8=87=E0=B8=82=E0=B8=AD=E0=B8=99=E0=B8=B1=E0=
+=B8=94=E0=B8=9A=E0=B8=A3=E0=B8=B5=E0=B8=9F=E0=B9=80=E0=B8=9E=E0=B8=B7=E0=B9=
+=88=E0=B8=AD=E0=B8=97=E0=B8=B3=E0=B8=A3=E0=B8=B0=E0=B8=9A=E0=B8=9A =
+Recruit+Recall<BR>=E0=B8=A7=E0=B8=B1=E0=B8=99=E0=B8=9E=E0=B8=A4=E0=B8=AB=E0=
+=B8=B1=E0=B8=AA=E0=B8=9A=E0=B8=94=E0=B8=B5=E0=B8=97=E0=B8=B5=E0=B9=88 19 =
+
+              =
+=E0=B8=98=E0=B8=B1=E0=B8=99=E0=B8=A7=E0=B8=B2=E0=B8=84=E0=B8=A1 14.00 - =
+16.00 =E0=B8=99.=20
+              =
+=E0=B8=AB=E0=B9=89=E0=B8=AD=E0=B8=87=E0=B8=84=E0=B8=B2=E0=B8=A3=E0=B8=B2=E0=
+=B9=82=E0=B8=AD=E0=B9=80=E0=B8=81=E0=B8=B0=E0=B8=84=E0=B9=88=E0=B8=B0<BR>=
+=E0=B8=A3=E0=B8=B2=E0=B8=A2=E0=B8=A5=E0=B8=B0=E0=B9=80=E0=B8=AD=E0=B8=B5=E0=
+=B8=A2=E0=B8=94=E0=B8=95=E0=B8=B2=E0=B8=A1=E0=B9=84=E0=B8=9F=E0=B8=A5=E0=B9=
+=8C=E0=B9=81=E0=B8=99=E0=B8=9A<BR><BR>=E0=B8=82=E0=B8=AD=E0=B8=9A=E0=B8=84=
+=E0=B8=B8=E0=B8=93=E0=B8=84=E0=B9=88=E0=B8=B0<BR></P>
+              <DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee =
+size=3D2=20
+              face=3DTahoma>Best =
+Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+
+              <BR>Mr.Jumpon Sopapornamon ( Souytee ) <BR>Game Leader =
+Officer=20
+              <BR>Asiasoft Corporation Public Company Limited <BR>9 U.M. =
+Tower,=20
+              Room 9/283-5, 28th Floor, <BR>Ramkhamhaeng Road,Suanluang, =
+Bangkok=20
+              10250 <BR><A class=3Dmoz-txt-link-freetext=20
+              href=3D"http://www.asiasoft.co.th"=20
+              moz-do-not-send=3D"true">http://www.asiasoft.co.th</A> =
+<BR>Tel :=20
+              66(0) 2769-8832 <BR>Fax : 66(0) 2717-4290 <BR>Mobile :=20
+              081-850-4745 <BR><BR></FONT>
+              <CENTER><FONT color=3D#0000ff><FONT =
+size=3D3>******DISCLAIMER********=20
+              </FONT><FONT size=3D2><BR><FONT color=3D#0000ff>This =
+e-mail and any=20
+              attachments hereto (=E2=80=9Cthe E-mail=E2=80=9D) may =
+contain information that is=20
+              legally protected and/or confidential and/or proprietary =
+and=20
+              transmitted for the sole use of the recipient(s) named =
+above only.=20
+              If you are not the intended recipient of the E-mail, you =
+are=20
+              hereby notified that any copy, retransmission, forward, =
+disclose=20
+              or use of the E-mail in any manner whether in whole or in =
+part for=20
+              any purpose is strictly prohibited and please notify the =
+sender by=20
+              return e-mail, delete the original of the E-mail and =
+destroy all=20
+              copies immediately. Any unauthorised use or disclosure may =
+be=20
+              unlawful. Please note that Asiasoft Corporation Public =
+Company=20
+              Limited accepts no responsibility for any sending error or =
+virus=20
+              contamination of, or interference with, the E-mail or for =
+any loss=20
+              or damage that may be incurred as a result of the use of =
+any=20
+              information contained in the E-mail.=20
+              </FONT></FONT></FONT></CENTER></DIV></BLOCKQUOTE>
+            <DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee =
+size=3D2=20
+            face=3DTahoma>Best =
+Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+<BR>Mr.Jumpon=20
+            Sopapornamon ( Souytee ) <BR>Game Leader Officer =
+<BR>Asiasoft=20
+            Corporation Public Company Limited <BR>9 U.M. Tower, Room =
+9/283-5,=20
+            28th Floor, <BR>Ramkhamhaeng Road,Suanluang, Bangkok 10250 =
+<BR><A=20
+            class=3Dmoz-txt-link-freetext =
+href=3D"http://www.asiasoft.co.th"=20
+            moz-do-not-send=3D"true">http://www.asiasoft.co.th</A> =
+<BR>Tel : 66(0)=20
+            2769-8832 <BR>Fax : 66(0) 2717-4290 <BR>Mobile : =
+081-850-4745=20
+            <BR><BR></FONT>
+            <CENTER><FONT color=3D#0000ff><FONT =
+size=3D3>******DISCLAIMER********=20
+            </FONT><FONT size=3D2><BR><FONT color=3D#0000ff>This e-mail =
+and any=20
+            attachments hereto (=E2=80=9Cthe E-mail=E2=80=9D) may =
+contain information that is=20
+            legally protected and/or confidential and/or proprietary and =
+
+            transmitted for the sole use of the recipient(s) named above =
+only.=20
+            If you are not the intended recipient of the E-mail, you are =
+hereby=20
+            notified that any copy, retransmission, forward, disclose or =
+use of=20
+            the E-mail in any manner whether in whole or in part for any =
+purpose=20
+            is strictly prohibited and please notify the sender by =
+return=20
+            e-mail, delete the original of the E-mail and destroy all =
+copies=20
+            immediately. Any unauthorised use or disclosure may be =
+unlawful.=20
+            Please note that Asiasoft Corporation Public Company Limited =
+accepts=20
+            no responsibility for any sending error or virus =
+contamination of,=20
+            or interference with, the E-mail or for any loss or damage =
+that may=20
+            be incurred as a result of the use of any information =
+contained in=20
+            the E-mail. =
+</FONT></FONT></FONT></CENTER></DIV></BLOCKQUOTE>
+          <DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee =
+size=3D2=20
+          face=3DTahoma>Best =
+Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+<BR>Mr.Jumpon=20
+          Sopapornamon ( Souytee ) <BR>Game Leader Officer <BR>Asiasoft=20
+          Corporation Public Company Limited <BR>9 U.M. Tower, Room =
+9/283-5,=20
+          28th Floor, <BR>Ramkhamhaeng Road,Suanluang, Bangkok 10250 =
+<BR><A=20
+          class=3Dmoz-txt-link-freetext =
+href=3D"http://www.asiasoft.co.th"=20
+          moz-do-not-send=3D"true">http://www.asiasoft.co.th</A> <BR>Tel =
+: 66(0)=20
+          2769-8832 <BR>Fax : 66(0) 2717-4290 <BR>Mobile : 081-850-4745=20
+          <BR><BR></FONT>
+          <CENTER><FONT color=3D#0000ff><FONT =
+size=3D3>******DISCLAIMER********=20
+          </FONT><FONT size=3D2><BR><FONT color=3D#0000ff>This e-mail =
+and any=20
+          attachments hereto (=E2=80=9Cthe E-mail=E2=80=9D) may contain =
+information that is=20
+          legally protected and/or confidential and/or proprietary and=20
+          transmitted for the sole use of the recipient(s) named above =
+only. If=20
+          you are not the intended recipient of the E-mail, you are =
+hereby=20
+          notified that any copy, retransmission, forward, disclose or =
+use of=20
+          the E-mail in any manner whether in whole or in part for any =
+purpose=20
+          is strictly prohibited and please notify the sender by return =
+e-mail,=20
+          delete the original of the E-mail and destroy all copies =
+immediately.=20
+          Any unauthorised use or disclosure may be unlawful. Please =
+note that=20
+          Asiasoft Corporation Public Company Limited accepts no =
+responsibility=20
+          for any sending error or virus contamination of, or =
+interference with,=20
+          the E-mail or for any loss or damage that may be incurred as a =
+result=20
+          of the use of any information contained in the E-mail.=20
+          </FONT></FONT></FONT></CENTER></DIV></BLOCKQUOTE>
+        <DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee size=3D2 =
+
+        face=3DTahoma>Best =
+Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+<BR>Mr.Jumpon=20
+        Sopapornamon ( Souytee ) <BR>Game Leader Officer <BR>Asiasoft=20
+        Corporation Public Company Limited <BR>9 U.M. Tower, Room =
+9/283-5, 28th=20
+        Floor, <BR>Ramkhamhaeng Road,Suanluang, Bangkok 10250 <BR><A=20
+        class=3Dmoz-txt-link-freetext href=3D"http://www.asiasoft.co.th" =
+
+        moz-do-not-send=3D"true">http://www.asiasoft.co.th</A> <BR>Tel : =
+66(0)=20
+        2769-8832 <BR>Fax : 66(0) 2717-4290 <BR>Mobile : 081-850-4745=20
+        <BR><BR></FONT>
+        <CENTER><FONT color=3D#0000ff><FONT =
+size=3D3>******DISCLAIMER********=20
+        </FONT><FONT size=3D2><BR><FONT color=3D#0000ff>This e-mail and =
+any=20
+        attachments hereto (=E2=80=9Cthe E-mail=E2=80=9D) may contain =
+information that is=20
+        legally protected and/or confidential and/or proprietary and =
+transmitted=20
+        for the sole use of the recipient(s) named above only. If you =
+are not=20
+        the intended recipient of the E-mail, you are hereby notified =
+that any=20
+        copy, retransmission, forward, disclose or use of the E-mail in =
+any=20
+        manner whether in whole or in part for any purpose is strictly=20
+        prohibited and please notify the sender by return e-mail, delete =
+the=20
+        original of the E-mail and destroy all copies immediately. Any=20
+        unauthorised use or disclosure may be unlawful. Please note that =
+
+        Asiasoft Corporation Public Company Limited accepts no =
+responsibility=20
+        for any sending error or virus contamination of, or interference =
+with,=20
+        the E-mail or for any loss or damage that may be incurred as a =
+result of=20
+        the use of any information contained in the E-mail.=20
+        </FONT></FONT></FONT></CENTER></DIV></BLOCKQUOTE>
+      <DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee size=3D2=20
+      face=3DTahoma>Best =
+Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+<BR>Mr.Jumpon=20
+      Sopapornamon ( Souytee ) <BR>Game Leader Officer <BR>Asiasoft =
+Corporation=20
+      Public Company Limited <BR>9 U.M. Tower, Room 9/283-5, 28th Floor, =
+
+      <BR>Ramkhamhaeng Road,Suanluang, Bangkok 10250 <BR><A=20
+      class=3Dmoz-txt-link-freetext href=3D"http://www.asiasoft.co.th"=20
+      moz-do-not-send=3D"true">http://www.asiasoft.co.th</A> <BR>Tel : =
+66(0)=20
+      2769-8832 <BR>Fax : 66(0) 2717-4290 <BR>Mobile : 081-850-4745=20
+      <BR><BR></FONT>
+      <CENTER><FONT color=3D#0000ff><FONT =
+size=3D3>******DISCLAIMER********=20
+      </FONT><FONT size=3D2><BR><FONT color=3D#0000ff>This e-mail and =
+any=20
+      attachments hereto (=E2=80=9Cthe E-mail=E2=80=9D) may contain =
+information that is legally=20
+      protected and/or confidential and/or proprietary and transmitted =
+for the=20
+      sole use of the recipient(s) named above only. If you are not the =
+intended=20
+      recipient of the E-mail, you are hereby notified that any copy,=20
+      retransmission, forward, disclose or use of the E-mail in any =
+manner=20
+      whether in whole or in part for any purpose is strictly prohibited =
+and=20
+      please notify the sender by return e-mail, delete the original of =
+the=20
+      E-mail and destroy all copies immediately. Any unauthorised use or =
+
+      disclosure may be unlawful. Please note that Asiasoft Corporation =
+Public=20
+      Company Limited accepts no responsibility for any sending error or =
+virus=20
+      contamination of, or interference with, the E-mail or for any loss =
+or=20
+      damage that may be incurred as a result of the use of any =
+information=20
+      contained in the E-mail. =
+</FONT></FONT></FONT></CENTER></DIV></BLOCKQUOTE>
+    <DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee size=3D2 =
+face=3DTahoma>Best=20
+    Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+<BR>Mr.Jumpon Sopapornamon ( Souytee )=20
+    <BR>Game Leader Officer <BR>Asiasoft Corporation Public Company =
+Limited=20
+    <BR>9 U.M. Tower, Room 9/283-5, 28th Floor, <BR>Ramkhamhaeng =
+Road,Suanluang,=20
+    Bangkok 10250 <BR><A class=3Dmoz-txt-link-freetext=20
+    href=3D"http://www.asiasoft.co.th"=20
+    moz-do-not-send=3D"true">http://www.asiasoft.co.th</A> <BR>Tel : =
+66(0)=20
+    2769-8832 <BR>Fax : 66(0) 2717-4290 <BR>Mobile : 081-850-4745=20
+<BR><BR></FONT>
+    <CENTER><FONT color=3D#0000ff><FONT =
+size=3D3>******DISCLAIMER********=20
+    </FONT><FONT size=3D2><BR><FONT color=3D#0000ff>This e-mail and any =
+attachments=20
+    hereto (=E2=80=9Cthe E-mail=E2=80=9D) may contain information that =
+is legally protected=20
+    and/or confidential and/or proprietary and transmitted for the sole =
+use of=20
+    the recipient(s) named above only. If you are not the intended =
+recipient of=20
+    the E-mail, you are hereby notified that any copy, retransmission, =
+forward,=20
+    disclose or use of the E-mail in any manner whether in whole or in =
+part for=20
+    any purpose is strictly prohibited and please notify the sender by =
+return=20
+    e-mail, delete the original of the E-mail and destroy all copies=20
+    immediately. Any unauthorised use or disclosure may be unlawful. =
+Please note=20
+    that Asiasoft Corporation Public Company Limited accepts no =
+responsibility=20
+    for any sending error or virus contamination of, or interference =
+with, the=20
+    E-mail or for any loss or damage that may be incurred as a result of =
+the use=20
+    of any information contained in the E-mail.=20
+    =
+</FONT></FONT></FONT></CENTER></DIV></DIV></DIV></DIV></DIV></DIV></DIV><=
+/BLOCKQUOTE>
+  <DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee size=3D2 =
+face=3DTahoma>Best=20
+  Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+<BR>Mr.Jumpon Sopapornamon ( Souytee )=20
+  <BR>Game Leader Officer <BR>Asiasoft Corporation Public Company =
+Limited <BR>9=20
+  U.M. Tower, Room 9/283-5, 28th Floor, <BR>Ramkhamhaeng Road,Suanluang, =
+Bangkok=20
+  10250 <BR><A class=3Dmoz-txt-link-freetext =
+href=3D"http://www.asiasoft.co.th"=20
+  moz-do-not-send=3D"true">http://www.asiasoft.co.th</A> <BR>Tel : 66(0) =
+2769-8832=20
+  <BR>Fax : 66(0) 2717-4290 <BR>Mobile : 081-850-4745 <BR><BR></FONT>
+  <CENTER><FONT color=3D#0000ff><FONT size=3D3>******DISCLAIMER******** =
+</FONT><FONT=20
+  size=3D2><BR><FONT color=3D#0000ff>This e-mail and any attachments =
+hereto (=E2=80=9Cthe=20
+  E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential=20
+  and/or proprietary and transmitted for the sole use of the =
+recipient(s) named=20
+  above only. If you are not the intended recipient of the E-mail, you =
+are=20
+  hereby notified that any copy, retransmission, forward, disclose or =
+use of the=20
+  E-mail in any manner whether in whole or in part for any purpose is =
+strictly=20
+  prohibited and please notify the sender by return e-mail, delete the =
+original=20
+  of the E-mail and destroy all copies immediately. Any unauthorised use =
+or=20
+  disclosure may be unlawful. Please note that Asiasoft Corporation =
+Public=20
+  Company Limited accepts no responsibility for any sending error or =
+virus=20
+  contamination of, or interference with, the E-mail or for any loss or =
+damage=20
+  that may be incurred as a result of the use of any information =
+contained in=20
+  the E-mail.=20
+  =
+</FONT></FONT></FONT></CENTER></DIV></DIV></DIV></DIV></DIV></DIV></DIV><=
+/BLOCKQUOTE>
+<DIV class=3Dmoz-signature>-- <BR><FONT color=3D#ee82ee size=3D2 =
+face=3DTahoma>Best=20
+Regards,<BR>=E0=B8=88=E0=B8=B8=E0=B8=A1=E0=B8=9E=E0=B8=A5 =
+=E0=B9=82=E0=B8=AA=E0=B8=A0=E0=B8=B2=E0=B8=9E=E0=B8=A3=E0=B8=AD=E0=B8=A1=E0=
+=B8=A3 (=E0=B9=82=E0=B8=8B=E0=B9=89=E0=B8=A2=E0=B8=95=E0=B8=B5=E0=B9=8B) =
+<BR>Mr.Jumpon Sopapornamon ( Souytee )=20
+<BR>Game Leader Officer <BR>Asiasoft Corporation Public Company Limited =
+<BR>9=20
+U.M. Tower, Room 9/283-5, 28th Floor, <BR>Ramkhamhaeng Road,Suanluang, =
+Bangkok=20
+10250 <BR><A class=3Dmoz-txt-link-freetext=20
+href=3D"http://www.asiasoft.co.th">http://www.asiasoft.co.th</A> <BR>Tel =
+: 66(0)=20
+2769-8832 <BR>Fax : 66(0) 2717-4290 <BR>Mobile : 081-850-4745 =
+<BR><BR></FONT>
+<CENTER><FONT color=3D#0000ff><FONT size=3D3>******DISCLAIMER******** =
+</FONT><FONT=20
+size=3D2><BR><FONT color=3D#0000ff>This e-mail and any attachments =
+hereto (=E2=80=9Cthe=20
+E-mail=E2=80=9D) may contain information that is legally protected =
+and/or confidential=20
+and/or proprietary and transmitted for the sole use of the recipient(s) =
+named=20
+above only. If you are not the intended recipient of the E-mail, you are =
+hereby=20
+notified that any copy, retransmission, forward, disclose or use of the =
+E-mail=20
+in any manner whether in whole or in part for any purpose is strictly =
+prohibited=20
+and please notify the sender by return e-mail, delete the original of =
+the E-mail=20
+and destroy all copies immediately. Any unauthorised use or disclosure =
+may be=20
+unlawful. Please note that Asiasoft Corporation Public Company Limited =
+accepts=20
+no responsibility for any sending error or virus contamination of, or=20
+interference with, the E-mail or for any loss or damage that may be =
+incurred as=20
+a result of the use of any information contained in the E-mail.=20
+</FONT></FONT></FONT></CENTER><FONT=20
+color=3D#0000ff></FONT></DIV></DIV></DIV></DIV></DIV></DIV></DIV></DIV></=
+DIV></DIV></DIV></DIV></DIV></DIV></DIV></DIV></BODY></HTML>
+
+------=_NextPart_000_0047_01D5C70C.FA860600--

@@ -1,0 +1,876 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="EventCenterService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/EventItemCodeCenter/EventCenterService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/EventItemCodeCenter/EventCenterService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/EventItemCodeCenter/EventCenterService.svc?xsd=xsd2" />
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/EventItemCodeCenter/EventCenterService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IEventCenterService_CheckOnlineGame_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckOnlineGame" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckOnlineGame_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckOnlineGameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GameDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:GameDetail" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GameDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GameDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelect_InputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelect" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelect_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelectResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelectByAdmin_InputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelectByAdmin" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelectByAdmin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelectByAdminResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckLastGetItem_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLastGetItem" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckLastGetItem_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLastGetItemResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_HistorySelect_InputMessage">
+    <wsdl:part name="parameters" element="tns:HistorySelect" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_HistorySelect_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HistorySelectResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemNameSelect_InputMessage">
+    <wsdl:part name="parameters" element="tns:ItemNameSelect" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemNameSelect_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ItemNameSelectResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemGroup_InputMessage">
+    <wsdl:part name="parameters" element="tns:ItemGroup" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemGroup_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ItemGroupResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemGroupEveryDay_InputMessage">
+    <wsdl:part name="parameters" element="tns:ItemGroupEveryDay" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemGroupEveryDay_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ItemGroupEveryDayResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemNameDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:ItemNameDetail" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemNameDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ItemNameDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemNameEveryDayDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:ItemNameEveryDayDetail" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemNameEveryDayDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ItemNameEveryDayDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckIPLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckIPLocation" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckIPLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckIPLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckEventIPLocation_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckEventIPLocation" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckEventIPLocation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckEventIPLocationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:EventDetail" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EventDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckUserType_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserType" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckUserType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetItemCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetItemCode" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetItemCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_UpdateUserStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserStatus" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_UpdateUserStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckUserStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserStatus" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckUserStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckUserStatusEveryDay_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserStatusEveryDay" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckUserStatusEveryDay_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckUserStatusEveryDayResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ShowItemCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:ShowItemCode" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ShowItemCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ShowItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetItemCodeEveryDay_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetItemCodeEveryDay" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetItemCodeEveryDay_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetItemCodeEveryDayResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_InsertLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLog" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_InsertLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InsertLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemCodeFixedUpdate_InputMessage">
+    <wsdl:part name="parameters" element="tns:ItemCodeFixedUpdate" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_ItemCodeFixedUpdate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ItemCodeFixedUpdateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckStock_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckStock" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckStock_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckStockResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginGetItem_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginGetItem" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginGetItem_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginGetItemResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignHotTime_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignHotTime" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignHotTime_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignHotTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignRecall_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignRecall" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignRecall_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignRecallResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignNewID_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignNewID" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignNewID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignNewIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignPlayingTime_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignPlayingTime" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignPlayingTime_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignPlayingTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginEveryday_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginEveryday" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginEveryday_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginEverydayResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignCheckUserInsert_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignCheckUserInsert" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignCheckUserInsert_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignCheckUserInsertResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetGameDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetGameDetail" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetGameDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetGameDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetUserPrifix_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPrifix" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GetUserPrifix_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserPrifixResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginGetItemNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginGetItemNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginGetItemNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginGetItemNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignHotTimeNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignHotTimeNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignHotTimeNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignHotTimeNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignRecallNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignRecallNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignRecallNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignRecallNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignNewIDNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignNewIDNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignNewIDNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignNewIDNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignPlayingTimeNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignPlayingTimeNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignPlayingTimeNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignPlayingTimeNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginEverydayNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginEverydayNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CampaignLoginEverydayNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CampaignLoginEverydayNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GameDetailNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:GameDetailNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_GameDetailNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GameDetailNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelectNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelectNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelectNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelectNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelectByAdminNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelectByAdminNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventSelectByAdminNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EventSelectByAdminNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckLastGetItemNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLastGetItemNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_CheckLastGetItemNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckLastGetItemNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_HistorySelectNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:HistorySelectNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_HistorySelectNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HistorySelectNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventDetailNew_InputMessage">
+    <wsdl:part name="parameters" element="tns:EventDetailNew" />
+  </wsdl:message>
+  <wsdl:message name="IEventCenterService_EventDetailNew_OutputMessage">
+    <wsdl:part name="parameters" element="tns:EventDetailNewResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IEventCenterService">
+    <wsdl:operation name="CheckOnlineGame">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckOnlineGame" message="tns:IEventCenterService_CheckOnlineGame_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckOnlineGameResponse" message="tns:IEventCenterService_CheckOnlineGame_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GameDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/GameDetail" message="tns:IEventCenterService_GameDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/GameDetailResponse" message="tns:IEventCenterService_GameDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EventSelect">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/EventSelect" message="tns:IEventCenterService_EventSelect_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/EventSelectResponse" message="tns:IEventCenterService_EventSelect_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EventSelectByAdmin">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/EventSelectByAdmin" message="tns:IEventCenterService_EventSelectByAdmin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/EventSelectByAdminResponse" message="tns:IEventCenterService_EventSelectByAdmin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckLastGetItem">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckLastGetItem" message="tns:IEventCenterService_CheckLastGetItem_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckLastGetItemResponse" message="tns:IEventCenterService_CheckLastGetItem_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HistorySelect">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/HistorySelect" message="tns:IEventCenterService_HistorySelect_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/HistorySelectResponse" message="tns:IEventCenterService_HistorySelect_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemNameSelect">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/ItemNameSelect" message="tns:IEventCenterService_ItemNameSelect_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/ItemNameSelectResponse" message="tns:IEventCenterService_ItemNameSelect_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemGroup">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/ItemGroup" message="tns:IEventCenterService_ItemGroup_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/ItemGroupResponse" message="tns:IEventCenterService_ItemGroup_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemGroupEveryDay">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/ItemGroupEveryDay" message="tns:IEventCenterService_ItemGroupEveryDay_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/ItemGroupEveryDayResponse" message="tns:IEventCenterService_ItemGroupEveryDay_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemNameDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/ItemNameDetail" message="tns:IEventCenterService_ItemNameDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/ItemNameDetailResponse" message="tns:IEventCenterService_ItemNameDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemNameEveryDayDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/ItemNameEveryDayDetail" message="tns:IEventCenterService_ItemNameEveryDayDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/ItemNameEveryDayDetailResponse" message="tns:IEventCenterService_ItemNameEveryDayDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckIPLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckIPLocation" message="tns:IEventCenterService_CheckIPLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckIPLocationResponse" message="tns:IEventCenterService_CheckIPLocation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckEventIPLocation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckEventIPLocation" message="tns:IEventCenterService_CheckEventIPLocation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckEventIPLocationResponse" message="tns:IEventCenterService_CheckEventIPLocation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EventDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/EventDetail" message="tns:IEventCenterService_EventDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/EventDetailResponse" message="tns:IEventCenterService_EventDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserType">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckUserType" message="tns:IEventCenterService_CheckUserType_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckUserTypeResponse" message="tns:IEventCenterService_CheckUserType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetItemCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/GetItemCode" message="tns:IEventCenterService_GetItemCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/GetItemCodeResponse" message="tns:IEventCenterService_GetItemCode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/UpdateUserStatus" message="tns:IEventCenterService_UpdateUserStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/UpdateUserStatusResponse" message="tns:IEventCenterService_UpdateUserStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckUserStatus" message="tns:IEventCenterService_CheckUserStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckUserStatusResponse" message="tns:IEventCenterService_CheckUserStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserStatusEveryDay">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckUserStatusEveryDay" message="tns:IEventCenterService_CheckUserStatusEveryDay_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckUserStatusEveryDayResponse" message="tns:IEventCenterService_CheckUserStatusEveryDay_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ShowItemCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/ShowItemCode" message="tns:IEventCenterService_ShowItemCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/ShowItemCodeResponse" message="tns:IEventCenterService_ShowItemCode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetItemCodeEveryDay">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/GetItemCodeEveryDay" message="tns:IEventCenterService_GetItemCodeEveryDay_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/GetItemCodeEveryDayResponse" message="tns:IEventCenterService_GetItemCodeEveryDay_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InsertLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/InsertLog" message="tns:IEventCenterService_InsertLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/InsertLogResponse" message="tns:IEventCenterService_InsertLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeFixedUpdate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/ItemCodeFixedUpdate" message="tns:IEventCenterService_ItemCodeFixedUpdate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/ItemCodeFixedUpdateResponse" message="tns:IEventCenterService_ItemCodeFixedUpdate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckStock">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckStock" message="tns:IEventCenterService_CheckStock_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckStockResponse" message="tns:IEventCenterService_CheckStock_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginGetItem">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginGetItem" message="tns:IEventCenterService_CampaignLoginGetItem_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginGetItemResponse" message="tns:IEventCenterService_CampaignLoginGetItem_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignHotTime">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignHotTime" message="tns:IEventCenterService_CampaignHotTime_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignHotTimeResponse" message="tns:IEventCenterService_CampaignHotTime_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignRecall">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignRecall" message="tns:IEventCenterService_CampaignRecall_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignRecallResponse" message="tns:IEventCenterService_CampaignRecall_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignNewID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignNewID" message="tns:IEventCenterService_CampaignNewID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignNewIDResponse" message="tns:IEventCenterService_CampaignNewID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignPlayingTime">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignPlayingTime" message="tns:IEventCenterService_CampaignPlayingTime_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignPlayingTimeResponse" message="tns:IEventCenterService_CampaignPlayingTime_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginEveryday">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginEveryday" message="tns:IEventCenterService_CampaignLoginEveryday_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginEverydayResponse" message="tns:IEventCenterService_CampaignLoginEveryday_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignCheckUserInsert">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignCheckUserInsert" message="tns:IEventCenterService_CampaignCheckUserInsert_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignCheckUserInsertResponse" message="tns:IEventCenterService_CampaignCheckUserInsert_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetGameDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/GetGameDetail" message="tns:IEventCenterService_GetGameDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/GetGameDetailResponse" message="tns:IEventCenterService_GetGameDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPrifix">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/GetUserPrifix" message="tns:IEventCenterService_GetUserPrifix_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/GetUserPrifixResponse" message="tns:IEventCenterService_GetUserPrifix_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginGetItemNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginGetItemNew" message="tns:IEventCenterService_CampaignLoginGetItemNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginGetItemNewResponse" message="tns:IEventCenterService_CampaignLoginGetItemNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignHotTimeNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignHotTimeNew" message="tns:IEventCenterService_CampaignHotTimeNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignHotTimeNewResponse" message="tns:IEventCenterService_CampaignHotTimeNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignRecallNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignRecallNew" message="tns:IEventCenterService_CampaignRecallNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignRecallNewResponse" message="tns:IEventCenterService_CampaignRecallNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignNewIDNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignNewIDNew" message="tns:IEventCenterService_CampaignNewIDNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignNewIDNewResponse" message="tns:IEventCenterService_CampaignNewIDNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignPlayingTimeNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignPlayingTimeNew" message="tns:IEventCenterService_CampaignPlayingTimeNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignPlayingTimeNewResponse" message="tns:IEventCenterService_CampaignPlayingTimeNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginEverydayNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginEverydayNew" message="tns:IEventCenterService_CampaignLoginEverydayNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CampaignLoginEverydayNewResponse" message="tns:IEventCenterService_CampaignLoginEverydayNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GameDetailNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/GameDetailNew" message="tns:IEventCenterService_GameDetailNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/GameDetailNewResponse" message="tns:IEventCenterService_GameDetailNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EventSelectNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/EventSelectNew" message="tns:IEventCenterService_EventSelectNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/EventSelectNewResponse" message="tns:IEventCenterService_EventSelectNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EventSelectByAdminNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/EventSelectByAdminNew" message="tns:IEventCenterService_EventSelectByAdminNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/EventSelectByAdminNewResponse" message="tns:IEventCenterService_EventSelectByAdminNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckLastGetItemNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/CheckLastGetItemNew" message="tns:IEventCenterService_CheckLastGetItemNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/CheckLastGetItemNewResponse" message="tns:IEventCenterService_CheckLastGetItemNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HistorySelectNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/HistorySelectNew" message="tns:IEventCenterService_HistorySelectNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/HistorySelectNewResponse" message="tns:IEventCenterService_HistorySelectNew_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="EventDetailNew">
+      <wsdl:input wsaw:Action="http://tempuri.org/IEventCenterService/EventDetailNew" message="tns:IEventCenterService_EventDetailNew_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IEventCenterService/EventDetailNewResponse" message="tns:IEventCenterService_EventDetailNew_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IEventCenterService" type="tns:IEventCenterService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="CheckOnlineGame">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckOnlineGame" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GameDetail">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/GameDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventSelect">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/EventSelect" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventSelectByAdmin">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/EventSelectByAdmin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckLastGetItem">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckLastGetItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HistorySelect">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/HistorySelect" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemNameSelect">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/ItemNameSelect" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemGroup">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/ItemGroup" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemGroupEveryDay">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/ItemGroupEveryDay" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemNameDetail">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/ItemNameDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemNameEveryDayDetail">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/ItemNameEveryDayDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckIPLocation">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckIPLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckEventIPLocation">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckEventIPLocation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventDetail">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/EventDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserType">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckUserType" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetItemCode">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/GetItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserStatus">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/UpdateUserStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserStatus">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckUserStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckUserStatusEveryDay">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckUserStatusEveryDay" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowItemCode">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/ShowItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetItemCodeEveryDay">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/GetItemCodeEveryDay" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InsertLog">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/InsertLog" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeFixedUpdate">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/ItemCodeFixedUpdate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckStock">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckStock" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginGetItem">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignLoginGetItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignHotTime">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignHotTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignRecall">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignRecall" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignNewID">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignNewID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignPlayingTime">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignPlayingTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginEveryday">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignLoginEveryday" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignCheckUserInsert">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignCheckUserInsert" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetGameDetail">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/GetGameDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserPrifix">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/GetUserPrifix" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginGetItemNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignLoginGetItemNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignHotTimeNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignHotTimeNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignRecallNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignRecallNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignNewIDNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignNewIDNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignPlayingTimeNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignPlayingTimeNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CampaignLoginEverydayNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CampaignLoginEverydayNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GameDetailNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/GameDetailNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventSelectNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/EventSelectNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventSelectByAdminNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/EventSelectByAdminNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckLastGetItemNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/CheckLastGetItemNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HistorySelectNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/HistorySelectNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventDetailNew">
+      <soap:operation soapAction="http://tempuri.org/IEventCenterService/EventDetailNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="EventCenterService">
+    <wsdl:port name="BasicHttpBinding_IEventCenterService" binding="tns:BasicHttpBinding_IEventCenterService">
+      <soap:address location="http://192.168.22.130/ItemCodeService/EventItemCodeCenter/EventCenterService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

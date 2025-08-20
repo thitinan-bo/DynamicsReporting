@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="AUItemCodeService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/" />
+      <xsd:import schemaLocation="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd3" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IAUItemCodeService_AuditionGetEventList_InputMessage">
+    <wsdl:part name="parameters" element="tns:AuditionGetEventList" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_AuditionGetEventList_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuditionGetEventListResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_AuditionCheckItemCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:AuditionCheckItemCode" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_AuditionCheckItemCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuditionCheckItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_CheckItemCodeUsed_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckItemCodeUsed" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_CheckItemCodeUsed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckItemCodeUsedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_CheckNickName_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckNickName" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_CheckNickName_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckNickNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ListItemCodeUsed_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListItemCodeUsed" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ListItemCodeUsed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListItemCodeUsedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ItemCodeUsedDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:ItemCodeUsedDetail" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ItemCodeUsedDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ItemCodeUsedDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ListEvent_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListEvent" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ListEvent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ListCodeUsedReport_InputMessage">
+    <wsdl:part name="parameters" element="tns:ListCodeUsedReport" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_ListCodeUsedReport_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ListCodeUsedReportResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_FixItemCodeOwner_InputMessage">
+    <wsdl:part name="parameters" element="tns:FixItemCodeOwner" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_FixItemCodeOwner_OutputMessage">
+    <wsdl:part name="parameters" element="tns:FixItemCodeOwnerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_AuditionCheckItemCode_Use_InputMessage">
+    <wsdl:part name="parameters" element="tns:AuditionCheckItemCode_Use" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_AuditionCheckItemCode_Use_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuditionCheckItemCode_UseResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_CheckItemCodeUsed_Log_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckItemCodeUsed_Log" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_CheckItemCodeUsed_Log_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckItemCodeUsed_LogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_AuCheckItemCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:AuCheckItemCode" />
+  </wsdl:message>
+  <wsdl:message name="IAUItemCodeService_AuCheckItemCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AuCheckItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IAUItemCodeService">
+    <wsdl:operation name="AuditionGetEventList">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/AuditionGetEventList" message="tns:IAUItemCodeService_AuditionGetEventList_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/AuditionGetEventListResponse" message="tns:IAUItemCodeService_AuditionGetEventList_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AuditionCheckItemCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/AuditionCheckItemCode" message="tns:IAUItemCodeService_AuditionCheckItemCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/AuditionCheckItemCodeResponse" message="tns:IAUItemCodeService_AuditionCheckItemCode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckItemCodeUsed">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/CheckItemCodeUsed" message="tns:IAUItemCodeService_CheckItemCodeUsed_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/CheckItemCodeUsedResponse" message="tns:IAUItemCodeService_CheckItemCodeUsed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckNickName">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/CheckNickName" message="tns:IAUItemCodeService_CheckNickName_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/CheckNickNameResponse" message="tns:IAUItemCodeService_CheckNickName_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListItemCodeUsed">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/ListItemCodeUsed" message="tns:IAUItemCodeService_ListItemCodeUsed_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/ListItemCodeUsedResponse" message="tns:IAUItemCodeService_ListItemCodeUsed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeUsedDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/ItemCodeUsedDetail" message="tns:IAUItemCodeService_ItemCodeUsedDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/ItemCodeUsedDetailResponse" message="tns:IAUItemCodeService_ItemCodeUsedDetail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListEvent">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/ListEvent" message="tns:IAUItemCodeService_ListEvent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/ListEventResponse" message="tns:IAUItemCodeService_ListEvent_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ListCodeUsedReport">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/ListCodeUsedReport" message="tns:IAUItemCodeService_ListCodeUsedReport_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/ListCodeUsedReportResponse" message="tns:IAUItemCodeService_ListCodeUsedReport_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="FixItemCodeOwner">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/FixItemCodeOwner" message="tns:IAUItemCodeService_FixItemCodeOwner_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/FixItemCodeOwnerResponse" message="tns:IAUItemCodeService_FixItemCodeOwner_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AuditionCheckItemCode_Use">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/AuditionCheckItemCode_Use" message="tns:IAUItemCodeService_AuditionCheckItemCode_Use_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/AuditionCheckItemCode_UseResponse" message="tns:IAUItemCodeService_AuditionCheckItemCode_Use_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckItemCodeUsed_Log">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/CheckItemCodeUsed_Log" message="tns:IAUItemCodeService_CheckItemCodeUsed_Log_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/CheckItemCodeUsed_LogResponse" message="tns:IAUItemCodeService_CheckItemCodeUsed_Log_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AuCheckItemCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IAUItemCodeService/AuCheckItemCode" message="tns:IAUItemCodeService_AuCheckItemCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IAUItemCodeService/AuCheckItemCodeResponse" message="tns:IAUItemCodeService_AuCheckItemCode_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IAUItemCodeService" type="tns:IAUItemCodeService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="AuditionGetEventList">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/AuditionGetEventList" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuditionCheckItemCode">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/AuditionCheckItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckItemCodeUsed">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/CheckItemCodeUsed" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckNickName">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/CheckNickName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListItemCodeUsed">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/ListItemCodeUsed" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ItemCodeUsedDetail">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/ItemCodeUsedDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListEvent">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/ListEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ListCodeUsedReport">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/ListCodeUsedReport" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FixItemCodeOwner">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/FixItemCodeOwner" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuditionCheckItemCode_Use">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/AuditionCheckItemCode_Use" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckItemCodeUsed_Log">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/CheckItemCodeUsed_Log" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AuCheckItemCode">
+      <soap:operation soapAction="http://tempuri.org/IAUItemCodeService/AuCheckItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AUItemCodeService">
+    <wsdl:port name="BasicHttpBinding_IAUItemCodeService" binding="tns:BasicHttpBinding_IAUItemCodeService">
+      <soap:address location="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

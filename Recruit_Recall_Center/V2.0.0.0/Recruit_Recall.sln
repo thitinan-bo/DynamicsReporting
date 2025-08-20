@@ -1,0 +1,119 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio 14
+VisualStudioVersion = 14.0.25420.1
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Recruit_Recall_WebSite", "Recruit_Recall_WebSite\", "{8D7F30D1-B8DD-46C6-8968-5A5FDE96DF5E}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_1123"
+		Debug.AspNetCompiler.PhysicalPath = "Recruit_Recall_WebSite\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_1123\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_1123"
+		Release.AspNetCompiler.PhysicalPath = "Recruit_Recall_WebSite\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_1123\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "1123"
+		SlnRelativePath = "Recruit_Recall_WebSite\"
+	EndProjectSection
+	ProjectSection(ProjectDependencies) = postProject
+		{BD45F6A6-DDEB-4013-92E1-3FC7E8469E2C} = {BD45F6A6-DDEB-4013-92E1-3FC7E8469E2C}
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Recruit_Recall_Servie", "Recruit_Recall_Servie\", "{BD45F6A6-DDEB-4013-92E1-3FC7E8469E2C}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_60465"
+		Debug.AspNetCompiler.PhysicalPath = "Recruit_Recall_Servie\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_60465\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_60465"
+		Release.AspNetCompiler.PhysicalPath = "Recruit_Recall_Servie\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_60465\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "60465"
+		SlnRelativePath = "Recruit_Recall_Servie\"
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Recruit_Recall_Tool_Support", "Recruit_Recall_Tool_Support\", "{043C6A7D-F37B-4E3B-B190-7B6175BF5F10}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_51822"
+		Debug.AspNetCompiler.PhysicalPath = "Recruit_Recall_Tool_Support\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_51822\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_51822"
+		Release.AspNetCompiler.PhysicalPath = "Recruit_Recall_Tool_Support\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_51822\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "51822"
+		SlnRelativePath = "Recruit_Recall_Tool_Support\"
+		DefaultWebSiteLanguage = "Visual C#"
+	EndProjectSection
+	ProjectSection(ProjectDependencies) = postProject
+		{0AA4A32A-7C68-4251-BE15-7E2EDF96074D} = {0AA4A32A-7C68-4251-BE15-7E2EDF96074D}
+		{BD45F6A6-DDEB-4013-92E1-3FC7E8469E2C} = {BD45F6A6-DDEB-4013-92E1-3FC7E8469E2C}
+	EndProjectSection
+EndProject
+Project("{E24C65DC-7377-472B-9ABA-BC803B73C61A}") = "Recruit_Recall_Tool_Support_Service", "Recruit_Recall_Tool_Support_Service\", "{0AA4A32A-7C68-4251-BE15-7E2EDF96074D}"
+	ProjectSection(WebsiteProperties) = preProject
+		TargetFrameworkMoniker = ".NETFramework,Version%3Dv4.0"
+		Debug.AspNetCompiler.VirtualPath = "/localhost_60868"
+		Debug.AspNetCompiler.PhysicalPath = "Recruit_Recall_Tool_Support_Service\"
+		Debug.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_60868\"
+		Debug.AspNetCompiler.Updateable = "true"
+		Debug.AspNetCompiler.ForceOverwrite = "true"
+		Debug.AspNetCompiler.FixedNames = "false"
+		Debug.AspNetCompiler.Debug = "True"
+		Release.AspNetCompiler.VirtualPath = "/localhost_60868"
+		Release.AspNetCompiler.PhysicalPath = "Recruit_Recall_Tool_Support_Service\"
+		Release.AspNetCompiler.TargetPath = "PrecompiledWeb\localhost_60868\"
+		Release.AspNetCompiler.Updateable = "true"
+		Release.AspNetCompiler.ForceOverwrite = "true"
+		Release.AspNetCompiler.FixedNames = "false"
+		Release.AspNetCompiler.Debug = "False"
+		VWDPort = "60868"
+		SlnRelativePath = "Recruit_Recall_Tool_Support_Service\"
+		DefaultWebSiteLanguage = "Visual C#"
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8D7F30D1-B8DD-46C6-8968-5A5FDE96DF5E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8D7F30D1-B8DD-46C6-8968-5A5FDE96DF5E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BD45F6A6-DDEB-4013-92E1-3FC7E8469E2C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BD45F6A6-DDEB-4013-92E1-3FC7E8469E2C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{043C6A7D-F37B-4E3B-B190-7B6175BF5F10}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{043C6A7D-F37B-4E3B-B190-7B6175BF5F10}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0AA4A32A-7C68-4251-BE15-7E2EDF96074D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0AA4A32A-7C68-4251-BE15-7E2EDF96074D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {961FDD96-8D85-461F-9346-7B65179F64ED}
+	EndGlobalSection
+EndGlobal

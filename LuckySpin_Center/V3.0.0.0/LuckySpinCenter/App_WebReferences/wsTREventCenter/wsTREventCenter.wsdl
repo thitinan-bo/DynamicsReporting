@@ -1,0 +1,785 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetCurrentEventID">
+        <s:complexType />
+      </s:element>
+      <s:element name="GetCurrentEventIDResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GetCurrentEventIDResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EventLevelUpChallenge">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="reqType" type="s:decimal" />
+            <s:element minOccurs="0" maxOccurs="1" name="masterID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="level" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="EventLevelUpChallengeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="EventLevelUpChallengeResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundPoint">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userid" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundPointResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundPointResult" type="tns:ResultCheckRoundPoint" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultCheckRoundPoint">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="fdUID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="fdNickName" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Round" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Point" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultRoundPoint" type="tns:ResultRoundPoint" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultRoundPoint">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="UserIDNotFound" />
+          <s:enumeration value="Other" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CheckRoundbyMapComplete">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="tns:CheckRoundbyMapRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CheckRoundbyMapRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="MapID" type="s:int" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckRoundbyMapCompleteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundbyMapCompleteResult" type="tns:CheckRoundbyMapResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CheckRoundbyMapResponse">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="ErrorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorDescription" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="CheckRoundbyMapDataSet">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckRoundbyMap">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="tns:CheckRoundbyMapRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundbyMapResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundbyMapResult" type="tns:CheckRoundbyMapResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundbyMapJoin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="tns:CheckRoundbyMapRequest" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundbyMapJoinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundbyMapJoinResult" type="tns:CheckRoundbyMapResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundbyMapDailyComplete">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="mapID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="date" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="result" type="tns:ResultCheckDaily" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="ResultCheckDaily">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="UserIDNotFound" />
+          <s:enumeration value="DateFormatInvalid" />
+          <s:enumeration value="Other" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CheckRoundbyMapDailyCompleteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundbyMapDailyCompleteResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="result" type="tns:ResultCheckDaily" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundbyMapDailyJoin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="mapID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="date" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="result" type="tns:ResultCheckDaily" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundbyMapDailyJoinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundbyMapDailyJoinResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="result" type="tns:ResultCheckDaily" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSumTime">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="startDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="endDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetSumTimeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetSumTimeResult" type="tns:ResultCheckTimeLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultCheckTimeLogin">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="errorCode" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="SumTime" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="Result_CheckTimeLogin" type="tns:Result_CheckTimeLogin" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="Result_CheckTimeLogin">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="DateInvalid" />
+          <s:enumeration value="UserIDnotFound" />
+          <s:enumeration value="DataNotFound" />
+          <s:enumeration value="ElseError" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CheckRoundMapByDurationComplete">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="tns:RequestCheckRoundMapByDuration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="RequestCheckRoundMapByDuration">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="mapid" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="startDate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="endDate" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckRoundMapByDurationCompleteResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundMapByDurationCompleteResult" type="tns:ResultCheckRoundMapByDuration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ResultCheckRoundMapByDuration">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="outputDS">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="tns:ResultRoundDuration" />
+          <s:element minOccurs="0" maxOccurs="1" name="errorDesc" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultRoundDuration">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="UserIDNotFound" />
+          <s:enumeration value="DateFormatInvalid" />
+          <s:enumeration value="SuccessButNodata" />
+          <s:enumeration value="Default" />
+          <s:enumeration value="Other" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="CheckRoundMapByDurationJoin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="Request" type="tns:RequestCheckRoundMapByDuration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckRoundMapByDurationJoinResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckRoundMapByDurationJoinResult" type="tns:ResultCheckRoundMapByDuration" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ShowRoundCountMap">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ShowRoundCountMapResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ShowRoundCountMapResult" type="tns:ReturnShowRoundCountMap" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnShowRoundCountMap">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CountRound" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RoundCountMap" type="tns:ResultShowRoundCountMap" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultShowRoundCountMap">
+        <s:restriction base="s:string">
+          <s:enumeration value="elseerror" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="EventIDnotfound" />
+          <s:enumeration value="eventnotfound" />
+          <s:enumeration value="mapidnotfoundforEvent" />
+          <s:enumeration value="roundnotfound" />
+          <s:enumeration value="ok" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ShowAmountFishing">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Type" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ShowAmountFishingResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ShowAmountFishingResult" type="tns:ReturnShowAmountFishing" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnShowAmountFishing">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="Count" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="AmountFishing" type="tns:ResultShowAmountFishing" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultShowAmountFishing">
+        <s:restriction base="s:string">
+          <s:enumeration value="elseerror" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="typeinvalid" />
+          <s:enumeration value="dateformatInvalid" />
+          <s:enumeration value="useridnotfound" />
+          <s:enumeration value="datanotfound" />
+          <s:enumeration value="ok" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="ShowRoundCountMapDate">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ShowRoundCountMapDateResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ShowRoundCountMapDateResult" type="tns:ReturnShowRoundCountMapDate" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnShowRoundCountMapDate">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="CountRound" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="RoundCountMapDate" type="tns:ResultShowRoundCountMapDate" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultShowRoundCountMapDate">
+        <s:restriction base="s:string">
+          <s:enumeration value="elseerror" />
+          <s:enumeration value="IDInvalid" />
+          <s:enumeration value="EventIDnotFound" />
+          <s:enumeration value="UserNotFound" />
+          <s:enumeration value="EventNotFound" />
+          <s:enumeration value="RoundNotFound" />
+          <s:enumeration value="ok" />
+        </s:restriction>
+      </s:simpleType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetCurrentEventIDSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCurrentEventID" />
+  </wsdl:message>
+  <wsdl:message name="GetCurrentEventIDSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCurrentEventIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="EventLevelUpChallengeSoapIn">
+    <wsdl:part name="parameters" element="tns:EventLevelUpChallenge" />
+  </wsdl:message>
+  <wsdl:message name="EventLevelUpChallengeSoapOut">
+    <wsdl:part name="parameters" element="tns:EventLevelUpChallengeResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundPointSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundPoint" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundPointSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundPointResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapCompleteSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapComplete" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapCompleteSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapCompleteResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMap" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapJoinSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapJoin" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapJoinSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapJoinResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapDailyCompleteSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapDailyComplete" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapDailyCompleteSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapDailyCompleteResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapDailyJoinSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapDailyJoin" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundbyMapDailyJoinSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundbyMapDailyJoinResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetSumTimeSoapIn">
+    <wsdl:part name="parameters" element="tns:GetSumTime" />
+  </wsdl:message>
+  <wsdl:message name="GetSumTimeSoapOut">
+    <wsdl:part name="parameters" element="tns:GetSumTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundMapByDurationCompleteSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundMapByDurationComplete" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundMapByDurationCompleteSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundMapByDurationCompleteResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundMapByDurationJoinSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckRoundMapByDurationJoin" />
+  </wsdl:message>
+  <wsdl:message name="CheckRoundMapByDurationJoinSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckRoundMapByDurationJoinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ShowRoundCountMapSoapIn">
+    <wsdl:part name="parameters" element="tns:ShowRoundCountMap" />
+  </wsdl:message>
+  <wsdl:message name="ShowRoundCountMapSoapOut">
+    <wsdl:part name="parameters" element="tns:ShowRoundCountMapResponse" />
+  </wsdl:message>
+  <wsdl:message name="ShowAmountFishingSoapIn">
+    <wsdl:part name="parameters" element="tns:ShowAmountFishing" />
+  </wsdl:message>
+  <wsdl:message name="ShowAmountFishingSoapOut">
+    <wsdl:part name="parameters" element="tns:ShowAmountFishingResponse" />
+  </wsdl:message>
+  <wsdl:message name="ShowRoundCountMapDateSoapIn">
+    <wsdl:part name="parameters" element="tns:ShowRoundCountMapDate" />
+  </wsdl:message>
+  <wsdl:message name="ShowRoundCountMapDateSoapOut">
+    <wsdl:part name="parameters" element="tns:ShowRoundCountMapDateResponse" />
+  </wsdl:message>
+  <wsdl:portType name="wsTaleRunnerEventCenterSoap">
+    <wsdl:operation name="GetCurrentEventID">
+      <wsdl:input message="tns:GetCurrentEventIDSoapIn" />
+      <wsdl:output message="tns:GetCurrentEventIDSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="EventLevelUpChallenge">
+      <wsdl:input message="tns:EventLevelUpChallengeSoapIn" />
+      <wsdl:output message="tns:EventLevelUpChallengeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundPoint">
+      <wsdl:input message="tns:CheckRoundPointSoapIn" />
+      <wsdl:output message="tns:CheckRoundPointSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapComplete">
+      <wsdl:input message="tns:CheckRoundbyMapCompleteSoapIn" />
+      <wsdl:output message="tns:CheckRoundbyMapCompleteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMap">
+      <wsdl:input message="tns:CheckRoundbyMapSoapIn" />
+      <wsdl:output message="tns:CheckRoundbyMapSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapJoin">
+      <wsdl:input message="tns:CheckRoundbyMapJoinSoapIn" />
+      <wsdl:output message="tns:CheckRoundbyMapJoinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapDailyComplete">
+      <wsdl:input message="tns:CheckRoundbyMapDailyCompleteSoapIn" />
+      <wsdl:output message="tns:CheckRoundbyMapDailyCompleteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapDailyJoin">
+      <wsdl:input message="tns:CheckRoundbyMapDailyJoinSoapIn" />
+      <wsdl:output message="tns:CheckRoundbyMapDailyJoinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSumTime">
+      <wsdl:input message="tns:GetSumTimeSoapIn" />
+      <wsdl:output message="tns:GetSumTimeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundMapByDurationComplete">
+      <wsdl:input message="tns:CheckRoundMapByDurationCompleteSoapIn" />
+      <wsdl:output message="tns:CheckRoundMapByDurationCompleteSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundMapByDurationJoin">
+      <wsdl:input message="tns:CheckRoundMapByDurationJoinSoapIn" />
+      <wsdl:output message="tns:CheckRoundMapByDurationJoinSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ShowRoundCountMap">
+      <wsdl:input message="tns:ShowRoundCountMapSoapIn" />
+      <wsdl:output message="tns:ShowRoundCountMapSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ShowAmountFishing">
+      <wsdl:input message="tns:ShowAmountFishingSoapIn" />
+      <wsdl:output message="tns:ShowAmountFishingSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ShowRoundCountMapDate">
+      <wsdl:input message="tns:ShowRoundCountMapDateSoapIn" />
+      <wsdl:output message="tns:ShowRoundCountMapDateSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="wsTaleRunnerEventCenterSoap" type="tns:wsTaleRunnerEventCenterSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetCurrentEventID">
+      <soap:operation soapAction="http://tempuri.org/GetCurrentEventID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventLevelUpChallenge">
+      <soap:operation soapAction="http://tempuri.org/EventLevelUpChallenge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundPoint">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundPoint" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapComplete">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundbyMapComplete" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMap">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundbyMap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapJoin">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundbyMapJoin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapDailyComplete">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundbyMapDailyComplete" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapDailyJoin">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundbyMapDailyJoin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSumTime">
+      <soap:operation soapAction="http://tempuri.org/GetSumTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundMapByDurationComplete">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundMapByDurationComplete" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundMapByDurationJoin">
+      <soap:operation soapAction="http://tempuri.org/CheckRoundMapByDurationJoin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowRoundCountMap">
+      <soap:operation soapAction="http://tempuri.org/ShowRoundCountMap" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowAmountFishing">
+      <soap:operation soapAction="http://tempuri.org/ShowAmountFishing" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowRoundCountMapDate">
+      <soap:operation soapAction="http://tempuri.org/ShowRoundCountMapDate" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="wsTaleRunnerEventCenterSoap12" type="tns:wsTaleRunnerEventCenterSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetCurrentEventID">
+      <soap12:operation soapAction="http://tempuri.org/GetCurrentEventID" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="EventLevelUpChallenge">
+      <soap12:operation soapAction="http://tempuri.org/EventLevelUpChallenge" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundPoint">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundPoint" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapComplete">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundbyMapComplete" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMap">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundbyMap" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapJoin">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundbyMapJoin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapDailyComplete">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundbyMapDailyComplete" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundbyMapDailyJoin">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundbyMapDailyJoin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSumTime">
+      <soap12:operation soapAction="http://tempuri.org/GetSumTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundMapByDurationComplete">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundMapByDurationComplete" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckRoundMapByDurationJoin">
+      <soap12:operation soapAction="http://tempuri.org/CheckRoundMapByDurationJoin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowRoundCountMap">
+      <soap12:operation soapAction="http://tempuri.org/ShowRoundCountMap" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowAmountFishing">
+      <soap12:operation soapAction="http://tempuri.org/ShowAmountFishing" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ShowRoundCountMapDate">
+      <soap12:operation soapAction="http://tempuri.org/ShowRoundCountMapDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="wsTaleRunnerEventCenter">
+    <wsdl:port name="wsTaleRunnerEventCenterSoap" binding="tns:wsTaleRunnerEventCenterSoap">
+      <soap:address location="http://192.168.22.130/wsTREventCenter/wsTREventCenter.asmx" />
+    </wsdl:port>
+    <wsdl:port name="wsTaleRunnerEventCenterSoap12" binding="tns:wsTaleRunnerEventCenterSoap12">
+      <soap12:address location="http://192.168.22.130/wsTREventCenter/wsTREventCenter.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

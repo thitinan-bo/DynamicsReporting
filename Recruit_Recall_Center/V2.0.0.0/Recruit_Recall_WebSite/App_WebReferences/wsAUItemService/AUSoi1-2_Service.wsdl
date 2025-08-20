@@ -1,0 +1,757 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="InsertItemCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="auRequest" type="tns:AuditionInsertItemRequest" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="retMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AuditionInsertItemRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SN" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Item" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Expiredate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Itempart" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExpiredType" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="NickName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="InsertItemCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InsertItemCodeResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="retMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateItemCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="auRequest" type="tns:AuditionUpdateItemRequest" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="retMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AuditionUpdateItemRequest">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Type" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SN" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ID" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Item" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Expiredate" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="Itempart" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="ExpiredType" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="UpdateItemCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateItemCodeResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="retMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckItemCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="ItemPart" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="SN" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="AvatarItem" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckItemCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckItemCodeResult" type="tns:AuditionCheckItemExistResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AuditionCheckItemExistResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="ExpireDate" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Result" type="tns:ResultAudition" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultAudition">
+        <s:restriction base="s:string">
+          <s:enumeration value="Success" />
+          <s:enumeration value="NoData" />
+          <s:enumeration value="Other" />
+          <s:enumeration value="Error" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="AddItemCode">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="itemdetail">
+              <s:complexType>
+                <s:sequence>
+                  <s:element ref="s:schema" />
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="retMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddItemCodeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddItemCodeResult" type="s:boolean" />
+            <s:element minOccurs="0" maxOccurs="1" name="retMsg" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUser_SNs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetUser_SNsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetUser_SNsResult" type="tns:GetUserSNResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetUserSNResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="errorDes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="userSN" type="s:long" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetCharNames">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userSN" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCharNamesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCharNamesResult" type="tns:GetCharNameResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetCharNameResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="errorDes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="datasetResult">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+          <s:element minOccurs="0" maxOccurs="1" name="charName" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="CheckFAMLeaderStatuss">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userSN" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckFAMLeaderStatussResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckFAMLeaderStatussResult" type="tns:CheckFAMLeaderStatusResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="CheckFAMLeaderStatusResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="errorDes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="isFAMLeader" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetFAMNames">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userSN" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetFAMNamesResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetFAMNamesResult" type="tns:GetFAMNameResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetFAMNameResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="errorDes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="FAMName" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="datasetResult">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetLoverInfoMale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userSN" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoverInfoMaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoverInfoMaleResult" type="tns:GetCharInfoResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="GetCharInfoResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="errorDes" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="errorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="datasetResult">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+        </s:sequence>
+      </s:complexType>
+      <s:element name="GetLoverInfoFeMale">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userSN" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoverInfoFeMaleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoverInfoFeMaleResult" type="tns:GetCharInfoResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckHaveFAM">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="userSN" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CheckHaveFAMResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CheckHaveFAMResult" type="tns:GetCharInfoResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCharInfoFam">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCharInfoFamResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCharInfoFamResult" type="tns:GetCharInfoResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetChartactor">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetChartactorResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetChartactorResult" type="tns:AuditionCharInfoResult" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AuditionCharInfoResult">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Gender" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="SN" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="MSG" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="Result" type="tns:ResultAudition" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="AUCheckLevel">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Server" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AUCheckLevelResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AUCheckLevelResult" type="tns:AuditionCheckLevelResponse" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="AuditionCheckLevelResponse">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="Result">
+            <s:complexType>
+              <s:sequence>
+                <s:element ref="s:schema" />
+                <s:any />
+              </s:sequence>
+            </s:complexType>
+          </s:element>
+          <s:element minOccurs="1" maxOccurs="1" name="ErrorCode" type="s:int" />
+          <s:element minOccurs="0" maxOccurs="1" name="ErrorMessage" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="InsertItemCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:InsertItemCode" />
+  </wsdl:message>
+  <wsdl:message name="InsertItemCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:InsertItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateItemCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateItemCode" />
+  </wsdl:message>
+  <wsdl:message name="UpdateItemCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckItemCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckItemCode" />
+  </wsdl:message>
+  <wsdl:message name="CheckItemCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddItemCodeSoapIn">
+    <wsdl:part name="parameters" element="tns:AddItemCode" />
+  </wsdl:message>
+  <wsdl:message name="AddItemCodeSoapOut">
+    <wsdl:part name="parameters" element="tns:AddItemCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetUser_SNsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetUser_SNs" />
+  </wsdl:message>
+  <wsdl:message name="GetUser_SNsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetUser_SNsResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCharNamesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCharNames" />
+  </wsdl:message>
+  <wsdl:message name="GetCharNamesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCharNamesResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckFAMLeaderStatussSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckFAMLeaderStatuss" />
+  </wsdl:message>
+  <wsdl:message name="CheckFAMLeaderStatussSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckFAMLeaderStatussResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetFAMNamesSoapIn">
+    <wsdl:part name="parameters" element="tns:GetFAMNames" />
+  </wsdl:message>
+  <wsdl:message name="GetFAMNamesSoapOut">
+    <wsdl:part name="parameters" element="tns:GetFAMNamesResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoverInfoMaleSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoverInfoMale" />
+  </wsdl:message>
+  <wsdl:message name="GetLoverInfoMaleSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoverInfoMaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoverInfoFeMaleSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoverInfoFeMale" />
+  </wsdl:message>
+  <wsdl:message name="GetLoverInfoFeMaleSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoverInfoFeMaleResponse" />
+  </wsdl:message>
+  <wsdl:message name="CheckHaveFAMSoapIn">
+    <wsdl:part name="parameters" element="tns:CheckHaveFAM" />
+  </wsdl:message>
+  <wsdl:message name="CheckHaveFAMSoapOut">
+    <wsdl:part name="parameters" element="tns:CheckHaveFAMResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCharInfoFamSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCharInfoFam" />
+  </wsdl:message>
+  <wsdl:message name="GetCharInfoFamSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCharInfoFamResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetChartactorSoapIn">
+    <wsdl:part name="parameters" element="tns:GetChartactor" />
+  </wsdl:message>
+  <wsdl:message name="GetChartactorSoapOut">
+    <wsdl:part name="parameters" element="tns:GetChartactorResponse" />
+  </wsdl:message>
+  <wsdl:message name="AUCheckLevelSoapIn">
+    <wsdl:part name="parameters" element="tns:AUCheckLevel" />
+  </wsdl:message>
+  <wsdl:message name="AUCheckLevelSoapOut">
+    <wsdl:part name="parameters" element="tns:AUCheckLevelResponse" />
+  </wsdl:message>
+  <wsdl:portType name="AUSoi1_2_ServiceSoap">
+    <wsdl:operation name="InsertItemCode">
+      <wsdl:input message="tns:InsertItemCodeSoapIn" />
+      <wsdl:output message="tns:InsertItemCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateItemCode">
+      <wsdl:input message="tns:UpdateItemCodeSoapIn" />
+      <wsdl:output message="tns:UpdateItemCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckItemCode">
+      <wsdl:input message="tns:CheckItemCodeSoapIn" />
+      <wsdl:output message="tns:CheckItemCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddItemCode">
+      <wsdl:input message="tns:AddItemCodeSoapIn" />
+      <wsdl:output message="tns:AddItemCodeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUser_SNs">
+      <wsdl:input message="tns:GetUser_SNsSoapIn" />
+      <wsdl:output message="tns:GetUser_SNsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCharNames">
+      <wsdl:input message="tns:GetCharNamesSoapIn" />
+      <wsdl:output message="tns:GetCharNamesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckFAMLeaderStatuss">
+      <wsdl:input message="tns:CheckFAMLeaderStatussSoapIn" />
+      <wsdl:output message="tns:CheckFAMLeaderStatussSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFAMNames">
+      <wsdl:input message="tns:GetFAMNamesSoapIn" />
+      <wsdl:output message="tns:GetFAMNamesSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoverInfoMale">
+      <wsdl:input message="tns:GetLoverInfoMaleSoapIn" />
+      <wsdl:output message="tns:GetLoverInfoMaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoverInfoFeMale">
+      <wsdl:input message="tns:GetLoverInfoFeMaleSoapIn" />
+      <wsdl:output message="tns:GetLoverInfoFeMaleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckHaveFAM">
+      <wsdl:input message="tns:CheckHaveFAMSoapIn" />
+      <wsdl:output message="tns:CheckHaveFAMSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCharInfoFam">
+      <wsdl:input message="tns:GetCharInfoFamSoapIn" />
+      <wsdl:output message="tns:GetCharInfoFamSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetChartactor">
+      <wsdl:input message="tns:GetChartactorSoapIn" />
+      <wsdl:output message="tns:GetChartactorSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AUCheckLevel">
+      <wsdl:input message="tns:AUCheckLevelSoapIn" />
+      <wsdl:output message="tns:AUCheckLevelSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="AUSoi1_2_ServiceSoap" type="tns:AUSoi1_2_ServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InsertItemCode">
+      <soap:operation soapAction="http://tempuri.org/InsertItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateItemCode">
+      <soap:operation soapAction="http://tempuri.org/UpdateItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckItemCode">
+      <soap:operation soapAction="http://tempuri.org/CheckItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddItemCode">
+      <soap:operation soapAction="http://tempuri.org/AddItemCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUser_SNs">
+      <soap:operation soapAction="http://tempuri.org/GetUser_SNs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCharNames">
+      <soap:operation soapAction="http://tempuri.org/GetCharNames" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckFAMLeaderStatuss">
+      <soap:operation soapAction="http://tempuri.org/CheckFAMLeaderStatuss" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFAMNames">
+      <soap:operation soapAction="http://tempuri.org/GetFAMNames" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoverInfoMale">
+      <soap:operation soapAction="http://tempuri.org/GetLoverInfoMale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoverInfoFeMale">
+      <soap:operation soapAction="http://tempuri.org/GetLoverInfoFeMale" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckHaveFAM">
+      <soap:operation soapAction="http://tempuri.org/CheckHaveFAM" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCharInfoFam">
+      <soap:operation soapAction="http://tempuri.org/GetCharInfoFam" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChartactor">
+      <soap:operation soapAction="http://tempuri.org/GetChartactor" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AUCheckLevel">
+      <soap:operation soapAction="http://tempuri.org/AUCheckLevel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="AUSoi1_2_ServiceSoap12" type="tns:AUSoi1_2_ServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="InsertItemCode">
+      <soap12:operation soapAction="http://tempuri.org/InsertItemCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateItemCode">
+      <soap12:operation soapAction="http://tempuri.org/UpdateItemCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckItemCode">
+      <soap12:operation soapAction="http://tempuri.org/CheckItemCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddItemCode">
+      <soap12:operation soapAction="http://tempuri.org/AddItemCode" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUser_SNs">
+      <soap12:operation soapAction="http://tempuri.org/GetUser_SNs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCharNames">
+      <soap12:operation soapAction="http://tempuri.org/GetCharNames" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckFAMLeaderStatuss">
+      <soap12:operation soapAction="http://tempuri.org/CheckFAMLeaderStatuss" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFAMNames">
+      <soap12:operation soapAction="http://tempuri.org/GetFAMNames" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoverInfoMale">
+      <soap12:operation soapAction="http://tempuri.org/GetLoverInfoMale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoverInfoFeMale">
+      <soap12:operation soapAction="http://tempuri.org/GetLoverInfoFeMale" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckHaveFAM">
+      <soap12:operation soapAction="http://tempuri.org/CheckHaveFAM" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCharInfoFam">
+      <soap12:operation soapAction="http://tempuri.org/GetCharInfoFam" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetChartactor">
+      <soap12:operation soapAction="http://tempuri.org/GetChartactor" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AUCheckLevel">
+      <soap12:operation soapAction="http://tempuri.org/AUCheckLevel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="AUSoi1_2_Service">
+    <wsdl:port name="AUSoi1_2_ServiceSoap" binding="tns:AUSoi1_2_ServiceSoap">
+      <soap:address location="http://192.168.22.130/wsAUItemService/AUSoi1-2_Service.asmx" />
+    </wsdl:port>
+    <wsdl:port name="AUSoi1_2_ServiceSoap12" binding="tns:AUSoi1_2_ServiceSoap12">
+      <soap12:address location="http://192.168.22.130/wsAUItemService/AUSoi1-2_Service.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

@@ -1,0 +1,890 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetLoginAmount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnShowLoginAmount">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="TotalDateLogin" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="resultReturn" type="tns:ResultShowLoginAmount" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultShowLoginAmount">
+        <s:restriction base="s:string">
+          <s:enumeration value="Other" />
+          <s:enumeration value="datetimeInvalid" />
+          <s:enumeration value="gameIDInvalid" />
+          <s:enumeration value="userInvalid" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetLoginAmountMoBile">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountMoBileResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountMoBileResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNINPP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNINPPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountDNINPPResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNINFB">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNINFBResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountDNINFBResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNTHAS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNTHASResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountDNTHASResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNTCG">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountDNTCGResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountDNTCGResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountAUINPP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountAUINPPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountAUINPPResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountAUINFB">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountAUINFBResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountAUINFBResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountYGINFB">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountYGINFBResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountYGINFBResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountYGINPP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountYGINPPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountYGINPPResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountYGTHAS">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountYGTHASResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountYGTHASResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountLNINPP">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountLNINPPResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountLNINPPResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountLNINFB">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountLNINFBResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountLNINFBResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountLNINGG">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="userIdx" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountLNINGGResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountLNINGGResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCheckLastLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="MemberTypeID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCheckLastLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCheckLastLoginResult" type="tns:ReturnDateLastLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnDateLastLogin">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="LoginTransFullDateKey" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="resultLastLogin" type="tns:ResultDateLastLogin" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultDateLastLogin">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElesError" />
+          <s:enumeration value="NoData" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetCheckHourOnline">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCheckHourOnlineResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCheckHourOnlineResult" type="tns:ReturnCheckHourOnline" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnCheckHourOnline">
+        <s:sequence>
+          <s:element minOccurs="1" maxOccurs="1" name="SumTime" type="s:int" />
+          <s:element minOccurs="1" maxOccurs="1" name="ResultHourOnline" type="tns:ResultCheckHourOnline" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultCheckHourOnline">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElesError" />
+          <s:enumeration value="IdInvalid" />
+          <s:enumeration value="DateInvalid" />
+          <s:enumeration value="GameIdInvalid" />
+          <s:enumeration value="DateNotFound" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetCheckFirstLogin">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetCheckFirstLoginResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetCheckFirstLoginResult" type="tns:ReturnCheckFirstLogin" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ReturnCheckFirstLogin">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="FirstLogin" type="s:string" />
+          <s:element minOccurs="1" maxOccurs="1" name="resultFirstLogin" type="tns:ResultCheckFirstLogin" />
+        </s:sequence>
+      </s:complexType>
+      <s:simpleType name="ResultCheckFirstLogin">
+        <s:restriction base="s:string">
+          <s:enumeration value="ElesError" />
+          <s:enumeration value="UserIDInvalid" />
+          <s:enumeration value="GameIDInvalid" />
+          <s:enumeration value="GameIDNotFound" />
+          <s:enumeration value="DataNotFound" />
+          <s:enumeration value="Success" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="GetLoginAmountBI">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UserID" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GameServiceID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="StartDate" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EndDate" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetLoginAmountBIResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetLoginAmountBIResult" type="tns:ReturnShowLoginAmount" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GetLoginAmountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmount" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountMoBileSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountMoBile" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountMoBileSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountMoBileResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNINPPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNINPP" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNINPPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNINPPResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNINFBSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNINFB" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNINFBSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNINFBResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNTHASSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNTHAS" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNTHASSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNTHASResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNTCGSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNTCG" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountDNTCGSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountDNTCGResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountAUINPPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountAUINPP" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountAUINPPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountAUINPPResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountAUINFBSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountAUINFB" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountAUINFBSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountAUINFBResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountYGINFBSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountYGINFB" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountYGINFBSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountYGINFBResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountYGINPPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountYGINPP" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountYGINPPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountYGINPPResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountYGTHASSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountYGTHAS" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountYGTHASSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountYGTHASResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountLNINPPSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountLNINPP" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountLNINPPSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountLNINPPResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountLNINFBSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountLNINFB" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountLNINFBSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountLNINFBResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountLNINGGSoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountLNINGG" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountLNINGGSoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountLNINGGResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCheckLastLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCheckLastLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetCheckLastLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCheckLastLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCheckHourOnlineSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCheckHourOnline" />
+  </wsdl:message>
+  <wsdl:message name="GetCheckHourOnlineSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCheckHourOnlineResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetCheckFirstLoginSoapIn">
+    <wsdl:part name="parameters" element="tns:GetCheckFirstLogin" />
+  </wsdl:message>
+  <wsdl:message name="GetCheckFirstLoginSoapOut">
+    <wsdl:part name="parameters" element="tns:GetCheckFirstLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountBISoapIn">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountBI" />
+  </wsdl:message>
+  <wsdl:message name="GetLoginAmountBISoapOut">
+    <wsdl:part name="parameters" element="tns:GetLoginAmountBIResponse" />
+  </wsdl:message>
+  <wsdl:portType name="LoginAmountCenterServiceSoap">
+    <wsdl:operation name="GetLoginAmount">
+      <wsdl:input message="tns:GetLoginAmountSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountMoBile">
+      <wsdl:input message="tns:GetLoginAmountMoBileSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountMoBileSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNINPP">
+      <wsdl:input message="tns:GetLoginAmountDNINPPSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountDNINPPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNINFB">
+      <wsdl:input message="tns:GetLoginAmountDNINFBSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountDNINFBSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNTHAS">
+      <wsdl:input message="tns:GetLoginAmountDNTHASSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountDNTHASSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNTCG">
+      <wsdl:input message="tns:GetLoginAmountDNTCGSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountDNTCGSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountAUINPP">
+      <wsdl:input message="tns:GetLoginAmountAUINPPSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountAUINPPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountAUINFB">
+      <wsdl:input message="tns:GetLoginAmountAUINFBSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountAUINFBSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGINFB">
+      <wsdl:input message="tns:GetLoginAmountYGINFBSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountYGINFBSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGINPP">
+      <wsdl:input message="tns:GetLoginAmountYGINPPSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountYGINPPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGTHAS">
+      <wsdl:input message="tns:GetLoginAmountYGTHASSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountYGTHASSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINPP">
+      <wsdl:input message="tns:GetLoginAmountLNINPPSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountLNINPPSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINFB">
+      <wsdl:input message="tns:GetLoginAmountLNINFBSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountLNINFBSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINGG">
+      <wsdl:input message="tns:GetLoginAmountLNINGGSoapIn" />
+      <wsdl:output message="tns:GetLoginAmountLNINGGSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckLastLogin">
+      <wsdl:input message="tns:GetCheckLastLoginSoapIn" />
+      <wsdl:output message="tns:GetCheckLastLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckHourOnline">
+      <wsdl:input message="tns:GetCheckHourOnlineSoapIn" />
+      <wsdl:output message="tns:GetCheckHourOnlineSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckFirstLogin">
+      <wsdl:input message="tns:GetCheckFirstLoginSoapIn" />
+      <wsdl:output message="tns:GetCheckFirstLoginSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountBI">
+      <wsdl:input message="tns:GetLoginAmountBISoapIn" />
+      <wsdl:output message="tns:GetLoginAmountBISoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="LoginAmountCenterServiceSoap" type="tns:LoginAmountCenterServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetLoginAmount">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountMoBile">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountMoBile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNINPP">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountDNINPP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNINFB">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountDNINFB" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNTHAS">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountDNTHAS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNTCG">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountDNTCG" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountAUINPP">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountAUINPP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountAUINFB">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountAUINFB" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGINFB">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountYGINFB" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGINPP">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountYGINPP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGTHAS">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountYGTHAS" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINPP">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountLNINPP" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINFB">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountLNINFB" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINGG">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountLNINGG" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckLastLogin">
+      <soap:operation soapAction="http://tempuri.org/GetCheckLastLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckHourOnline">
+      <soap:operation soapAction="http://tempuri.org/GetCheckHourOnline" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckFirstLogin">
+      <soap:operation soapAction="http://tempuri.org/GetCheckFirstLogin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountBI">
+      <soap:operation soapAction="http://tempuri.org/GetLoginAmountBI" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="LoginAmountCenterServiceSoap12" type="tns:LoginAmountCenterServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetLoginAmount">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountMoBile">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountMoBile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNINPP">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountDNINPP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNINFB">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountDNINFB" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNTHAS">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountDNTHAS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountDNTCG">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountDNTCG" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountAUINPP">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountAUINPP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountAUINFB">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountAUINFB" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGINFB">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountYGINFB" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGINPP">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountYGINPP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountYGTHAS">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountYGTHAS" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINPP">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountLNINPP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINFB">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountLNINFB" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountLNINGG">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountLNINGG" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckLastLogin">
+      <soap12:operation soapAction="http://tempuri.org/GetCheckLastLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckHourOnline">
+      <soap12:operation soapAction="http://tempuri.org/GetCheckHourOnline" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCheckFirstLogin">
+      <soap12:operation soapAction="http://tempuri.org/GetCheckFirstLogin" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetLoginAmountBI">
+      <soap12:operation soapAction="http://tempuri.org/GetLoginAmountBI" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="LoginAmountCenterService">
+    <wsdl:port name="LoginAmountCenterServiceSoap" binding="tns:LoginAmountCenterServiceSoap">
+      <soap:address location="http://192.168.22.130/wsLoginAmountCenter/wsLoginAmountCenter.asmx" />
+    </wsdl:port>
+    <wsdl:port name="LoginAmountCenterServiceSoap12" binding="tns:LoginAmountCenterServiceSoap12">
+      <soap12:address location="http://192.168.22.130/wsLoginAmountCenter/wsLoginAmountCenter.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

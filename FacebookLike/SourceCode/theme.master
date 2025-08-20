@@ -1,0 +1,118 @@
+﻿<%@ Master Language="C#" AutoEventWireup="true" CodeFile="theme.master.cs" Inherits="theme" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="Head1" runat="server">
+    <title>Ragnarok Premium Service</title>
+    <link href="styles/site.css" rel="Stylesheet" type="text/css" />
+    <script language="javascript" type="text/javascript">
+
+        var version = navigator.appVersion;
+
+        function autotab(original, destination) {
+            if (original.getAttribute && original.value.length == original.getAttribute("maxlength"))
+                destination.focus()
+        }
+
+        //        function ChkDigitKeyPress(e) { //Allow Number Only
+        //            if (event.keyCode < 48 || event.keyCode > 57) {
+        //                event.returnValue = false
+        //            }
+        //        }
+
+        function showKeyCode(e) {//Ban Refresh button
+            var keycode = (window.event) ? event.keyCode : e.keyCode;
+
+            if ((version.indexOf('MSIE') != -1)) {
+                if (keycode == 116) {
+                    event.keyCode = 0;
+                    event.returnValue = false;
+                    return false;
+                }
+            }
+            else {
+                if (keycode == 116) {
+                    return false;
+                }
+            }
+
+            if (keycode == 82) {//Ctrl+R button
+                if (event.ctrlKey) {
+                    event.returnValue = false;
+                    event.keyCode = 0;
+                    return false;
+                }
+            }
+
+            if (event.keyCode == 13) { //Ban Enter
+                return false;
+            }
+
+        }
+
+    </script>
+</head>
+<body onload="javaScript:document.body.focus();" onkeydown="return showKeyCode(event)"
+    style="margin-left: 0px; margin-top: 0px;">
+    <form id="form1" runat="server">
+        <div>
+            <table width="408px" border="0" cellpadding="0" cellspacing="0">
+                <tr>
+                    <td>
+                        <img runat="server" id="imgHeader" src="~/images/PSO2_Beta_01.jpg"
+                            style="border: 0px;" />
+                    </td>
+                </tr>
+                <tr>
+                    <td align="center" style="height: 100%">
+                        <table id="Table1" width="100%" runat="server" border="0" cellspacing="0" cellpadding="0">
+                            <tr>
+                                <td style="width: 12px; height: 12px;">
+                                    <img src="images/TL.gif" width="12" height="12" alt="" />
+                                </td>
+                                <td style="background-image: url(images/TC.gif);"></td>
+                                <td style="width: 12px; height: 12px;">
+                                    <img src="images/TR.gif" width="12" height="12" alt="" />
+                                </td>
+                            </tr>
+                            <tr>
+                                <td style="background-image: url(images/CL.gif);"></td>
+                                <td align="center" style="width: 100%">
+                                    <asp:ContentPlaceHolder ID="ContentPlaceHolder1" runat="server">
+                                    </asp:ContentPlaceHolder>
+                                </td>
+                                <td style="background-image: url(images/CR.gif);"></td>
+                            </tr>
+                            <tr>
+                                <td style="width: 12px; height: 12px;">
+                                    <img src="images/BL.gif" width="12" height="12" alt="" />
+                                </td>
+                                <td style="background-image: url(images/BC.gif);"></td>
+                                <td style="width: 12px; height: 12px;">
+                                    <img src="images/BR.gif" width="12" height="12" alt="" />
+                                </td>
+                            </tr>
+                        </table>
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img runat="server" id="imgFooter" src="~/images/PSO2_Beta_03.jpg"
+                            style="border: 0px;" />
+                    </td>
+                </tr>
+                <tr align="center">
+                    <td class="txtContent">©2014 Asiasoft Corporation Public Company Limited. All Rights Reserved.
+                    </td>
+                </tr>
+                <tr align="center">
+                    <td>
+                        <%--                    <script language="javascript1.1">page="Asiasoft : Get ItemCode Center";</script>
+                    <script language="javascript1.1" src="https://secure.truehits.net/datasecure/d0006345.js"></script>--%>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </form>
+</body>
+</html>

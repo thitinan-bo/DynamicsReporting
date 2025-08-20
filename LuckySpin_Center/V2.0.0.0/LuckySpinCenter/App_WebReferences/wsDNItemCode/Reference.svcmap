@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ef450126-69c2-4a31-9730-6060137a6393" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://192.168.22.130/ItemCodeService/DNItemCode/wsDNItemCode.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="wsDNItemCode.xsd" MetadataType="Schema" ID="40ce2e03-1e81-45e9-81fa-5d4cfaf2c54a" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/DNItemCode/wsDNItemCode.svc?xsd=xsd0" />
+    <MetadataFile FileName="wsDNItemCode1.xsd" MetadataType="Schema" ID="518f1c03-01d8-4301-ae70-7decebf8af3e" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/DNItemCode/wsDNItemCode.svc?xsd=xsd1" />
+    <MetadataFile FileName="wsDNItemCode2.xsd" MetadataType="Schema" ID="2ebaeead-4efa-401e-ae61-9061e58322fb" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/DNItemCode/wsDNItemCode.svc?xsd=xsd2" />
+    <MetadataFile FileName="wsDNItemCode3.xsd" MetadataType="Schema" ID="81541a74-3780-4ba1-8894-b068d44a6445" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/DNItemCode/wsDNItemCode.svc?xsd=xsd3" />
+    <MetadataFile FileName="wsDNItemCode.wsdl" MetadataType="Wsdl" ID="29a071f8-39b9-45eb-8dd2-fe71c71ceb60" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/DNItemCode/wsDNItemCode.svc?wsdl" />
+    <MetadataFile FileName="wsDNItemCode.disco" MetadataType="Disco" ID="7fac7cba-4735-4313-bea3-e7167191341e" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/DNItemCode/wsDNItemCode.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

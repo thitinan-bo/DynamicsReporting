@@ -1,0 +1,2763 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://localhost/DOLISWebService" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://localhost/DOLISWebService" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://localhost/DOLISWebService">
+      <s:element name="GroupItemSend">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="GroupID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterID" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GroupItemSendResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="GroupItemSendResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InitializeSecondPassword">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InitializeSecondPasswordResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InitializeSecondPasswordResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="KickUser">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="KickUserResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="KickUserResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendEventItem">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="settingStr" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="itemID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="characterID" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="content" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendEventItemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendEventItemResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendRentalItem">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="itemID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="enchant" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="option" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="characterID" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="content" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendRentalItemResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendRentalItemResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddIntroducer">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="introducedAccountName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddIntroducerResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddIntroducerResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeCharacterName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="worldID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="characterID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="characterName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeCharacterNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ChangeCharacterNameResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeGuildName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="worldID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="guildDBID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="guildName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ChangeGuildNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ChangeGuildNameResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddAppellation">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="worldID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="characterID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="itemGroupID" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddAppellationResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddAppellationResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InitializeSecondPasswordReserve">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="InitializeSecondPasswordReserveResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="InitializeSecondPasswordReserveResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterListInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="characterName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterListInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CharacterListInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="worldID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="characterID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CharacterInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterMemoInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterMemoInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CharacterMemoInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterRestraintInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterRestraintInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="CharacterRestraintInfoResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterAuthInfo">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountID" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterAuthInfoResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterAuthInfoResult" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterRestraintByAccountName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="memo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterRestraintByAccountNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterRestraintByAccountNameResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterRestraintCancelByAccountName">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="memo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CharacterRestraintCancelByAccountNameResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterRestraintCancelByAccountNameResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPartitionEvent">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="worldID" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="maps" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventType1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventType2" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventType3" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventAttr1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventAttr2" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventAttr3" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventAttr4" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventAttr5" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPartitionEventResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddPartitionEventResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPartitionEventAll">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="WorldID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PartitionAll" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="StartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="EndDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="EventDescription" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="RegisterID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventGroupID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventsStatus" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventType1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventType2" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventType3" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventAtt1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventAtt2" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventAtt3" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventAtt4" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="EventAtt5" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DungeonHunt" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PartyCreate" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PartyMember" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PartyKeep" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PartyKeepMax" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="PartyFriend" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ECard" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterClass1" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterClass2" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterClass3" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterClass4" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="CharacterClass5" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="ExperienceLife" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="DropRate" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="Fatigue" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPartitionEventAllResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddPartitionEventAllResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPartitionGuildWarSchedule">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="ApplyStartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="ApplyEndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="OpeningStartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="OpeningEndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RewardStartDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="RewardEndDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="WinnersWeightRate" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="FinalProgressFlag" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AddPartitionGuildWarScheduleResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AddPartitionGuildWarScheduleResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UnlockAllItems">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="characterID" type="s:long" />
+            <s:element minOccurs="1" maxOccurs="1" name="readyUnlockHours" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UnlockAllItemsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UnlockAllItemsResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AccountLock">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AccountLockResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="AccountLockResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OverLevelCharacterYN">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="LV" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="OverLevelCharacterYNResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="OverLevelCharacterYNResult" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AccountListInfoForCertainLevel">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="level" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="AccountListInfoForCertainLevelResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="AccountListInfoForCertainLevelResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginCharacterListForCertainPeriodTime">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="sec" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LoginCharacterListForCertainPeriodTimeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LoginCharacterListForCertainPeriodTimeResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMaxCharacterLevelAndPlayTimeForAccount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetMaxCharacterLevelAndPlayTimeForAccountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetMaxCharacterLevelAndPlayTimeForAccountResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendEventItemNew">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="eventID" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="characterID" type="s:long" />
+            <s:element minOccurs="0" maxOccurs="1" name="subject" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="content" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="SendEventItemNewResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="SendEventItemNewResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LabyrinthClearCount">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="sessionID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="password" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="startDate" type="s:dateTime" />
+            <s:element minOccurs="1" maxOccurs="1" name="endDate" type="s:dateTime" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="LabyrinthClearCountResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="LabyrinthClearCountResult">
+              <s:complexType>
+                <s:sequence>
+                  <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+                  <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="int" type="s:int" />
+      <s:element name="DataTable" nillable="true">
+        <s:complexType>
+          <s:sequence>
+            <s:any minOccurs="0" maxOccurs="unbounded" namespace="http://www.w3.org/2001/XMLSchema" processContents="lax" />
+            <s:any minOccurs="1" namespace="urn:schemas-microsoft-com:xml-diffgram-v1" processContents="lax" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="boolean" type="s:boolean" />
+      <s:element name="string" nillable="true" type="s:string" />
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="GroupItemSendSoapIn">
+    <wsdl:part name="parameters" element="tns:GroupItemSend" />
+  </wsdl:message>
+  <wsdl:message name="GroupItemSendSoapOut">
+    <wsdl:part name="parameters" element="tns:GroupItemSendResponse" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordSoapIn">
+    <wsdl:part name="parameters" element="tns:InitializeSecondPassword" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordSoapOut">
+    <wsdl:part name="parameters" element="tns:InitializeSecondPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="KickUserSoapIn">
+    <wsdl:part name="parameters" element="tns:KickUser" />
+  </wsdl:message>
+  <wsdl:message name="KickUserSoapOut">
+    <wsdl:part name="parameters" element="tns:KickUserResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemSoapIn">
+    <wsdl:part name="parameters" element="tns:SendEventItem" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemSoapOut">
+    <wsdl:part name="parameters" element="tns:SendEventItemResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendRentalItemSoapIn">
+    <wsdl:part name="parameters" element="tns:SendRentalItem" />
+  </wsdl:message>
+  <wsdl:message name="SendRentalItemSoapOut">
+    <wsdl:part name="parameters" element="tns:SendRentalItemResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddIntroducerSoapIn">
+    <wsdl:part name="parameters" element="tns:AddIntroducer" />
+  </wsdl:message>
+  <wsdl:message name="AddIntroducerSoapOut">
+    <wsdl:part name="parameters" element="tns:AddIntroducerResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangeCharacterNameSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangeCharacterName" />
+  </wsdl:message>
+  <wsdl:message name="ChangeCharacterNameSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangeCharacterNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="ChangeGuildNameSoapIn">
+    <wsdl:part name="parameters" element="tns:ChangeGuildName" />
+  </wsdl:message>
+  <wsdl:message name="ChangeGuildNameSoapOut">
+    <wsdl:part name="parameters" element="tns:ChangeGuildNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddAppellationSoapIn">
+    <wsdl:part name="parameters" element="tns:AddAppellation" />
+  </wsdl:message>
+  <wsdl:message name="AddAppellationSoapOut">
+    <wsdl:part name="parameters" element="tns:AddAppellationResponse" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordReserveSoapIn">
+    <wsdl:part name="parameters" element="tns:InitializeSecondPasswordReserve" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordReserveSoapOut">
+    <wsdl:part name="parameters" element="tns:InitializeSecondPasswordReserveResponse" />
+  </wsdl:message>
+  <wsdl:message name="CharacterListInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:CharacterListInfo" />
+  </wsdl:message>
+  <wsdl:message name="CharacterListInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:CharacterListInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CharacterInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:CharacterInfo" />
+  </wsdl:message>
+  <wsdl:message name="CharacterInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:CharacterInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CharacterMemoInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:CharacterMemoInfo" />
+  </wsdl:message>
+  <wsdl:message name="CharacterMemoInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:CharacterMemoInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:CharacterRestraintInfo" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:CharacterRestraintInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CharacterAuthInfoSoapIn">
+    <wsdl:part name="parameters" element="tns:CharacterAuthInfo" />
+  </wsdl:message>
+  <wsdl:message name="CharacterAuthInfoSoapOut">
+    <wsdl:part name="parameters" element="tns:CharacterAuthInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintByAccountNameSoapIn">
+    <wsdl:part name="parameters" element="tns:CharacterRestraintByAccountName" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintByAccountNameSoapOut">
+    <wsdl:part name="parameters" element="tns:CharacterRestraintByAccountNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintCancelByAccountNameSoapIn">
+    <wsdl:part name="parameters" element="tns:CharacterRestraintCancelByAccountName" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintCancelByAccountNameSoapOut">
+    <wsdl:part name="parameters" element="tns:CharacterRestraintCancelByAccountNameResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventSoapIn">
+    <wsdl:part name="parameters" element="tns:AddPartitionEvent" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventSoapOut">
+    <wsdl:part name="parameters" element="tns:AddPartitionEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventAllSoapIn">
+    <wsdl:part name="parameters" element="tns:AddPartitionEventAll" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventAllSoapOut">
+    <wsdl:part name="parameters" element="tns:AddPartitionEventAllResponse" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionGuildWarScheduleSoapIn">
+    <wsdl:part name="parameters" element="tns:AddPartitionGuildWarSchedule" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionGuildWarScheduleSoapOut">
+    <wsdl:part name="parameters" element="tns:AddPartitionGuildWarScheduleResponse" />
+  </wsdl:message>
+  <wsdl:message name="UnlockAllItemsSoapIn">
+    <wsdl:part name="parameters" element="tns:UnlockAllItems" />
+  </wsdl:message>
+  <wsdl:message name="UnlockAllItemsSoapOut">
+    <wsdl:part name="parameters" element="tns:UnlockAllItemsResponse" />
+  </wsdl:message>
+  <wsdl:message name="AccountLockSoapIn">
+    <wsdl:part name="parameters" element="tns:AccountLock" />
+  </wsdl:message>
+  <wsdl:message name="AccountLockSoapOut">
+    <wsdl:part name="parameters" element="tns:AccountLockResponse" />
+  </wsdl:message>
+  <wsdl:message name="OverLevelCharacterYNSoapIn">
+    <wsdl:part name="parameters" element="tns:OverLevelCharacterYN" />
+  </wsdl:message>
+  <wsdl:message name="OverLevelCharacterYNSoapOut">
+    <wsdl:part name="parameters" element="tns:OverLevelCharacterYNResponse" />
+  </wsdl:message>
+  <wsdl:message name="AccountListInfoForCertainLevelSoapIn">
+    <wsdl:part name="parameters" element="tns:AccountListInfoForCertainLevel" />
+  </wsdl:message>
+  <wsdl:message name="AccountListInfoForCertainLevelSoapOut">
+    <wsdl:part name="parameters" element="tns:AccountListInfoForCertainLevelResponse" />
+  </wsdl:message>
+  <wsdl:message name="LoginCharacterListForCertainPeriodTimeSoapIn">
+    <wsdl:part name="parameters" element="tns:LoginCharacterListForCertainPeriodTime" />
+  </wsdl:message>
+  <wsdl:message name="LoginCharacterListForCertainPeriodTimeSoapOut">
+    <wsdl:part name="parameters" element="tns:LoginCharacterListForCertainPeriodTimeResponse" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxCharacterLevelAndPlayTimeForAccountSoapIn">
+    <wsdl:part name="parameters" element="tns:GetMaxCharacterLevelAndPlayTimeForAccount" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxCharacterLevelAndPlayTimeForAccountSoapOut">
+    <wsdl:part name="parameters" element="tns:GetMaxCharacterLevelAndPlayTimeForAccountResponse" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemNewSoapIn">
+    <wsdl:part name="parameters" element="tns:SendEventItemNew" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemNewSoapOut">
+    <wsdl:part name="parameters" element="tns:SendEventItemNewResponse" />
+  </wsdl:message>
+  <wsdl:message name="LabyrinthClearCountSoapIn">
+    <wsdl:part name="parameters" element="tns:LabyrinthClearCount" />
+  </wsdl:message>
+  <wsdl:message name="LabyrinthClearCountSoapOut">
+    <wsdl:part name="parameters" element="tns:LabyrinthClearCountResponse" />
+  </wsdl:message>
+  <wsdl:message name="GroupItemSendHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="GroupID" type="s:string" />
+    <wsdl:part name="CharacterID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GroupItemSendHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="KickUserHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="KickUserHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="eventID" type="s:string" />
+    <wsdl:part name="settingStr" type="s:string" />
+    <wsdl:part name="itemID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="subject" type="s:string" />
+    <wsdl:part name="content" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="SendRentalItemHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="itemID" type="s:string" />
+    <wsdl:part name="enchant" type="s:string" />
+    <wsdl:part name="option" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="subject" type="s:string" />
+    <wsdl:part name="content" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendRentalItemHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddIntroducerHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="introducedAccountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddIntroducerHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="ChangeCharacterNameHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="characterName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeCharacterNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="ChangeGuildNameHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="guildDBID" type="s:string" />
+    <wsdl:part name="guildName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeGuildNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddAppellationHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="itemGroupID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddAppellationHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordReserveHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordReserveHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CharacterListInfoHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="characterName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterListInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterInfoHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterMemoInfoHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterMemoInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintInfoHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterAuthInfoHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterAuthInfoHttpGetOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintByAccountNameHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="memo" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintByAccountNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintCancelByAccountNameHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="memo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintCancelByAccountNameHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="maps" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+    <wsdl:part name="eventType1" type="s:string" />
+    <wsdl:part name="eventType2" type="s:string" />
+    <wsdl:part name="eventType3" type="s:string" />
+    <wsdl:part name="eventAttr1" type="s:string" />
+    <wsdl:part name="eventAttr2" type="s:string" />
+    <wsdl:part name="eventAttr3" type="s:string" />
+    <wsdl:part name="eventAttr4" type="s:string" />
+    <wsdl:part name="eventAttr5" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventAllHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="WorldID" type="s:string" />
+    <wsdl:part name="PartitionAll" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+    <wsdl:part name="EventName" type="s:string" />
+    <wsdl:part name="EventDescription" type="s:string" />
+    <wsdl:part name="RegisterID" type="s:string" />
+    <wsdl:part name="EventGroupID" type="s:string" />
+    <wsdl:part name="EventsStatus" type="s:string" />
+    <wsdl:part name="EventType1" type="s:string" />
+    <wsdl:part name="EventType2" type="s:string" />
+    <wsdl:part name="EventType3" type="s:string" />
+    <wsdl:part name="EventAtt1" type="s:string" />
+    <wsdl:part name="EventAtt2" type="s:string" />
+    <wsdl:part name="EventAtt3" type="s:string" />
+    <wsdl:part name="EventAtt4" type="s:string" />
+    <wsdl:part name="EventAtt5" type="s:string" />
+    <wsdl:part name="DungeonHunt" type="s:string" />
+    <wsdl:part name="PartyCreate" type="s:string" />
+    <wsdl:part name="PartyMember" type="s:string" />
+    <wsdl:part name="PartyKeep" type="s:string" />
+    <wsdl:part name="PartyKeepMax" type="s:string" />
+    <wsdl:part name="PartyFriend" type="s:string" />
+    <wsdl:part name="ECard" type="s:string" />
+    <wsdl:part name="CharacterClass1" type="s:string" />
+    <wsdl:part name="CharacterClass2" type="s:string" />
+    <wsdl:part name="CharacterClass3" type="s:string" />
+    <wsdl:part name="CharacterClass4" type="s:string" />
+    <wsdl:part name="CharacterClass5" type="s:string" />
+    <wsdl:part name="ExperienceLife" type="s:string" />
+    <wsdl:part name="DropRate" type="s:string" />
+    <wsdl:part name="Fatigue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventAllHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionGuildWarScheduleHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="ApplyStartDate" type="s:string" />
+    <wsdl:part name="ApplyEndDate" type="s:string" />
+    <wsdl:part name="OpeningStartDate" type="s:string" />
+    <wsdl:part name="OpeningEndDate" type="s:string" />
+    <wsdl:part name="RewardStartDate" type="s:string" />
+    <wsdl:part name="RewardEndDate" type="s:string" />
+    <wsdl:part name="WinnersWeightRate" type="s:string" />
+    <wsdl:part name="FinalProgressFlag" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionGuildWarScheduleHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="UnlockAllItemsHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="readyUnlockHours" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UnlockAllItemsHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountLockHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountLockHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="OverLevelCharacterYNHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="LV" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OverLevelCharacterYNHttpGetOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountListInfoForCertainLevelHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="level" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountListInfoForCertainLevelHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="LoginCharacterListForCertainPeriodTimeHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+    <wsdl:part name="sec" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LoginCharacterListForCertainPeriodTimeHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxCharacterLevelAndPlayTimeForAccountHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxCharacterLevelAndPlayTimeForAccountHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemNewHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="eventID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="subject" type="s:string" />
+    <wsdl:part name="content" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemNewHttpGetOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="LabyrinthClearCountHttpGetIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LabyrinthClearCountHttpGetOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="GroupItemSendHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="GroupID" type="s:string" />
+    <wsdl:part name="CharacterID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GroupItemSendHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="KickUserHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="KickUserHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="eventID" type="s:string" />
+    <wsdl:part name="settingStr" type="s:string" />
+    <wsdl:part name="itemID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="subject" type="s:string" />
+    <wsdl:part name="content" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="SendRentalItemHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="itemID" type="s:string" />
+    <wsdl:part name="enchant" type="s:string" />
+    <wsdl:part name="option" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="subject" type="s:string" />
+    <wsdl:part name="content" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendRentalItemHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddIntroducerHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="introducedAccountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddIntroducerHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="ChangeCharacterNameHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="characterName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeCharacterNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="ChangeGuildNameHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="guildDBID" type="s:string" />
+    <wsdl:part name="guildName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="ChangeGuildNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddAppellationHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="itemGroupID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddAppellationHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordReserveHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="InitializeSecondPasswordReserveHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CharacterListInfoHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="characterName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterListInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterInfoHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterMemoInfoHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterMemoInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintInfoHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="CharacterAuthInfoHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountID" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterAuthInfoHttpPostOut">
+    <wsdl:part name="Body" element="tns:boolean" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintByAccountNameHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="memo" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintByAccountNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintCancelByAccountNameHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="memo" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="CharacterRestraintCancelByAccountNameHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="worldID" type="s:string" />
+    <wsdl:part name="maps" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+    <wsdl:part name="eventType1" type="s:string" />
+    <wsdl:part name="eventType2" type="s:string" />
+    <wsdl:part name="eventType3" type="s:string" />
+    <wsdl:part name="eventAttr1" type="s:string" />
+    <wsdl:part name="eventAttr2" type="s:string" />
+    <wsdl:part name="eventAttr3" type="s:string" />
+    <wsdl:part name="eventAttr4" type="s:string" />
+    <wsdl:part name="eventAttr5" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventAllHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="WorldID" type="s:string" />
+    <wsdl:part name="PartitionAll" type="s:string" />
+    <wsdl:part name="StartDate" type="s:string" />
+    <wsdl:part name="EndDate" type="s:string" />
+    <wsdl:part name="EventName" type="s:string" />
+    <wsdl:part name="EventDescription" type="s:string" />
+    <wsdl:part name="RegisterID" type="s:string" />
+    <wsdl:part name="EventGroupID" type="s:string" />
+    <wsdl:part name="EventsStatus" type="s:string" />
+    <wsdl:part name="EventType1" type="s:string" />
+    <wsdl:part name="EventType2" type="s:string" />
+    <wsdl:part name="EventType3" type="s:string" />
+    <wsdl:part name="EventAtt1" type="s:string" />
+    <wsdl:part name="EventAtt2" type="s:string" />
+    <wsdl:part name="EventAtt3" type="s:string" />
+    <wsdl:part name="EventAtt4" type="s:string" />
+    <wsdl:part name="EventAtt5" type="s:string" />
+    <wsdl:part name="DungeonHunt" type="s:string" />
+    <wsdl:part name="PartyCreate" type="s:string" />
+    <wsdl:part name="PartyMember" type="s:string" />
+    <wsdl:part name="PartyKeep" type="s:string" />
+    <wsdl:part name="PartyKeepMax" type="s:string" />
+    <wsdl:part name="PartyFriend" type="s:string" />
+    <wsdl:part name="ECard" type="s:string" />
+    <wsdl:part name="CharacterClass1" type="s:string" />
+    <wsdl:part name="CharacterClass2" type="s:string" />
+    <wsdl:part name="CharacterClass3" type="s:string" />
+    <wsdl:part name="CharacterClass4" type="s:string" />
+    <wsdl:part name="CharacterClass5" type="s:string" />
+    <wsdl:part name="ExperienceLife" type="s:string" />
+    <wsdl:part name="DropRate" type="s:string" />
+    <wsdl:part name="Fatigue" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionEventAllHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionGuildWarScheduleHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="ApplyStartDate" type="s:string" />
+    <wsdl:part name="ApplyEndDate" type="s:string" />
+    <wsdl:part name="OpeningStartDate" type="s:string" />
+    <wsdl:part name="OpeningEndDate" type="s:string" />
+    <wsdl:part name="RewardStartDate" type="s:string" />
+    <wsdl:part name="RewardEndDate" type="s:string" />
+    <wsdl:part name="WinnersWeightRate" type="s:string" />
+    <wsdl:part name="FinalProgressFlag" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AddPartitionGuildWarScheduleHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="UnlockAllItemsHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="readyUnlockHours" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UnlockAllItemsHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountLockHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="type" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountLockHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="OverLevelCharacterYNHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+    <wsdl:part name="LV" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="OverLevelCharacterYNHttpPostOut">
+    <wsdl:part name="Body" element="tns:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountListInfoForCertainLevelHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="level" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="AccountListInfoForCertainLevelHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="LoginCharacterListForCertainPeriodTimeHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+    <wsdl:part name="sec" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LoginCharacterListForCertainPeriodTimeHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxCharacterLevelAndPlayTimeForAccountHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="accountName" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="GetMaxCharacterLevelAndPlayTimeForAccountHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemNewHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="eventID" type="s:string" />
+    <wsdl:part name="characterID" type="s:string" />
+    <wsdl:part name="subject" type="s:string" />
+    <wsdl:part name="content" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="SendEventItemNewHttpPostOut">
+    <wsdl:part name="Body" element="tns:int" />
+  </wsdl:message>
+  <wsdl:message name="LabyrinthClearCountHttpPostIn">
+    <wsdl:part name="sessionID" type="s:string" />
+    <wsdl:part name="password" type="s:string" />
+    <wsdl:part name="startDate" type="s:string" />
+    <wsdl:part name="endDate" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="LabyrinthClearCountHttpPostOut">
+    <wsdl:part name="Body" element="tns:DataTable" />
+  </wsdl:message>
+  <wsdl:portType name="DOLISWebServiceSoap">
+    <wsdl:operation name="GroupItemSend">
+      <wsdl:input message="tns:GroupItemSendSoapIn" />
+      <wsdl:output message="tns:GroupItemSendSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPassword">
+      <wsdl:input message="tns:InitializeSecondPasswordSoapIn" />
+      <wsdl:output message="tns:InitializeSecondPasswordSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="KickUser">
+      <wsdl:input message="tns:KickUserSoapIn" />
+      <wsdl:output message="tns:KickUserSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItem">
+      <wsdl:input message="tns:SendEventItemSoapIn" />
+      <wsdl:output message="tns:SendEventItemSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendRentalItem">
+      <wsdl:input message="tns:SendRentalItemSoapIn" />
+      <wsdl:output message="tns:SendRentalItemSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddIntroducer">
+      <wsdl:input message="tns:AddIntroducerSoapIn" />
+      <wsdl:output message="tns:AddIntroducerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCharacterName">
+      <wsdl:input message="tns:ChangeCharacterNameSoapIn" />
+      <wsdl:output message="tns:ChangeCharacterNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeGuildName">
+      <wsdl:input message="tns:ChangeGuildNameSoapIn" />
+      <wsdl:output message="tns:ChangeGuildNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddAppellation">
+      <wsdl:input message="tns:AddAppellationSoapIn" />
+      <wsdl:output message="tns:AddAppellationSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPasswordReserve">
+      <wsdl:input message="tns:InitializeSecondPasswordReserveSoapIn" />
+      <wsdl:output message="tns:InitializeSecondPasswordReserveSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterListInfo">
+      <wsdl:input message="tns:CharacterListInfoSoapIn" />
+      <wsdl:output message="tns:CharacterListInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterInfo">
+      <wsdl:input message="tns:CharacterInfoSoapIn" />
+      <wsdl:output message="tns:CharacterInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterMemoInfo">
+      <wsdl:input message="tns:CharacterMemoInfoSoapIn" />
+      <wsdl:output message="tns:CharacterMemoInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintInfo">
+      <wsdl:input message="tns:CharacterRestraintInfoSoapIn" />
+      <wsdl:output message="tns:CharacterRestraintInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterAuthInfo">
+      <wsdl:input message="tns:CharacterAuthInfoSoapIn" />
+      <wsdl:output message="tns:CharacterAuthInfoSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintByAccountName">
+      <wsdl:input message="tns:CharacterRestraintByAccountNameSoapIn" />
+      <wsdl:output message="tns:CharacterRestraintByAccountNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintCancelByAccountName">
+      <wsdl:input message="tns:CharacterRestraintCancelByAccountNameSoapIn" />
+      <wsdl:output message="tns:CharacterRestraintCancelByAccountNameSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEvent">
+      <wsdl:input message="tns:AddPartitionEventSoapIn" />
+      <wsdl:output message="tns:AddPartitionEventSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEventAll">
+      <wsdl:input message="tns:AddPartitionEventAllSoapIn" />
+      <wsdl:output message="tns:AddPartitionEventAllSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionGuildWarSchedule">
+      <wsdl:input message="tns:AddPartitionGuildWarScheduleSoapIn" />
+      <wsdl:output message="tns:AddPartitionGuildWarScheduleSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UnlockAllItems">
+      <wsdl:input message="tns:UnlockAllItemsSoapIn" />
+      <wsdl:output message="tns:UnlockAllItemsSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountLock">
+      <wsdl:input message="tns:AccountLockSoapIn" />
+      <wsdl:output message="tns:AccountLockSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OverLevelCharacterYN">
+      <wsdl:input message="tns:OverLevelCharacterYNSoapIn" />
+      <wsdl:output message="tns:OverLevelCharacterYNSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountListInfoForCertainLevel">
+      <wsdl:input message="tns:AccountListInfoForCertainLevelSoapIn" />
+      <wsdl:output message="tns:AccountListInfoForCertainLevelSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LoginCharacterListForCertainPeriodTime">
+      <wsdl:input message="tns:LoginCharacterListForCertainPeriodTimeSoapIn" />
+      <wsdl:output message="tns:LoginCharacterListForCertainPeriodTimeSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxCharacterLevelAndPlayTimeForAccount">
+      <wsdl:input message="tns:GetMaxCharacterLevelAndPlayTimeForAccountSoapIn" />
+      <wsdl:output message="tns:GetMaxCharacterLevelAndPlayTimeForAccountSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItemNew">
+      <wsdl:input message="tns:SendEventItemNewSoapIn" />
+      <wsdl:output message="tns:SendEventItemNewSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LabyrinthClearCount">
+      <wsdl:input message="tns:LabyrinthClearCountSoapIn" />
+      <wsdl:output message="tns:LabyrinthClearCountSoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DOLISWebServiceHttpGet">
+    <wsdl:operation name="GroupItemSend">
+      <wsdl:input message="tns:GroupItemSendHttpGetIn" />
+      <wsdl:output message="tns:GroupItemSendHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPassword">
+      <wsdl:input message="tns:InitializeSecondPasswordHttpGetIn" />
+      <wsdl:output message="tns:InitializeSecondPasswordHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="KickUser">
+      <wsdl:input message="tns:KickUserHttpGetIn" />
+      <wsdl:output message="tns:KickUserHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItem">
+      <wsdl:input message="tns:SendEventItemHttpGetIn" />
+      <wsdl:output message="tns:SendEventItemHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendRentalItem">
+      <wsdl:input message="tns:SendRentalItemHttpGetIn" />
+      <wsdl:output message="tns:SendRentalItemHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddIntroducer">
+      <wsdl:input message="tns:AddIntroducerHttpGetIn" />
+      <wsdl:output message="tns:AddIntroducerHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCharacterName">
+      <wsdl:input message="tns:ChangeCharacterNameHttpGetIn" />
+      <wsdl:output message="tns:ChangeCharacterNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeGuildName">
+      <wsdl:input message="tns:ChangeGuildNameHttpGetIn" />
+      <wsdl:output message="tns:ChangeGuildNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddAppellation">
+      <wsdl:input message="tns:AddAppellationHttpGetIn" />
+      <wsdl:output message="tns:AddAppellationHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPasswordReserve">
+      <wsdl:input message="tns:InitializeSecondPasswordReserveHttpGetIn" />
+      <wsdl:output message="tns:InitializeSecondPasswordReserveHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterListInfo">
+      <wsdl:input message="tns:CharacterListInfoHttpGetIn" />
+      <wsdl:output message="tns:CharacterListInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterInfo">
+      <wsdl:input message="tns:CharacterInfoHttpGetIn" />
+      <wsdl:output message="tns:CharacterInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterMemoInfo">
+      <wsdl:input message="tns:CharacterMemoInfoHttpGetIn" />
+      <wsdl:output message="tns:CharacterMemoInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintInfo">
+      <wsdl:input message="tns:CharacterRestraintInfoHttpGetIn" />
+      <wsdl:output message="tns:CharacterRestraintInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterAuthInfo">
+      <wsdl:input message="tns:CharacterAuthInfoHttpGetIn" />
+      <wsdl:output message="tns:CharacterAuthInfoHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintByAccountName">
+      <wsdl:input message="tns:CharacterRestraintByAccountNameHttpGetIn" />
+      <wsdl:output message="tns:CharacterRestraintByAccountNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintCancelByAccountName">
+      <wsdl:input message="tns:CharacterRestraintCancelByAccountNameHttpGetIn" />
+      <wsdl:output message="tns:CharacterRestraintCancelByAccountNameHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEvent">
+      <wsdl:input message="tns:AddPartitionEventHttpGetIn" />
+      <wsdl:output message="tns:AddPartitionEventHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEventAll">
+      <wsdl:input message="tns:AddPartitionEventAllHttpGetIn" />
+      <wsdl:output message="tns:AddPartitionEventAllHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionGuildWarSchedule">
+      <wsdl:input message="tns:AddPartitionGuildWarScheduleHttpGetIn" />
+      <wsdl:output message="tns:AddPartitionGuildWarScheduleHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UnlockAllItems">
+      <wsdl:input message="tns:UnlockAllItemsHttpGetIn" />
+      <wsdl:output message="tns:UnlockAllItemsHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountLock">
+      <wsdl:input message="tns:AccountLockHttpGetIn" />
+      <wsdl:output message="tns:AccountLockHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OverLevelCharacterYN">
+      <wsdl:input message="tns:OverLevelCharacterYNHttpGetIn" />
+      <wsdl:output message="tns:OverLevelCharacterYNHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountListInfoForCertainLevel">
+      <wsdl:input message="tns:AccountListInfoForCertainLevelHttpGetIn" />
+      <wsdl:output message="tns:AccountListInfoForCertainLevelHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LoginCharacterListForCertainPeriodTime">
+      <wsdl:input message="tns:LoginCharacterListForCertainPeriodTimeHttpGetIn" />
+      <wsdl:output message="tns:LoginCharacterListForCertainPeriodTimeHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxCharacterLevelAndPlayTimeForAccount">
+      <wsdl:input message="tns:GetMaxCharacterLevelAndPlayTimeForAccountHttpGetIn" />
+      <wsdl:output message="tns:GetMaxCharacterLevelAndPlayTimeForAccountHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItemNew">
+      <wsdl:input message="tns:SendEventItemNewHttpGetIn" />
+      <wsdl:output message="tns:SendEventItemNewHttpGetOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LabyrinthClearCount">
+      <wsdl:input message="tns:LabyrinthClearCountHttpGetIn" />
+      <wsdl:output message="tns:LabyrinthClearCountHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="DOLISWebServiceHttpPost">
+    <wsdl:operation name="GroupItemSend">
+      <wsdl:input message="tns:GroupItemSendHttpPostIn" />
+      <wsdl:output message="tns:GroupItemSendHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPassword">
+      <wsdl:input message="tns:InitializeSecondPasswordHttpPostIn" />
+      <wsdl:output message="tns:InitializeSecondPasswordHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="KickUser">
+      <wsdl:input message="tns:KickUserHttpPostIn" />
+      <wsdl:output message="tns:KickUserHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItem">
+      <wsdl:input message="tns:SendEventItemHttpPostIn" />
+      <wsdl:output message="tns:SendEventItemHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendRentalItem">
+      <wsdl:input message="tns:SendRentalItemHttpPostIn" />
+      <wsdl:output message="tns:SendRentalItemHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddIntroducer">
+      <wsdl:input message="tns:AddIntroducerHttpPostIn" />
+      <wsdl:output message="tns:AddIntroducerHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCharacterName">
+      <wsdl:input message="tns:ChangeCharacterNameHttpPostIn" />
+      <wsdl:output message="tns:ChangeCharacterNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeGuildName">
+      <wsdl:input message="tns:ChangeGuildNameHttpPostIn" />
+      <wsdl:output message="tns:ChangeGuildNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddAppellation">
+      <wsdl:input message="tns:AddAppellationHttpPostIn" />
+      <wsdl:output message="tns:AddAppellationHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPasswordReserve">
+      <wsdl:input message="tns:InitializeSecondPasswordReserveHttpPostIn" />
+      <wsdl:output message="tns:InitializeSecondPasswordReserveHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterListInfo">
+      <wsdl:input message="tns:CharacterListInfoHttpPostIn" />
+      <wsdl:output message="tns:CharacterListInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterInfo">
+      <wsdl:input message="tns:CharacterInfoHttpPostIn" />
+      <wsdl:output message="tns:CharacterInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterMemoInfo">
+      <wsdl:input message="tns:CharacterMemoInfoHttpPostIn" />
+      <wsdl:output message="tns:CharacterMemoInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintInfo">
+      <wsdl:input message="tns:CharacterRestraintInfoHttpPostIn" />
+      <wsdl:output message="tns:CharacterRestraintInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterAuthInfo">
+      <wsdl:input message="tns:CharacterAuthInfoHttpPostIn" />
+      <wsdl:output message="tns:CharacterAuthInfoHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintByAccountName">
+      <wsdl:input message="tns:CharacterRestraintByAccountNameHttpPostIn" />
+      <wsdl:output message="tns:CharacterRestraintByAccountNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintCancelByAccountName">
+      <wsdl:input message="tns:CharacterRestraintCancelByAccountNameHttpPostIn" />
+      <wsdl:output message="tns:CharacterRestraintCancelByAccountNameHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEvent">
+      <wsdl:input message="tns:AddPartitionEventHttpPostIn" />
+      <wsdl:output message="tns:AddPartitionEventHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEventAll">
+      <wsdl:input message="tns:AddPartitionEventAllHttpPostIn" />
+      <wsdl:output message="tns:AddPartitionEventAllHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionGuildWarSchedule">
+      <wsdl:input message="tns:AddPartitionGuildWarScheduleHttpPostIn" />
+      <wsdl:output message="tns:AddPartitionGuildWarScheduleHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="UnlockAllItems">
+      <wsdl:input message="tns:UnlockAllItemsHttpPostIn" />
+      <wsdl:output message="tns:UnlockAllItemsHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountLock">
+      <wsdl:input message="tns:AccountLockHttpPostIn" />
+      <wsdl:output message="tns:AccountLockHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="OverLevelCharacterYN">
+      <wsdl:input message="tns:OverLevelCharacterYNHttpPostIn" />
+      <wsdl:output message="tns:OverLevelCharacterYNHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountListInfoForCertainLevel">
+      <wsdl:input message="tns:AccountListInfoForCertainLevelHttpPostIn" />
+      <wsdl:output message="tns:AccountListInfoForCertainLevelHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LoginCharacterListForCertainPeriodTime">
+      <wsdl:input message="tns:LoginCharacterListForCertainPeriodTimeHttpPostIn" />
+      <wsdl:output message="tns:LoginCharacterListForCertainPeriodTimeHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxCharacterLevelAndPlayTimeForAccount">
+      <wsdl:input message="tns:GetMaxCharacterLevelAndPlayTimeForAccountHttpPostIn" />
+      <wsdl:output message="tns:GetMaxCharacterLevelAndPlayTimeForAccountHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItemNew">
+      <wsdl:input message="tns:SendEventItemNewHttpPostIn" />
+      <wsdl:output message="tns:SendEventItemNewHttpPostOut" />
+    </wsdl:operation>
+    <wsdl:operation name="LabyrinthClearCount">
+      <wsdl:input message="tns:LabyrinthClearCountHttpPostIn" />
+      <wsdl:output message="tns:LabyrinthClearCountHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="DOLISWebServiceSoap" type="tns:DOLISWebServiceSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GroupItemSend">
+      <soap:operation soapAction="http://localhost/DOLISWebService/GroupItemSend" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPassword">
+      <soap:operation soapAction="http://localhost/DOLISWebService/InitializeSecondPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KickUser">
+      <soap:operation soapAction="http://localhost/DOLISWebService/KickUser" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItem">
+      <soap:operation soapAction="http://localhost/DOLISWebService/SendEventItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendRentalItem">
+      <soap:operation soapAction="http://localhost/DOLISWebService/SendRentalItem" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddIntroducer">
+      <soap:operation soapAction="http://localhost/DOLISWebService/AddIntroducer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCharacterName">
+      <soap:operation soapAction="http://localhost/DOLISWebService/ChangeCharacterName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeGuildName">
+      <soap:operation soapAction="http://localhost/DOLISWebService/ChangeGuildName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAppellation">
+      <soap:operation soapAction="http://localhost/DOLISWebService/AddAppellation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPasswordReserve">
+      <soap:operation soapAction="http://localhost/DOLISWebService/InitializeSecondPasswordReserve" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterListInfo">
+      <soap:operation soapAction="http://localhost/DOLISWebService/CharacterListInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterInfo">
+      <soap:operation soapAction="http://localhost/DOLISWebService/CharacterInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterMemoInfo">
+      <soap:operation soapAction="http://localhost/DOLISWebService/CharacterMemoInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintInfo">
+      <soap:operation soapAction="http://localhost/DOLISWebService/CharacterRestraintInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterAuthInfo">
+      <soap:operation soapAction="http://localhost/DOLISWebService/CharacterAuthInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintByAccountName">
+      <soap:operation soapAction="http://localhost/DOLISWebService/CharacterRestraintByAccountName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintCancelByAccountName">
+      <soap:operation soapAction="http://localhost/DOLISWebService/CharacterRestraintCancelByAccountName" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEvent">
+      <soap:operation soapAction="http://localhost/DOLISWebService/AddPartitionEvent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEventAll">
+      <soap:operation soapAction="http://localhost/DOLISWebService/AddPartitionEventAll" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionGuildWarSchedule">
+      <soap:operation soapAction="http://localhost/DOLISWebService/AddPartitionGuildWarSchedule" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnlockAllItems">
+      <soap:operation soapAction="http://localhost/DOLISWebService/UnlockAllItems" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountLock">
+      <soap:operation soapAction="http://localhost/DOLISWebService/AccountLock" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OverLevelCharacterYN">
+      <soap:operation soapAction="http://localhost/DOLISWebService/OverLevelCharacterYN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountListInfoForCertainLevel">
+      <soap:operation soapAction="http://localhost/DOLISWebService/AccountListInfoForCertainLevel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginCharacterListForCertainPeriodTime">
+      <soap:operation soapAction="http://localhost/DOLISWebService/LoginCharacterListForCertainPeriodTime" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxCharacterLevelAndPlayTimeForAccount">
+      <soap:operation soapAction="http://localhost/DOLISWebService/GetMaxCharacterLevelAndPlayTimeForAccount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItemNew">
+      <soap:operation soapAction="http://localhost/DOLISWebService/SendEventItemNew" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LabyrinthClearCount">
+      <soap:operation soapAction="http://localhost/DOLISWebService/LabyrinthClearCount" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DOLISWebServiceSoap12" type="tns:DOLISWebServiceSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GroupItemSend">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/GroupItemSend" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPassword">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/InitializeSecondPassword" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KickUser">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/KickUser" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItem">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/SendEventItem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendRentalItem">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/SendRentalItem" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddIntroducer">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/AddIntroducer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCharacterName">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/ChangeCharacterName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeGuildName">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/ChangeGuildName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAppellation">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/AddAppellation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPasswordReserve">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/InitializeSecondPasswordReserve" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterListInfo">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/CharacterListInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterInfo">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/CharacterInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterMemoInfo">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/CharacterMemoInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintInfo">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/CharacterRestraintInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterAuthInfo">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/CharacterAuthInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintByAccountName">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/CharacterRestraintByAccountName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintCancelByAccountName">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/CharacterRestraintCancelByAccountName" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEvent">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/AddPartitionEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEventAll">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/AddPartitionEventAll" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionGuildWarSchedule">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/AddPartitionGuildWarSchedule" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnlockAllItems">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/UnlockAllItems" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountLock">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/AccountLock" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OverLevelCharacterYN">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/OverLevelCharacterYN" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountListInfoForCertainLevel">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/AccountListInfoForCertainLevel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginCharacterListForCertainPeriodTime">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/LoginCharacterListForCertainPeriodTime" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxCharacterLevelAndPlayTimeForAccount">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/GetMaxCharacterLevelAndPlayTimeForAccount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItemNew">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/SendEventItemNew" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LabyrinthClearCount">
+      <soap12:operation soapAction="http://localhost/DOLISWebService/LabyrinthClearCount" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DOLISWebServiceHttpGet" type="tns:DOLISWebServiceHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="GroupItemSend">
+      <http:operation location="/GroupItemSend" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPassword">
+      <http:operation location="/InitializeSecondPassword" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KickUser">
+      <http:operation location="/KickUser" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItem">
+      <http:operation location="/SendEventItem" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendRentalItem">
+      <http:operation location="/SendRentalItem" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddIntroducer">
+      <http:operation location="/AddIntroducer" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCharacterName">
+      <http:operation location="/ChangeCharacterName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeGuildName">
+      <http:operation location="/ChangeGuildName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAppellation">
+      <http:operation location="/AddAppellation" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPasswordReserve">
+      <http:operation location="/InitializeSecondPasswordReserve" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterListInfo">
+      <http:operation location="/CharacterListInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterInfo">
+      <http:operation location="/CharacterInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterMemoInfo">
+      <http:operation location="/CharacterMemoInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintInfo">
+      <http:operation location="/CharacterRestraintInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterAuthInfo">
+      <http:operation location="/CharacterAuthInfo" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintByAccountName">
+      <http:operation location="/CharacterRestraintByAccountName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintCancelByAccountName">
+      <http:operation location="/CharacterRestraintCancelByAccountName" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEvent">
+      <http:operation location="/AddPartitionEvent" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEventAll">
+      <http:operation location="/AddPartitionEventAll" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionGuildWarSchedule">
+      <http:operation location="/AddPartitionGuildWarSchedule" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnlockAllItems">
+      <http:operation location="/UnlockAllItems" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountLock">
+      <http:operation location="/AccountLock" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OverLevelCharacterYN">
+      <http:operation location="/OverLevelCharacterYN" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountListInfoForCertainLevel">
+      <http:operation location="/AccountListInfoForCertainLevel" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginCharacterListForCertainPeriodTime">
+      <http:operation location="/LoginCharacterListForCertainPeriodTime" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxCharacterLevelAndPlayTimeForAccount">
+      <http:operation location="/GetMaxCharacterLevelAndPlayTimeForAccount" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItemNew">
+      <http:operation location="/SendEventItemNew" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LabyrinthClearCount">
+      <http:operation location="/LabyrinthClearCount" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="DOLISWebServiceHttpPost" type="tns:DOLISWebServiceHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="GroupItemSend">
+      <http:operation location="/GroupItemSend" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPassword">
+      <http:operation location="/InitializeSecondPassword" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="KickUser">
+      <http:operation location="/KickUser" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItem">
+      <http:operation location="/SendEventItem" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendRentalItem">
+      <http:operation location="/SendRentalItem" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddIntroducer">
+      <http:operation location="/AddIntroducer" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCharacterName">
+      <http:operation location="/ChangeCharacterName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeGuildName">
+      <http:operation location="/ChangeGuildName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddAppellation">
+      <http:operation location="/AddAppellation" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="InitializeSecondPasswordReserve">
+      <http:operation location="/InitializeSecondPasswordReserve" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterListInfo">
+      <http:operation location="/CharacterListInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterInfo">
+      <http:operation location="/CharacterInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterMemoInfo">
+      <http:operation location="/CharacterMemoInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintInfo">
+      <http:operation location="/CharacterRestraintInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterAuthInfo">
+      <http:operation location="/CharacterAuthInfo" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintByAccountName">
+      <http:operation location="/CharacterRestraintByAccountName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CharacterRestraintCancelByAccountName">
+      <http:operation location="/CharacterRestraintCancelByAccountName" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEvent">
+      <http:operation location="/AddPartitionEvent" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionEventAll">
+      <http:operation location="/AddPartitionEventAll" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AddPartitionGuildWarSchedule">
+      <http:operation location="/AddPartitionGuildWarSchedule" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnlockAllItems">
+      <http:operation location="/UnlockAllItems" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountLock">
+      <http:operation location="/AccountLock" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OverLevelCharacterYN">
+      <http:operation location="/OverLevelCharacterYN" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountListInfoForCertainLevel">
+      <http:operation location="/AccountListInfoForCertainLevel" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginCharacterListForCertainPeriodTime">
+      <http:operation location="/LoginCharacterListForCertainPeriodTime" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMaxCharacterLevelAndPlayTimeForAccount">
+      <http:operation location="/GetMaxCharacterLevelAndPlayTimeForAccount" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendEventItemNew">
+      <http:operation location="/SendEventItemNew" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LabyrinthClearCount">
+      <http:operation location="/LabyrinthClearCount" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:mimeXml part="Body" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="DOLISWebService">
+    <wsdl:port name="DOLISWebServiceSoap" binding="tns:DOLISWebServiceSoap">
+      <soap:address location="http://103.4.156.2:8080/doliswebservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DOLISWebServiceSoap12" binding="tns:DOLISWebServiceSoap12">
+      <soap12:address location="http://103.4.156.2:8080/doliswebservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DOLISWebServiceHttpGet" binding="tns:DOLISWebServiceHttpGet">
+      <http:address location="http://103.4.156.2:8080/doliswebservice.asmx" />
+    </wsdl:port>
+    <wsdl:port name="DOLISWebServiceHttpPost" binding="tns:DOLISWebServiceHttpPost">
+      <http:address location="http://103.4.156.2:8080/doliswebservice.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

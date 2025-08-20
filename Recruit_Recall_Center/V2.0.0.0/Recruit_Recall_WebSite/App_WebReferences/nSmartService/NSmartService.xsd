@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://192.168.22.129:50001/WCFTripleSmart/NSmartService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/" />
+  <xs:element name="CheckRefillByAmount">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="codeChannel" type="xs:int" />
+        <xs:element minOccurs="0" name="package" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTRefill" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTRefill" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByAmountResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByAmountResult" nillable="true" type="q1:RefillByAmount" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByCash">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="codeChannel" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTRefill" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTRefill" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByCashResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByCashResult" nillable="true" type="q2:RefillByCash" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckCashUsed">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTRefill" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTRefill" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckCashUsedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckCashUsedResult" nillable="true" type="q3:CashUsed" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByaCashPlus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serviceId" type="xs:int" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="beginDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="endDate" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByaCashPlusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByaCashPlusResult" nillable="true" type="q4:RefillByCash" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="Monitor">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MonitorResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MonitorResult" nillable="true">
+          <xs:complexType>
+            <xs:annotation>
+              <xs:appinfo>
+                <ActualType Name="DataSet" Namespace="http://schemas.datacontract.org/2004/07/System.Data" xmlns="http://schemas.microsoft.com/2003/10/Serialization/" />
+              </xs:appinfo>
+            </xs:annotation>
+            <xs:sequence>
+              <xs:element ref="xs:schema" />
+              <xs:any />
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillFromPGW">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="paymentChannel" type="xs:int" />
+        <xs:element minOccurs="0" name="paymentDetail" type="xs:int" />
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="beginDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="endDate" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillFromPGWResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillFromPGWResult" nillable="true" type="q5:ResCheckRefillFromPGW" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByCash_RealTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="codeChannel" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTPromotion" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTPromotion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByCash_RealTimeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByCash_RealTimeResult" nillable="true" type="q6:RefillByCash_RealTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByAmount_RealTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="codeChannel" type="xs:int" />
+        <xs:element minOccurs="0" name="price" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTPromotion" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTPromotion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByAmount_RealTimeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByAmount_RealTimeResult" nillable="true" type="q7:RefillByAmount_RealTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckCashUsed_RealTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTRefill" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTRefill" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckCashUsed_RealTimeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckCashUsed_RealTimeResult" nillable="true" type="q8:CashUsed_RealTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByAmount_Playmall_RealTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="codeChannel" type="xs:int" />
+        <xs:element minOccurs="0" name="ChannelDistributor" type="xs:int" />
+        <xs:element minOccurs="0" name="price" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTPromotion" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTPromotion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByAmount_Playmall_RealTimeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByAmount_Playmall_RealTimeResult" nillable="true" type="q9:RefillByAmount_Playmall_RealTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByCash_Playmall_RealTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="CurrencyCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ChannelDistributor" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTPromotion" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTPromotion" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByCash_Playmall_RealTimeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByCash_Playmall_RealTimeResult" nillable="true" type="q10:RefillByCash_Playmall_RealTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByChannelTotalCash_Playmall_RealTime">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="userID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="gameServiceID" type="xs:int" />
+        <xs:element minOccurs="0" name="Channel" type="xs:int" />
+        <xs:element minOccurs="0" name="ChannelDistributor" type="xs:int" />
+        <xs:element minOccurs="0" name="startDTPromotion" type="xs:int" />
+        <xs:element minOccurs="0" name="endDTPromotion" type="xs:int" />
+        <xs:element minOccurs="0" name="Price" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckRefillByChannelTotalCash_Playmall_RealTimeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/" minOccurs="0" name="CheckRefillByChannelTotalCash_Playmall_RealTimeResult" nillable="true" type="q11:RefillByChannelTotalCash_Playmall_RealTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

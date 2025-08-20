@@ -1,0 +1,6 @@
+D:\All Project\FacebookLogin\FacebookLogin\bin\FacebookLogin.dll
+D:\All Project\FacebookLogin\FacebookLogin\bin\FacebookLogin.pdb
+D:\All Project\FacebookLogin\FacebookLogin\bin\Newtonsoft.Json.dll
+D:\All Project\FacebookLogin\FacebookLogin\obj\Debug\FacebookLogin.csprojResolveAssemblyReference.cache
+D:\All Project\FacebookLogin\FacebookLogin\obj\Debug\FacebookLogin.dll
+D:\All Project\FacebookLogin\FacebookLogin\obj\Debug\FacebookLogin.pdb

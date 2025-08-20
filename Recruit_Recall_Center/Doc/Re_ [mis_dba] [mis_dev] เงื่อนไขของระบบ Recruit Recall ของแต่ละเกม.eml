@@ -1,0 +1,502 @@
+DKIM-Signature: v=1; a=rsa-sha256; c=simple; d=asiasoft.co.th;
+	s=MDaemon; t=1582885316; x=1583490116; i=narit@asiasoft.co.th;
+	q=dns/txt; h=Subject:From:To:Cc:References:Message-ID:Date:
+	User-Agent:MIME-Version:In-Reply-To:Content-Type:
+	Content-Language; bh=ytPzWGKeXhPhtdaNdwV7UoI30VotMVc9acx6MHilTI0
+	=; b=vPJk3pd33WGeUTRCDf8sk82SSolWP6VTA31Yz360fLBFRfo8M6zF9pyOwfB
+	ytgrngs1IF9p/Xcg14NbmvbVWeNoYCgtbOCICXaGcVLwLspEflVCTB+pBdi+i+n8
+	E7GsOphXHZdxCBN9BUaAVM6gFqHpdIVBEBwEyJkr9VBl5qxM=
+Return-path: <narit@asiasoft.co.th>
+Authentication-Results: asiasoft.co.th;
+	auth=pass (plain) smtp.auth=narit@asiasoft.co.th;
+	iprev=fail policy.iprev=58.137.31.34 reason="no records found" (PTR 34.31.137.58.IN-ADDR.ARPA);
+	iprev=fail policy.iprev=58.137.31.34 reason="does not match" (HELO [192.168.113.25])
+Received: by asiasoft.co.th (119.46.249.245) with ESMTPA id md50001943601.msg; 
+	Fri, 28 Feb 2020 17:21:54 +0700
+X-Spam-Processed: asiasoft.co.th, Fri, 28 Feb 2020 17:21:54 +0700
+	(not processed: message from trusted or authenticated source)
+X-MDRemoteIP: 58.137.31.34
+X-MDArrival-Date: Fri, 28 Feb 2020 17:21:54 +0700
+X-Authenticated-Sender: narit@asiasoft.co.th
+X-Rcpt-To: thitinan_p@asiasoft.co.th
+X-MDRcpt-To: thitinan_p@asiasoft.co.th
+X-Return-Path: prvs=1327a0269f=narit@asiasoft.co.th
+X-Envelope-From: narit@asiasoft.co.th
+X-MDaemon-Deliver-To: thitinan_p@asiasoft.co.th
+Subject: =?UTF-8?B?UmU6IFttaXNfZGJhXSBbbWlzX2Rldl0g4LmA4LiH4Li34LmI4Lit4LiZ?=
+ =?UTF-8?B?4LmE4LiC4LiC4Lit4LiH4Lij4Liw4Lia4LiaIFJlY3J1aXQgUmVjYWxsIOC4gg==?=
+ =?UTF-8?B?4Lit4LiH4LmB4LiV4LmI4Lil4Liw4LmA4LiB4Lih?=
+From: Narit Thammasarut <narit@asiasoft.co.th>
+To: Thitinan Popumyai <thitinan_p@asiasoft.co.th>
+Cc: "[MIS][Dev]" <mis_dev@asiasoft.co.th>, mis_dba@asiasoft.co.th
+References: <MDAEMON-F202002251402.AA0252539md50057173520@asiasoft.co.th>
+ <d989a17b-fec6-7b9f-cd7e-795d0a54f4b3@asiasoft.co.th>
+Message-ID: <ee1f2e9b-6636-a6d8-3f92-f5e9eb8b13a6@asiasoft.co.th>
+Date: Fri, 28 Feb 2020 17:20:30 +0700
+User-Agent: Mozilla/5.0 (Windows NT 10.0; WOW64; rv:68.0) Gecko/20100101
+ Thunderbird/68.5.0
+MIME-Version: 1.0
+In-Reply-To: <d989a17b-fec6-7b9f-cd7e-795d0a54f4b3@asiasoft.co.th>
+Content-Type: multipart/alternative;
+ boundary="------------D8451B7ED6AD609AC95836B7"
+Content-Language: en-US
+
+This is a multi-part message in MIME format.
+--------------D8451B7ED6AD609AC95836B7
+Content-Type: text/plain; charset=utf-8; format=flowed
+Content-Transfer-Encoding: 8bit
+
+เรียน ทีม Dev ครับ
+
+ส่ง SP สำหรับทำกิจกรรมเช็ค Register Date ครับ
+(เพิ่ม Format Date ครับ)
+
+--For User Playpark--
+IP : 192.168.24.4
+Server Name : PlayparkDB
+DB : PlayparkRegional
+
+--For User Facebook and Google--
+IP : 192.168.24.14
+Server Name : SocialDB
+DB : FacebookDB, GooglePlusDB
+
+User : user_dev
+Password : ส่งให้ทาง skype ครับ
+
+*PROCEDURE sp_CheckRegisterEventByUserID*
+     @i_UserID VARCHAR(50),--THPP.test123456
+     @i_StarDate VARCHAR(16), --2020-02-28 00:00
+     @i_EndDate VARCHAR(16), --2020-02-28 00:00
+     @o_Return TINYINT OUTPUT --0=ID can join event, 1=ID can't join event
+
+Best Regards ,
+นฤตย์ ธรรมศรุต (เต้)
+Narit Thammasarut (Tae)
+Assistant Game Service Manager
+Asiasoft Corporation Public Company Limited
+www.asiasoft.co.th Tel: 66(0) 2769-8888 ext. 8989
+9 U.M. Tower, Room 9/283-5, 28th FloorRamkhamhaeng Road,Suanluang, 
+Bangkok 10250
+
+*_DISCLAIMER_*
+   This e-mail and any attachments hereto (?the E-mail?) may contain 
+information that is legally protected and/or confidential and/or 
+proprietary and transmitted for the sole use of the recipient(s) named 
+above only. If you are not the intended recipient of the E-mail, you are 
+hereby notified that any copy, retransmission, forward, disclose or use 
+of the E-mail in any manner whether in whole or in part for any purpose 
+is strictly prohibited and please notify the sender by return e-mail, 
+delete the original of the E-mail and destroy all copies immediately.Any 
+unauthorised use or disclosure may be unlawful. Please note that 
+Asiasoft Corporation Public Company Limited accepts no responsibility 
+for any sending error or virus contamination of, or interference with, 
+the E-mail or for any loss or damage that may be incurred as a result of 
+the use of any information contained in the E-mail.
+
+On 2/28/2020 5:15 PM, Narit Thammasarut wrote:
+>
+> เรียน ทีม Dev ครับ
+>
+> ส่ง SP สำหรับทำกิจกรรมเช็ค Register Date ครับ
+>
+> --For User Playpark--
+> IP : 192.168.24.4
+> Server Name : PlayparkDB
+> DB : PlayparkRegional
+>
+> --For User Facebook and Google--
+> IP : 192.168.24.14
+> Server Name : SocialDB
+> DB : FacebookDB, GooglePlusDB
+>
+> User : user_dev
+> Password : ส่งให้ทาง skype ครับ
+>
+> *PROCEDURE sp_CheckRegisterEventByUserID*
+>     @i_UserID VARCHAR(50),--THPP.test123456
+>     @i_StarDate VARCHAR(16),
+>     @i_EndDate VARCHAR(16),
+>     @o_Return TINYINT OUTPUT --0=ID can join event, 1=ID can't join event
+>
+> Best Regards ,
+> นฤตย์ ธรรมศรุต (เต้)
+> Narit Thammasarut (Tae)
+> Assistant Game Service Manager
+> Asiasoft Corporation Public Company Limited
+> www.asiasoft.co.th Tel: 66(0) 2769-8888 ext. 8989
+> 9 U.M. Tower, Room 9/283-5, 28th FloorRamkhamhaeng Road,Suanluang, 
+> Bangkok 10250
+>
+> *_DISCLAIMER_*
+>   This e-mail and any attachments hereto (?the E-mail?) may contain 
+> information that is legally protected and/or confidential and/or 
+> proprietary and transmitted for the sole use of the recipient(s) named 
+> above only. If you are not the intended recipient of the E-mail, you 
+> are hereby notified that any copy, retransmission, forward, disclose 
+> or use of the E-mail in any manner whether in whole or in part for any 
+> purpose is strictly prohibited and please notify the sender by return 
+> e-mail, delete the original of the E-mail and destroy all copies 
+> immediately.Any unauthorised use or disclosure may be unlawful. Please 
+> note that Asiasoft Corporation Public Company Limited accepts no 
+> responsibility for any sending error or virus contamination of, or 
+> interference with, the E-mail or for any loss or damage that may be 
+> incurred as a result of the use of any information contained in the 
+> E-mail.
+>
+> On 2/25/2020 2:01 PM, Thitinan Popumyai wrote:
+>> เรียน DBA Team
+>>         เนื่องจากทีมเกม ต้องการจัดทำระบบ กิจกรรม Recruit Recall
+>> จึงขอแจ้งจัดทำ SP สำหรับ ตรวจสอบ วันที่ Register แบบ Real time 
+>> ของแต่ละ เกม ดังต่อไปนี้ครับ
+>>     - RAN
+>>     - AU
+>>     - TR
+>>     - Flyff
+>>
+>> -- 
+>> Best Regards,
+>>
+>> ฐิตินันท์ โพธิ์ผำใหญ่
+>> MR.Thitinan Popumyai
+>>
+>> Assistant Software Development Manager
+>>
+>> Asiasoft Corporation Public Company Limited.
+>> 9 U.M. Tower, Room 9/283-5, 26th Floor, Ramkhamhaeng Road, Suanluang, 
+>> Bangkok 10250
+>> www.asiasoft.co.th
+>> Tel: 66(0) 2769-8600 ext.8994
+>> *From:* Jumpon Sopapornamon
+>> *Sent:* Wednesday, January 8, 2020 11:57 AM
+>> *To:* Thitinan Popumyai
+>> *Cc:* นัท GP ; ซีเกม GP ; ปู GP ; me ; พี่แป้ง MKT ; พี่วัต MKT ; พี 
+>> MKT ; Kamonwan Chunnithurakarn
+>> *Subject:* [mis_dev] เงื่อนไขของระบบ Recruit Recall ของแต่ละเกม
+>>
+>> เรียนทีม MIS ค่ะ
+>>
+>> เงื่อนไขของระบบ Recruit Recall เกม RAN , Talesrunner , Audition Flyff 
+>> รายละเอียดตามไฟล์แนบค่ะ
+>>
+>> ขอบคุณค่ะ
+>>
+>> -- 
+>> Best Regards,
+>> จุมพล โสภาพรอมร (โซ้ยตี๋)
+>> Mr.Jumpon Sopapornamon ( Souytee )
+>> Game Leader Officer
+>> Asiasoft Corporation Public Company Limited
+>> 9 U.M. Tower, Room 9/283-5, 28th Floor,
+>> Ramkhamhaeng Road,Suanluang, Bangkok 10250
+>> http://www.asiasoft.co.th
+>> Tel : 66(0) 2769-8832
+>> Fax : 66(0) 2717-4290
+>> Mobile : 081-850-4745
+>>
+>> ******DISCLAIMER********
+>> This e-mail and any attachments hereto (“the E-mail”) may contain 
+>> information that is legally protected and/or confidential and/or 
+>> proprietary and transmitted for the sole use of the recipient(s) 
+>> named above only. If you are not the intended recipient of the 
+>> E-mail, you are hereby notified that any copy, retransmission, 
+>> forward, disclose or use of the E-mail in any manner whether in whole 
+>> or in part for any purpose is strictly prohibited and please notify 
+>> the sender by return e-mail, delete the original of the E-mail and 
+>> destroy all copies immediately. Any unauthorised use or disclosure 
+>> may be unlawful. Please note that Asiasoft Corporation Public Company 
+>> Limited accepts no responsibility for any sending error or virus 
+>> contamination of, or interference with, the E-mail or for any loss or 
+>> damage that may be incurred as a result of the use of any information 
+>> contained in the E-mail.
+>>
+
+--------------D8451B7ED6AD609AC95836B7
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<html>
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  </head>
+  <body>
+    <p><font size="-2" face="Tahoma">เรียน ทีม Dev ครับ</font></p>
+    <p><font size="-2" face="Tahoma">ส่ง SP สำหรับทำกิจกรรมเช็ค Register
+        Date ครับ<br>
+        (เพิ่ม Format Date ครับ)<br>
+      </font></p>
+    <p><font size="-2" face="Tahoma">--For User Playpark--<br>
+        IP : 192.168.24.4<br>
+        Server Name : PlayparkDB<br>
+        DB : PlayparkRegional<br>
+      </font><br>
+      <font size="-2" face="Tahoma">--For User Facebook and Google--</font><br>
+      <font size="-2" face="Tahoma"><font size="-2" face="Tahoma">IP :
+          192.168.24.14<br>
+          Server Name : SocialDB<br>
+          DB : FacebookDB</font></font><font size="-2" face="Tahoma"><font
+          size="-2" face="Tahoma"><font size="-2" face="Tahoma">, </font></font></font><font
+        size="-2" face="Tahoma"><font size="-2" face="Tahoma"><font
+            size="-2" face="Tahoma"><font size="-2" face="Tahoma"><font
+                size="-2" face="Tahoma"><font size="-2" face="Tahoma">GooglePlusDB</font></font></font><br>
+          </font><br>
+        </font>User : user_dev<br>
+        Password : ส่งให้ทาง skype ครับ<br>
+        <br>
+        <b><font color="#0000ff">PROCEDURE</font>
+          sp_CheckRegisterEventByUserID</b><br>
+            @i_UserID <font color="#0000ff">VARCHAR</font>(50),<font
+          color="#008000">--THPP.test123456</font><br>
+            @i_StarDate </font><font size="-2" face="Tahoma"><font
+          size="-2"><font color="#0000ff">VARCHAR</font></font>(16), </font><font
+        size="-2" face="Tahoma"><font size="-2" face="Tahoma"><font
+            color="#008000">--2020-02-28 00:00</font></font></font><font
+        size="-2" face="Tahoma"><font size="-2" face="Tahoma"><font
+            color="#008000"><br>
+          </font></font>     @i_EndDate </font><font size="-2"
+        face="Tahoma"><font size="-2"><font color="#0000ff">VARCHAR</font></font>(16),
+      </font><font size="-2" face="Tahoma"><font size="-2" face="Tahoma"><font
+            size="-2" face="Tahoma"><font color="#008000">--2020-02-28
+              00:00</font></font></font><font size="-2" face="Tahoma"><font
+            size="-2" face="Tahoma"><font color="#008000"><br>
+            </font></font></font>     @o_Return <font color="#0000ff">TINYINT
+          OUTPUT</font> <font color="#008000">--0=ID can join event,
+          1=ID can't join event</font></font></p>
+    <div class="moz-signature">
+      <p class="MsoNormal">
+        <span style="font-size:10pt; font-family:
+          &quot;Tahoma&quot;,&quot;Arial&quot;; color:#000000;">
+          Best Regards ,<br>
+          นฤตย์ ธรรมศรุต (เต้)<br>
+          Narit Thammasarut (Tae)<br>
+          Assistant Game Service Manager<br>
+          Asiasoft Corporation Public Company Limited <br>
+          <a class="moz-txt-link-abbreviated" href="http://www.asiasoft.co.th">www.asiasoft.co.th</a> Tel: 66(0) 2769-8888 ext. 8989 <br>
+          9 U.M. Tower, Room 9/283-5, 28th FloorRamkhamhaeng
+          Road,Suanluang, Bangkok 10250<br>
+          <span style="font-size: 10pt; font-family:
+            &quot;Arial&quot;,&quot;Arial&quot;; color:#cccccc;">
+            <br>
+            <b><u><left>DISCLAIMER</left></u></b><br>
+              This e-mail and any attachments hereto (?the E-mail?) may
+            contain information that is legally protected and/or
+            confidential and/or proprietary and transmitted for the sole
+            use of the recipient(s) named above only. If you are not the
+            intended recipient of the E-mail, you are hereby notified
+            that any copy, retransmission, forward, disclose or use of
+            the E-mail in any manner whether in whole or in part for any
+            purpose is strictly prohibited and please notify the sender
+            by return e-mail, delete the original of the E-mail and
+            destroy all copies immediately.Any unauthorised use or
+            disclosure may be unlawful. Please note that Asiasoft
+            Corporation Public Company Limited accepts no responsibility
+            for any sending error or virus contamination of, or
+            interference with, the E-mail or for any loss or damage that
+            may be incurred as a result of the use of any information
+            contained in the E-mail.<o:p></o:p></span></span></p>
+    </div>
+    <div class="moz-cite-prefix">On 2/28/2020 5:15 PM, Narit Thammasarut
+      wrote:<br>
+    </div>
+    <blockquote type="cite"
+      cite="mid:d989a17b-fec6-7b9f-cd7e-795d0a54f4b3@asiasoft.co.th">
+      <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+      <p><font size="-2" face="Tahoma">เรียน ทีม Dev ครับ</font></p>
+      <p><font size="-2" face="Tahoma">ส่ง SP สำหรับทำกิจกรรมเช็ค
+          Register Date ครับ</font></p>
+      <p><font size="-2" face="Tahoma">--For User Playpark--<br>
+          IP : 192.168.24.4<br>
+          Server Name : PlayparkDB<br>
+          DB : PlayparkRegional<br>
+        </font><br>
+        <font size="-2" face="Tahoma">--For User Facebook and Google--</font><br>
+        <font size="-2" face="Tahoma"><font size="-2" face="Tahoma">IP :
+            192.168.24.14<br>
+            Server Name : SocialDB<br>
+            DB : FacebookDB</font></font><font size="-2" face="Tahoma"><font
+            size="-2" face="Tahoma"><font size="-2" face="Tahoma">, </font></font></font><font
+          size="-2" face="Tahoma"><font size="-2" face="Tahoma"><font
+              size="-2" face="Tahoma"><font size="-2" face="Tahoma"><font
+                  size="-2" face="Tahoma"><font size="-2" face="Tahoma">GooglePlusDB</font></font></font><br>
+            </font><br>
+          </font>User : user_dev<br>
+          Password : ส่งให้ทาง skype ครับ<br>
+          <br>
+          <b><font color="#0000ff">PROCEDURE</font>
+            sp_CheckRegisterEventByUserID</b><br>
+              @i_UserID <font color="#0000ff">VARCHAR</font>(50),<font
+            color="#008000">--THPP.test123456</font><br>
+              @i_StarDate </font><font size="-2" face="Tahoma"><font
+            size="-2"><font color="#0000ff">VARCHAR</font></font>(16),<br>
+              @i_EndDate </font><font size="-2" face="Tahoma"><font
+            size="-2"><font color="#0000ff">VARCHAR</font></font>(16),<br>
+              @o_Return <font color="#0000ff">TINYINT OUTPUT</font> <font
+            color="#008000">--0=ID can join event, 1=ID can't join event</font></font></p>
+      <div class="moz-signature">
+        <p class="MsoNormal"> <span style="font-size:10pt; font-family:
+            &quot;Tahoma&quot;,&quot;Arial&quot;; color:#000000;"> Best
+            Regards ,<br>
+            นฤตย์ ธรรมศรุต (เต้)<br>
+            Narit Thammasarut (Tae)<br>
+            Assistant Game Service Manager<br>
+            Asiasoft Corporation Public Company Limited <br>
+            <a class="moz-txt-link-abbreviated"
+              href="http://www.asiasoft.co.th" moz-do-not-send="true">www.asiasoft.co.th</a>
+            Tel: 66(0) 2769-8888 ext. 8989 <br>
+            9 U.M. Tower, Room 9/283-5, 28th FloorRamkhamhaeng
+            Road,Suanluang, Bangkok 10250<br>
+            <span style="font-size: 10pt; font-family:
+              &quot;Arial&quot;,&quot;Arial&quot;; color:#cccccc;"> <br>
+              <b><u><left>DISCLAIMER</left></u></b><br>
+                This e-mail and any attachments hereto (?the E-mail?)
+              may contain information that is legally protected and/or
+              confidential and/or proprietary and transmitted for the
+              sole use of the recipient(s) named above only. If you are
+              not the intended recipient of the E-mail, you are hereby
+              notified that any copy, retransmission, forward, disclose
+              or use of the E-mail in any manner whether in whole or in
+              part for any purpose is strictly prohibited and please
+              notify the sender by return e-mail, delete the original of
+              the E-mail and destroy all copies immediately.Any
+              unauthorised use or disclosure may be unlawful. Please
+              note that Asiasoft Corporation Public Company Limited
+              accepts no responsibility for any sending error or virus
+              contamination of, or interference with, the E-mail or for
+              any loss or damage that may be incurred as a result of the
+              use of any information contained in the E-mail.<o:p></o:p></span></span></p>
+      </div>
+      <div class="moz-cite-prefix">On 2/25/2020 2:01 PM, Thitinan
+        Popumyai wrote:<br>
+      </div>
+      <blockquote type="cite"
+        cite="mid:MDAEMON-F202002251402.AA0252539md50057173520@asiasoft.co.th">
+        <meta content="text/html; charset=UTF-8"
+          http-equiv="content-type">
+        <div dir="ltr">
+          <div style="FONT-SIZE: 10pt; FONT-FAMILY: 'Tahoma'; COLOR:
+            #000000">
+            <div>เรียน DBA Team</div>
+            <div> </div>
+            <div>        เนื่องจากทีมเกม ต้องการจัดทำระบบ กิจกรรม 
+              Recruit Recall </div>
+            <div>จึงขอแจ้งจัดทำ SP สำหรับ ตรวจสอบ วันที่ Register แบบ
+              Real time ของแต่ละ เกม ดังต่อไปนี้ครับ</div>
+            <div> </div>
+            <div> </div>
+            <div>    - RAN</div>
+            <div>    - AU</div>
+            <div>    - TR</div>
+            <div>    - Flyff</div>
+            <div>        </div>
+            <div style="FONT-SIZE: 10pt; FONT-FAMILY: 'Tahoma'; COLOR:
+              #000000"><br>
+              -- <br>
+              Best Regards,<br>
+              <br>
+              ฐิตินันท์ โพธิ์ผำใหญ่<br>
+              MR.Thitinan Popumyai<br>
+              <br>
+              Assistant Software Development Manager<br>
+              <br>
+              Asiasoft Corporation Public Company Limited.<br>
+              9 U.M. Tower, Room 9/283-5, 26th Floor, Ramkhamhaeng Road,
+              Suanluang, Bangkok 10250<br>
+              <a class="moz-txt-link-abbreviated"
+                href="http://www.asiasoft.co.th" moz-do-not-send="true">www.asiasoft.co.th</a>
+              <br>
+              Tel: 66(0) 2769-8600 ext.8994</div>
+            <div style="FONT-SIZE: small; TEXT-DECORATION: none;
+              FONT-FAMILY: &quot;Calibri&quot;; FONT-WEIGHT: normal;
+              COLOR: #000000; FONT-STYLE: normal; DISPLAY: inline">
+              <div style="FONT: 10pt tahoma">
+                <div> </div>
+                <div style="BACKGROUND: #f5f5f5">
+                  <div style="font-color: black"><b>From:</b> <a
+                      title="Jumpon_s@asiasoft.co.th"
+                      moz-do-not-send="true">Jumpon Sopapornamon</a> </div>
+                  <div><b>Sent:</b> Wednesday, January 8, 2020 11:57 AM</div>
+                  <div><b>To:</b> <a title="thitinan_p@asiasoft.co.th"
+                      moz-do-not-send="true">Thitinan Popumyai</a> </div>
+                  <div><b>Cc:</b> <a title="nattawut@asiasoft.co.th"
+                      moz-do-not-send="true">นัท GP</a> ; <a
+                      title="chanapat@asiasoft.co.th"
+                      moz-do-not-send="true">ซีเกม GP</a> ; <a
+                      title="karnrawee@asiasoft.co.th"
+                      moz-do-not-send="true">ปู GP</a> ; <a
+                      title="jumpon_s@asiasoft.co.th"
+                      moz-do-not-send="true">me</a> ; <a
+                      title="intra@asiasoft.co.th"
+                      moz-do-not-send="true">พี่แป้ง MKT</a> ; <a
+                      title="Kritchawat@asiasoft.co.th"
+                      moz-do-not-send="true">พี่วัต MKT</a> ; <a
+                      title="nitipee@asiasoft.co.th"
+                      moz-do-not-send="true">พี MKT</a> ; <a
+                      title="kamonwan@asiasoft.co.th"
+                      moz-do-not-send="true">Kamonwan Chunnithurakarn</a>
+                  </div>
+                  <div><b>Subject:</b> [mis_dev] เงื่อนไขของระบบ Recruit
+                    Recall ของแต่ละเกม</div>
+                </div>
+              </div>
+              <div> </div>
+            </div>
+            <div style="FONT-SIZE: small; TEXT-DECORATION: none;
+              FONT-FAMILY: &quot;Calibri&quot;; FONT-WEIGHT: normal;
+              COLOR: #000000; FONT-STYLE: normal; DISPLAY: inline">
+              <p>เรียนทีม MIS ค่ะ<br>
+                <br>
+                เงื่อนไขของระบบ Recruit Recall เกม RAN , Talesrunner ,
+                Audition Flyff รายละเอียดตามไฟล์แนบค่ะ<br>
+                <br>
+                ขอบคุณค่ะ<br>
+              </p>
+              <div class="moz-signature">-- <br>
+                <font size="2" face="Tahoma" color="#ee82ee">Best
+                  Regards,<br>
+                  จุมพล โสภาพรอมร (โซ้ยตี๋) <br>
+                  Mr.Jumpon Sopapornamon ( Souytee ) <br>
+                  Game Leader Officer <br>
+                  Asiasoft Corporation Public Company Limited <br>
+                  9 U.M. Tower, Room 9/283-5, 28th Floor, <br>
+                  Ramkhamhaeng Road,Suanluang, Bangkok 10250 <br>
+                  <a class="moz-txt-link-freetext"
+                    href="http://www.asiasoft.co.th"
+                    moz-do-not-send="true">http://www.asiasoft.co.th</a>
+                  <br>
+                  Tel : 66(0) 2769-8832 <br>
+                  Fax : 66(0) 2717-4290 <br>
+                  Mobile : 081-850-4745 <br>
+                  <br>
+                </font>
+                <center><font color="#0000ff"><font size="3">******DISCLAIMER********
+                    </font><font size="2"><br>
+                      <font color="#0000ff">This e-mail and any
+                        attachments hereto (“the E-mail”) may contain
+                        information that is legally protected and/or
+                        confidential and/or proprietary and transmitted
+                        for the sole use of the recipient(s) named above
+                        only. If you are not the intended recipient of
+                        the E-mail, you are hereby notified that any
+                        copy, retransmission, forward, disclose or use
+                        of the E-mail in any manner whether in whole or
+                        in part for any purpose is strictly prohibited
+                        and please notify the sender by return e-mail,
+                        delete the original of the E-mail and destroy
+                        all copies immediately. Any unauthorised use or
+                        disclosure may be unlawful. Please note that
+                        Asiasoft Corporation Public Company Limited
+                        accepts no responsibility for any sending error
+                        or virus contamination of, or interference with,
+                        the E-mail or for any loss or damage that may be
+                        incurred as a result of the use of any
+                        information contained in the E-mail. </font></font></font></center>
+              </div>
+            </div>
+          </div>
+        </div>
+      </blockquote>
+    </blockquote>
+  </body>
+</html>
+
+--------------D8451B7ED6AD609AC95836B7--

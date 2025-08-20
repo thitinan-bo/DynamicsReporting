@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="b033dd35-5095-4ab8-a85a-196840e0e028" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="AUItemCodeService.disco" MetadataType="Disco" ID="bc5ecf96-5b79-458a-bd14-f224c00c3ecc" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?disco" />
+    <MetadataFile FileName="AUItemCodeService.xsd" MetadataType="Schema" ID="e2245340-c511-45b6-a301-48e6b55a9937" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd3" />
+    <MetadataFile FileName="AUItemCodeService1.xsd" MetadataType="Schema" ID="f415a3fe-6d7d-4579-92af-23079d67da55" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd0" />
+    <MetadataFile FileName="AUItemCodeService2.xsd" MetadataType="Schema" ID="0c6238ef-be86-4891-bcee-b74529dd12f3" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd1" />
+    <MetadataFile FileName="AUItemCodeService.wsdl" MetadataType="Wsdl" ID="c82fccdb-459e-42fe-a92a-5b45f51eeb58" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?wsdl" />
+    <MetadataFile FileName="AUItemCodeService3.xsd" MetadataType="Schema" ID="34c5d99b-4970-43b7-92c7-c473df52bf38" SourceId="1" SourceUrl="http://192.168.22.130/ItemCodeService/AUItemCode/AUItemCodeService.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
